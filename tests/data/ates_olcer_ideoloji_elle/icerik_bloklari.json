@@ -1,0 +1,121 @@
+{
+ "ok": true,
+ "content_blocks": [
+  {
+   "first": 0,
+   "last": 70,
+   "start": 26.419999999999998,
+   "end": 278.24,
+   "type": "cekim_arasi",
+   "confidence": 96.0,
+   "reason": "Kayıt başlamadan önce kamera, ses, sponsor ve telefon üzerine çekim dışı sohbet."
+  },
+  {
+   "first": 71,
+   "last": 147,
+   "start": 282.0,
+   "end": 501.66,
+   "type": "yeniden_cekim",
+   "confidence": 92.0,
+   "reason": "Giriş iki kez denenip üzerinde konuşulmuş; son (üçüncü) söyleyiş #148'den başlıyor."
+  },
+  {
+   "first": 164,
+   "last": 183,
+   "start": 570.44,
+   "end": 599.08,
+   "type": "cekim_arasi",
+   "confidence": 85.0,
+   "reason": "Girişin nasıl olduğu, Napolyon ve ideolog tartışması; çekim arası yorum. Soru #184'te yeniden sorulıyor."
+  },
+  {
+   "first": 229,
+   "last": 238,
+   "start": 677.66,
+   "end": 697.48,
+   "type": "editoryal",
+   "confidence": 55.0,
+   "reason": "YouTube yorumu şakası ve küfürlü/kaba ifadeler; konudan sapma."
+  },
+  {
+   "first": 268,
+   "last": 275,
+   "start": 750.84,
+   "end": 766.4,
+   "type": "yeniden_cekim",
+   "confidence": 72.0,
+   "reason": "Yarım kalan cümle ve 'onu sonra yapalım' notu; #276'da yeniden başlıyor."
+  },
+  {
+   "first": 671,
+   "last": 681,
+   "start": 1676.64,
+   "end": 1702.42,
+   "type": "yeniden_cekim",
+   "confidence": 86.0,
+   "reason": "Rokkan-Lipset anlatımı takılıp 'baştan alayım' denmiş; düzgün söyleyiş #682'de."
+  },
+  {
+   "first": 903,
+   "last": 907,
+   "start": 2223.25,
+   "end": 2233.89,
+   "type": "cekim_arasi",
+   "confidence": 88.0,
+   "reason": "Ses/hareket kontrolü için konuşma durdurulmuş."
+  },
+  {
+   "first": 1367,
+   "last": 1377,
+   "start": 3331.99,
+   "end": 3352.03,
+   "type": "editoryal",
+   "confidence": 45.0,
+   "reason": "'Solcu kız düşürüyor mu' şaka arası; konudan sapma."
+  },
+  {
+   "first": 1754,
+   "last": 1782,
+   "start": 4162.23,
+   "end": 4223.33,
+   "type": "cekim_arasi",
+   "confidence": 88.0,
+   "reason": "Çin yönetişimi cevabı takılmış, kapıdan ses/hırsız sohbeti; cevap #1783'te baştan alınıyor."
+  },
+  {
+   "first": 2219,
+   "last": 2224,
+   "start": 5218.91,
+   "end": 5232.13,
+   "type": "editoryal",
+   "confidence": 50.0,
+   "reason": "Erken kapanış denemesi ve 'beğenelim' çağrısı; video devam ediyor, asıl kapanış sonda."
+  },
+  {
+   "first": 2476,
+   "last": 2491,
+   "start": 5739.93,
+   "end": 5769.37,
+   "type": "cekim_arasi",
+   "confidence": 90.0,
+   "reason": "Çekim sonrası kurgu/küfür bipleme konuşması ve kapanışın ilk denemesi; son söyleyiş #2492'de."
+  },
+  {
+   "first": 2512,
+   "last": 2541,
+   "start": 5808.69,
+   "end": 5940.11,
+   "type": "cekim_arasi",
+   "confidence": 95.0,
+   "reason": "Video bittikten sonra sohbet, sponsor kayıtları hazırlığı ve çekim sonrası konuşmalar."
+  }
+ ],
+ "content_cfg": {
+  "model": "claude-sonnet-5-5",
+  "min_sec": 5.0
+ },
+ "examples_from": [
+  "israil_secim_elle"
+ ],
+ "kaynak": "vekil: kesim verisini görmemiş Claude alt ajanı (Sonnet), aynı istem, API değil"
+}

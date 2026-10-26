@@ -1,0 +1,162 @@
+# AutoEdit — DaVinci Resolve Studio için otomatik ön kurgu
+
+AutoEdit ham çekim klasörünüzü ya da Resolve'da açık olan kendi montajınızı alır. Kameraları ve
+mikrofonları senkronlar ve Whisper ile transkript çıkarır. Sessizlik ve "ııı"
+kısımlarını güven puanıyla işaretler, siz onayladıktan sonra yeni bir kaba kurgu timeline'ı kurar.
+Açıklanabilecek kavramları ve yayın paketini (başlık, açıklama, bölümler, etiketler, thumbnail)
+hazırlar, ayrıca renk düzeltmesi yapar.
+
+**Gereksinimler:** macOS (Apple Silicon önerilir), DaVinci Resolve **Studio** 19 veya 20, Homebrew.
+
+---
+
+## Kurulum
+
+```bash
+cd AutoEdit
+./install.sh
+```
+
+Betik şunları yapar:
+- ffmpeg'i kurar.
+- Uygulamayı ve ayrı bir Python ortamını (Whisper, OpenCV, Claude SDK) `~/Library/Application Support/AutoEdit/` altına kurar.
+- Claude API anahtarınızı sorar (isteğe bağlı).
+- Paneli Resolve'un script menüsüne ekler.
+
+Kurulumdan sonra Resolve'u yeniden başlatın. Panel **Workspace › Scripts › Utility › AutoEdit** altında açılır.
+
+> API anahtarını sonradan eklemek isterseniz `~/Library/Application Support/AutoEdit/anthropic_key`
+> dosyasına yazın. Anahtar yoksa Claude hesabınız kullanılır (aşağıda *Claude bağlantısı*); ikisi de yoksa
+> Claude'lu adımlar atlanır, diğer adımlar çalışır.
+
+## Desteklenen çekim düzenleri
+
+| Senaryo | Kamera | Mikrofon | AutoEdit ne yapar |
+|---|---|---|---|
+| 1 | 1 | 2 (önde konuşan + kamera arkasında soru soran) | İki mikrofon da kameraya senkronlanır ve A1 ile A2'ye konur. Analiz iki sesi birlikte dinler, böylece soru soranın konuşması sessizlik sanılmaz. |
+| 2 | 3 (2 konuşmacı + genel plan) | 2 | Kameralar V1–V3'e üst üste konur. **V1 genel plan olur ve açık kalır**, diğer açılar kapalı durur. Mikrofonlar A1 ve A2'ye konur. |
+| 3 | 4 (3 konuşmacı + genel plan) | 3 | Senaryo 2 ile aynı mantık: V1–V4 ve A1–A3. |
+
+Diğer durumlar:
+- **Genel plan tespiti:** Karede en çok yüz görünen kamera genel plan sayılır.
+- **Tek kamerayla art arda çekilmiş klipler:** Sürekli çalışan bir mikrofon varsa her klip ayrı bir "take" olarak sırayla dizilir.
+- **Açı değiştirme:** Kaba kurguda istediğiniz açının klibini açmanız (D tuşu) yeterli. Otomatik kamera seçimi (multicam) sonraki adım olarak planlandı.
+
+## Kullanım
+
+1. Resolve'da bir proje açın. Ham klasörden çalışırken fps'i ayarlamanız gerekmez: montaj adımı ana kameranın fps'ini bulup timeline'ı ona uydurur (bkz. aşağıda).
+2. Panelde **Kaynak** seçin:
+   - **Ham klasörden:** klasörleme → senkron → montaj timeline'ı → analiz → kurgu.
+   - **Açık timeline'dan:** kendi hazırladığınız timeline doğrudan analiz edilip kesilir. Proje klasörü boş bırakılırsa çıktılar `~/Movies/AutoEdit/<timeline adı>` klasörüne yazılır.
+3. Adımları işaretleyin ve **Çalıştır**'a basın.
+
+### Onay ekranı
+
+Analiz bittiğinde bir onay penceresi açılır:
+
+- **Üst satır:** Kaç aday bulunduğunu, kaçının güvenli, kaçının kontrol gerektirdiğini ve onaylananlar kesilirse videonun kaç saniye kısalacağını gösterir.
+- **Liste:** Varsayılan olarak sadece kontrol gerektirenler görünür. Her satırda tür, zaman, süre, güven puanı, nedeni ve çevresindeki kelimeler yer alır, örneğin `…temel hak [ııı] özgürlükler…`.
+- **Çift tık ya da "Resolve'da göster":** Oynatma kafası o noktanın yarım saniye öncesine gider; oynatıp dinleyebilirsiniz.
+- **Kararlar:** "✔ Kes" ya da "— Tut" ile karar verin, sonra **Uygula**'ya basın. Yeni bir timeline oluşturulur; kaynak timeline'a dokunulmaz.
+
+Kesilmeyen şüpheli yerler yeni timeline'da **sarı marker** olarak kalır.
+
+### Güven puanı nasıl hesaplanıyor?
+
+- **Sessizlik:** Bölgenin ses seviyesi konuşmanın en az 22 dB altındaysa net sessizlik sayılır (puan 100). Daha az fark varsa puan düşer, çünkü bu kısık konuşma ya da sesi düşen bir cümle sonu olabilir.
+- **Dolgu sesi (ııı/eee):** Whisper'ın güven oranına göre puanlanır. Önceki ya da sonraki kelimeye koruma payından daha yakınsa, yani **kelimeye yapışıksa**, puan sert düşer ve kontrol listesine girer.
+- **Yazısız ses:** Ses olduğu halde Whisper'ın bir şey yazmadığı yerlerdir; yutulmuş ııı, nefes ya da tekrar olabilir. Her zaman kontrol listesine girer ve varsayılan olarak tutulur.
+- **Çok mikrofonlu çekim:** Analizden önce her mikrofon kendi gürültü tabanına göre kısılır (kapı). Böylece mikrofon sayısı arttıkça katlanan gürültü sessizlik tespitini bozmaz.
+
+### Ayarlar (kare cinsinden, panelde)
+
+| Ayar | Varsayılan | Anlamı |
+|---|---|---|
+| Min. sessizlik | 9 | Bundan kısa sessizliklere dokunulmaz |
+| Baş koruma | 3 | Sonraki kelimenin başından önce bırakılan pay |
+| Son koruma | 2 | Önceki kelimenin sonundan sonra bırakılan pay |
+| Güvenli eşik | 70 | Bu puanın üstündeki adaylar otomatik onaylanır |
+
+Kelime başını ya da sonunu yediğini görürseniz koruma paylarını artırın.
+
+## Adımlar
+
+| Adım | Ne yapar |
+|---|---|
+| 1 · Klasörleme | Dosyaları ham video, ses, müzik, ek görsel, b-roll, logo ve lower third olarak ayırır. Diskte ve Resolve bin'lerinde aynı düzeni kurar. İşlem geri alınabilir. |
+| 2 · Senkron | Tüm kamera × mikrofon çiftlerini dalga formuyla eşler ve take'leri kurar. |
+| 3 · Montaj | Önce ana kameranın (toplam süresi en uzun kamera klipleri) fps'ini bulup timeline'ı ona uydurur. Sonra senkronlu, kesilmemiş montaj timeline'ını kurar. Çok kameralı çekimde açılar üst üste dizilir, her mikrofon ayrı kanala konur. |
+| 4 · Analiz | Timeline'daki konuşma kanallarını birleştirip Whisper ile kelime zamanlı transkript çıkarır. Müzik kanalları otomatik olarak dışarıda tutulur. |
+| 5 · Kaba kurgu | Güven puanlı adaylar ve onay ekranı: sessizlik, kısa duraklama (kelime arası nefes, enerjiden), ııı, tekrar ve yeniden başlanan cümle (sesten), yeniden çekilen cümle (metinden), tek başına onay kelimeleri ("Aynen.", "Tamam.") ve "Dedim" işaretleri. Claude'a bağlanılabiliyorsa (API anahtarı ya da Claude hesabı) 5 sn+ **içerik blokları** da önerilir (çekim arası konuşma, uzun yeniden çekim, editoryal kısaltma; `content_cut` ayarı). Bunlar varsayılan olarak otomatik kesilmez, onay ekranında "İçerik bloğu" olarak kontrol edilir; Claude'a bağlanılamazsa atlanır. Varsayılan ayarlar elle yapılmış bir kaba kurguyla (israil seçim) karşılaştırılarak seçildi. Tüm kanallar senkronu bozulmadan kesilir; altyazı da kurguya göre kaydırılır. |
+| 6 · Konuşan mikrofon | Kaba kurgunun kopyasında her mikrofon kanalını, sahibinin konuştuğu yerlerden (5 kare payla) böler; konuşma olmayan parçaları silmeden kapatır. Böylece sadece konuşanın mikrofonu açık kalır. |
+| 7 · Kavramlar | Açıklanabilecek terimleri bulur, timeline'a mor marker olarak koyar ve `kavramlar.md` dosyasına yazar. |
+| 8 · Yayın paketi | 5 başlık, açıklama, YouTube bölümleri (timeline'da yeşil marker), etiketler, hashtag'ler ve 3 thumbnail fikri hazırlar. Her thumbnail fikri için o andaki kamera karesini JPG olarak kaydeder. |
+| 9 · Renk | Pozlama, beyaz dengesi ve cilt tonunu (skin line) ayarlar, sonucu ilk node'a ASC CDL olarak yazar. |
+
+### Üretilen dosyalar (`<proje klasörü>/_AutoEdit/`)
+
+```
+analiz/                analiz karışımı + kelime zamanları (JSON)
+transkript/            .txt, montaj .srt, kaba kurgu .srt
+kesim_adaylari.json    tüm adaylar, puanları ve kararlarınız
+kavramlar.md/.json
+yayin/                 yayin_paketi.md (kopyala-yapıştır), thumbnail_aday_*.jpg
+renk_cdl.json, autoedit.log, state.json
+```
+
+## Yaratıcı sayfası (Claude ile görsel / animasyon)
+
+Paneldeki soldaki listenin en altındaki **✨ Yaratıcı** sayfası, transkriptteki bir cümle için Claude'a görsel ya da animasyon ürettirir:
+
+1. **Transkripti yükle:** Analiz adımının transkripti listelenir (kaba kurgu yaptıysanız zamanlar kurguya göredir).
+   İsterseniz **SRT seç…** ile başka bir altyazı dosyasını da transkript olarak kullanabilirsiniz.
+2. Bir ya da birkaç **cümle seçin** (çift tık = Resolve'da o ana git), **komutu** yazın.
+   **Seçilenleri kopyala** seçili cümleleri (Shift / ⌘ ile çoklu seçim) sırayla panoya kopyalar. **Metin olarak göster**
+   işaretliyken transkript düz metin olarak açılır; istediğiniz kısmı fareyle seçip ⌘C ile kopyalayabilirsiniz.
+   Örnek: *"Bu cümledeki üç ilkeyi sırayla beliren ikonlu kartlar olarak göster, lacivert-turuncu."*
+3. **Tür** seçin: *Görsel (PNG)* ya da *Animasyon (MOV, şeffaf ProRes 4444)*. **Süre** boşsa cümle süresi kullanılır
+   (en az 4 sn).
+4. **✨ Claude ile üret:** Claude bir SVG tasarlar (animasyonda anahtar kareleriyle), AutoEdit bunu timeline
+   çözünürlüğünde çizer ve `<proje klasörü>/claude assetler/` içine kaydeder (yanında düzenlenebilir `.svg` ve komutu
+   içeren `.json` da durur). **Timeline'a yerleştir** işaretliyse dosya `07_Claude` bin'ine alınır ve cümlenin başladığı
+   kareye, en üstteki **Claude** adlı video kanalına konur (o aralık doluysa yeni bir Claude kanalı açılır).
+
+**Claude bağlantısı:** API anahtarı varsa o kullanılır. Yoksa Claude **hesabınız** kullanılır: Claude masaüstü
+uygulamasıyla gelen ya da kurduğunuz `claude` (Claude Code) komutu çağrılır. Bunun için bir kez giriş yapmanız yeter:
+Terminal'de `claude` komutunu çalıştırıp `/login` yazın. Seçim `config.json` içinde `concepts.provider`
+(`auto` | `anthropic` | `claude_account`), model `creative.model` ayarıyla değiştirilebilir. Bu bağlantı içerik bloğu,
+kavram ve yayın paketi adımlarında da kullanılır.
+
+## Bilinmesi gerekenler / sınırlar
+
+- **Kesimde kopyalanmayanlar:** Kaba kurgu, kaynak timeline'daki medya kliplerini (açık/kapalı durumlarıyla) kopyalar. Başlıklar, Fusion klipleri, efektler ve renk ayarları API üzerinden kopyalanamaz. Bu yüzden önce kurgu, sonra renk ve grafik yapın.
+- **Kenar payı ve ses geçişi:** Kesimler sert kesimdir; Resolve API'si geçiş (transition) ekleyemez. Bu yüzden duraklama kesimi kelimenin sesi düştüğü yerde başlar ve bir sonraki kelimenin hemen önünde biter (`pause_tail_frames` 0, `pause_head_frames` 0), birleşim sessizlikte kalır. Elle kurgularda (fransa) kesim ~1 kare sonra ve kelimeye daha sıkı yapılıp her kesime 2 karelik ses geçişi konmuştu. Aynı sıkılığı istiyorsanız `pause_tail_frames: 1`, `pause_head_frames: -1` yapın ve kaba kurgudan sonra ses kanallarındaki tüm kesimlere 2 karelik ses geçişi ekleyin (Tercihler > Kullanıcı > Kurgu'da standart geçiş süresini 2 kare yapın; varsayılan 1 sn kesilen sesi duyurur). Geçiş eklemeden bu ayar sert kesimde tık riskini artırır.
+- **Resolve API sınırları:** Voice Isolation ve Fairlight efektleri API'de yok; ses temizliği gerekiyorsa Resolve'da elle yapın.
+- **Timeline fps'i:** Resolve proje fps'ini sadece projede hiç timeline yokken değiştirebiliyor. Boş bir projede AutoEdit proje fps'ini kameraya göre ayarlar (29,97 ve 23,976 dahil) ve daha önce alınmış ses dosyalarını yeni fps'le yeniden alır. Timeline'ı olan bir projede sadece montaj timeline'ının fps'i değiştirilebilir ve API bunu yalnız tam sayılarda (24, 25, 30, 50, 60) kabul ediyor. Harici mikrofon varken timeline proje fps'inin üstüne çıkarılmaz. Uyduramazsa log'a uyarı yazar; kurgu yine boşluksuz ve senkron olur ama kare dönüşümü yapılır. En temizi, boş bir projeyle başlamak.
+- **Log çekim:** Renk adımı görüntünün Rec.709 olduğunu varsayar. S-Log/V-Log çekiyorsanız projeyi Color Managed yapın.
+- **Timecode:** "Resolve'da göster" drop-frame (29,97 DF) timeline'larda bir iki kare sapabilir.
+- **Gerçek Resolve testi:** Eklenti sahte bir Resolve API'si ile test edildi. İlk denemeyi kısa bir çekimle yapın ve sorun görürseniz `autoedit.log` dosyasını paylaşın.
+
+## Komut satırı
+
+Resolve açıkken ve *Tercihler › Sistem › Genel › External scripting = Local* ayarı açıkken terminalden de çalıştırabilirsiniz. Terminalde onay ekranı olmadığı için sadece güvenli adaylar kesilir; şüpheliler sarı marker olarak kalır.
+
+```bash
+APP=~/Library/Application\ Support/AutoEdit
+"$APP/venv/bin/python" "$APP/app/run_cli.py" ~/Cekimler/Bolum12 --mode shorten --head 4
+"$APP/venv/bin/python" "$APP/app/run_cli.py" ~/Movies/AutoEdit/podcast --source timeline --steps analyze roughcut publish
+```
+
+## Geliştirme / test
+
+```bash
+python3 tests/test_timemap.py                    # adaylar, take kurma, altyazı, sınıflandırma
+python3 tests/test_pipeline_mock.py /tmp/ae      # 3 çekim senaryosu uçtan uca (sahte Resolve)
+AUTOEDIT_CAM_FPS=30 AUTOEDIT_END_EXCLUSIVE=1 python3 tests/test_pipeline_mock.py /tmp/ae  # kamera/timeline fps farkı, Resolve 21
+python3 tests/test_panel_mock.py /tmp/ae         # panel + onay ekranı + Yaratıcı sayfası (sahte arayüz)
+python3 tests/test_creative.py /tmp/ae           # Yaratıcı: PNG/MOV çizimi ve timeline'a yerleştirme (sahte Claude)
+python3 tests/test_content.py                    # içerik bloğu (sahte Claude yanıtı)
+<venv>/bin/python tests/eval_elle_kurgu.py       # elle kaba kurgularla karşılaştırma (+ içerik bloğu sonuçları)
+<venv>/bin/python tests/eval_elle_kurgu.py --claude    # içerik bloklarını Claude'a çapraz doğrulamayla yeniden sor
+<venv>/bin/python tests/eval_elle_kurgu.py --ornekler  # worker/content_examples.json'u elle kurgulardan üret
+```

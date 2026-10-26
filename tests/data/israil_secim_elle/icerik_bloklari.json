@@ -1,0 +1,292 @@
+{
+ "ok": true,
+ "content_blocks": [
+  {
+   "first": 57,
+   "last": 60,
+   "start": 317.53,
+   "end": 331.05,
+   "type": "cekim_arasi",
+   "confidence": 80.0,
+   "reason": "Çekim sırasında tarih kontrolü; sonra #61'de doğru söyleyiş var."
+  },
+  {
+   "first": 69,
+   "last": 71,
+   "start": 370.95,
+   "end": 377.73,
+   "type": "yeniden_cekim",
+   "confidence": 78.0,
+   "reason": "Mansur Abbas cümlesi yarım kalıp bakılmış; #72'de yeniden söyleniyor."
+  },
+  {
+   "first": 75,
+   "last": 80,
+   "start": 395.01,
+   "end": 410.15,
+   "type": "cekim_arasi",
+   "confidence": 85.0,
+   "reason": "Soru sorayım mı / olur gibi çekim arası plan konuşması."
+  },
+  {
+   "first": 128,
+   "last": 139,
+   "start": 734.53,
+   "end": 760.69,
+   "type": "yeniden_cekim",
+   "confidence": 88.0,
+   "reason": "Sefarat cümlesi takılıp kelime araştırılıyor; #140'ta düzgün söylenmiş."
+  },
+  {
+   "first": 151,
+   "last": 154,
+   "start": 833.39,
+   "end": 846.61,
+   "type": "cekim_arasi",
+   "confidence": 60.0,
+   "reason": "Konuşmacı ne diyeceğini kendi arasında tartışıyor, akış #155'te devam ediyor."
+  },
+  {
+   "first": 159,
+   "last": 162,
+   "start": 882.61,
+   "end": 906.85,
+   "type": "yeniden_cekim",
+   "confidence": 72.0,
+   "reason": "Sınıflandırma cümlesi dindarlık tipiyle düzeltilip #163'te yeniden söyleniyor."
+  },
+  {
+   "first": 172,
+   "last": 173,
+   "start": 983.13,
+   "end": 991.91,
+   "type": "yeniden_cekim",
+   "confidence": 68.0,
+   "reason": "Ultra ortodoks cümlesi yarım denemesi; #174'te tekrar söyleniyor."
+  },
+  {
+   "first": 181,
+   "last": 182,
+   "start": 1029.45,
+   "end": 1038.61,
+   "type": "yeniden_cekim",
+   "confidence": 68.0,
+   "reason": "Takılan geçiş cümlesi, #183'te devam ediyor."
+  },
+  {
+   "first": 197,
+   "last": 197,
+   "start": 1127.99,
+   "end": 1139.11,
+   "type": "yeniden_cekim",
+   "confidence": 55.0,
+   "reason": "Aynı cümle #198'de tekrar söyleniyor."
+  },
+  {
+   "first": 203,
+   "last": 210,
+   "start": 1190.49,
+   "end": 1204.87,
+   "type": "cekim_arasi",
+   "confidence": 78.0,
+   "reason": "Sonraki konu için çekim arası plan konuşması."
+  },
+  {
+   "first": 238,
+   "last": 269,
+   "start": 1347.57,
+   "end": 1431.49,
+   "type": "cekim_arasi",
+   "confidence": 94.0,
+   "reason": "Muhasebeci telefonu ve ardından kurgu/akış planı konuşması."
+  },
+  {
+   "first": 275,
+   "last": 277,
+   "start": 1467.39,
+   "end": 1473.67,
+   "type": "cekim_arasi",
+   "confidence": 80.0,
+   "reason": "Soru yarım bırakılıp dünkü haliyle ilgili çekim arası konuşma."
+  },
+  {
+   "first": 292,
+   "last": 298,
+   "start": 1536.97,
+   "end": 1556.13,
+   "type": "yeniden_cekim",
+   "confidence": 78.0,
+   "reason": "Utangaç muhafazakar kavramı takılıp tartışılıyor; #299-301'de yeniden anlatılıyor."
+  },
+  {
+   "first": 372,
+   "last": 427,
+   "start": 2008.45,
+   "end": 2198.63,
+   "type": "cekim_arasi",
+   "confidence": 93.0,
+   "reason": "Sponsor geçişi planı, dosya, boş kareler, tekrar denemeler; asıl giriş #428'de."
+  },
+  {
+   "first": 432,
+   "last": 435,
+   "start": 2225.57,
+   "end": 2241.45,
+   "type": "yeniden_cekim",
+   "confidence": 85.0,
+   "reason": "Aynı cümle tekrar edilmiş ve espri arası var; son söyleyiş #436."
+  },
+  {
+   "first": 449,
+   "last": 462,
+   "start": 2280.63,
+   "end": 2324.57,
+   "type": "yeniden_cekim",
+   "confidence": 82.0,
+   "reason": "Hadi iddialı cümlesi birkaç kez denenip baştan alınıyor; son söyleyiş #463-465."
+  },
+  {
+   "first": 468,
+   "last": 469,
+   "start": 2364.29,
+   "end": 2374.13,
+   "type": "yeniden_cekim",
+   "confidence": 80.0,
+   "reason": "Kapanış cümlesi tekrar edilmek üzere, son hali #470-471."
+  },
+  {
+   "first": 506,
+   "last": 508,
+   "start": 2537.15,
+   "end": 2542.69,
+   "type": "yeniden_cekim",
+   "confidence": 70.0,
+   "reason": "Katar cümlesi takılıp #509'da yeniden söyleniyor."
+  },
+  {
+   "first": 527,
+   "last": 529,
+   "start": 2601.49,
+   "end": 2609.43,
+   "type": "cekim_arasi",
+   "confidence": 55.0,
+   "reason": "Geçiş anonsu, asıl geçiş #530'da."
+  },
+  {
+   "first": 541,
+   "last": 541,
+   "start": 2690.55,
+   "end": 2698.03,
+   "type": "yeniden_cekim",
+   "confidence": 78.0,
+   "reason": "Cümle hatalı söylenmiş, #542-543'te düzeltilmiş."
+  },
+  {
+   "first": 546,
+   "last": 548,
+   "start": 2715.8500000000004,
+   "end": 2735.03,
+   "type": "cekim_arasi",
+   "confidence": 82.0,
+   "reason": "Dava detayına girilsin mi diye çekim arası konuşma."
+  },
+  {
+   "first": 550,
+   "last": 556,
+   "start": 2748.73,
+   "end": 2761.97,
+   "type": "cekim_arasi",
+   "confidence": 85.0,
+   "reason": "Soru nasıl sorulsun diye çekim arası yönlendirme."
+  },
+  {
+   "first": 577,
+   "last": 578,
+   "start": 2874.89,
+   "end": 2896.85,
+   "type": "yeniden_cekim",
+   "confidence": 72.0,
+   "reason": "Giyus krizi geçişi takılıp #579-581'de baştan söyleniyor."
+  },
+  {
+   "first": 648,
+   "last": 648,
+   "start": 3361.99,
+   "end": 3376.55,
+   "type": "yeniden_cekim",
+   "confidence": 65.0,
+   "reason": "Aynı cümle #649'da tekrar söyleniyor."
+  },
+  {
+   "first": 663,
+   "last": 664,
+   "start": 3447.87,
+   "end": 3455.53,
+   "type": "cekim_arasi",
+   "confidence": 50.0,
+   "reason": "Ne oldu / oranı vereyim şeklinde çekim arası aksama."
+  },
+  {
+   "first": 680,
+   "last": 683,
+   "start": 3620.55,
+   "end": 3639.11,
+   "type": "cekim_arasi",
+   "confidence": 75.0,
+   "reason": "Tartışma ekleyelim mi diye çekim arası plan."
+  },
+  {
+   "first": 700,
+   "last": 703,
+   "start": 3736.73,
+   "end": 3751.65,
+   "type": "cekim_arasi",
+   "confidence": 78.0,
+   "reason": "Konu geçişi planlama konuşması."
+  },
+  {
+   "first": 754,
+   "last": 756,
+   "start": 4164.95,
+   "end": 4182.05,
+   "type": "cekim_arasi",
+   "confidence": 78.0,
+   "reason": "Sonraki konuya geçiş planı."
+  },
+  {
+   "first": 775,
+   "last": 787,
+   "start": 4327.65,
+   "end": 4368.79,
+   "type": "cekim_arasi",
+   "confidence": 94.0,
+   "reason": "Süre ve toparlama planı konuşması (bir saat on üç dakika)."
+  },
+  {
+   "first": 913,
+   "last": 915,
+   "start": 5221.17,
+   "end": 5255.51,
+   "type": "cekim_arasi",
+   "confidence": 58.0,
+   "reason": "Başka bir şey var mı diye çekim arası, ardından yarım kalan cümle."
+  },
+  {
+   "first": 919,
+   "last": 922,
+   "start": 5290.49,
+   "end": 5317.31,
+   "type": "yeniden_cekim",
+   "confidence": 68.0,
+   "reason": "Yorum çağrısı takılan denemeler; son söyleyiş #923-927."
+  }
+ ],
+ "content_cfg": {
+  "model": "claude-sonnet-5-5",
+  "min_sec": 5.0
+ },
+ "examples_from": [
+  "ates_olcer_ideoloji_elle"
+ ],
+ "kaynak": "vekil: kesim verisini görmemiş Claude alt ajanı (Sonnet), aynı istem, API değil"
+}

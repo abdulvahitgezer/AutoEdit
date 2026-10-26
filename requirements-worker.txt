@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9,<5
+faster-whisper>=1.0
+mlx-whisper>=0.4; platform_system == "Darwin" and platform_machine == "arm64"
+anthropic>=0.40
+resvg-py>=0.2

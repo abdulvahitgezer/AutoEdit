@@ -1,0 +1,183 @@
+{
+  "_aciklama": "AutoEdit ayarları. Kopyalayıp ~/Library/Application Support/AutoEdit/config.json olarak düzenleyin.",
+
+  "worker_python": "~/Library/Application Support/AutoEdit/venv/bin/python",
+  "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+  "ffprobe": "/opt/homebrew/bin/ffprobe",
+  "claude_cli": "",
+  "_claude_cli_aciklama": "Boşsa 'claude' komutu PATH'te ve Claude masaüstü uygulamasının içinde aranır",
+
+  "organize": {
+    "disk_mode": "move",
+    "_disk_mode_secenekleri": "none = sadece Resolve bin'leri | copy = diskte kopyala | move = diskte taşı (geri alınabilir manifest yazılır)",
+    "bins": {
+      "raw_video": "01_footages",
+      "raw_audio": "01_footages",
+      "image": "03_media/01_images",
+      "broll": "03_media/02_video",
+      "music": "03_media/03_music",
+      "sound_effect": "03_media/04_sound_effect",
+      "logo": "03_media/05_other",
+      "lower_third": "03_media/05_other",
+      "brand_other": "03_media/05_other",
+      "sponsor": "03_media/05_other",
+      "subtitle": "08_Altyazi",
+      "claude": "07_Claude",
+      "timeline": "09_Timeline"
+    },
+    "_bins_aciklama": "Resolve bin'leri kullanıcının proje şablonuyla aynı. Diskte <proje>/MediaFiles/ altında aynı düzen kurulur (mikrofonlar diskte 02_audio'ya, bin'de kamerayla birlikte 01_footages'a). Sponsorlar 05_other/<sponsor adı> alt bin'ine gider",
+    "sponsors": {
+      "getir-finans": ["getir", "getirfinans", "gf"],
+      "fluxus": ["fluxus"]
+    },
+    "_sponsors_aciklama": "Sponsor adı → dosya adında geçen kelimeler. Diskte 05_other/<ad>/ ya da sponsor/<ad>/ altında duran dosyalar listede olmasa da o adla tanınır",
+
+    "keywords": {
+      "music": ["muzik", "müzik", "music", "bgm", "song", "track", "sarki", "şarkı", "beat"],
+      "broll": ["broll", "b-roll", "b_roll", "ek", "insert", "stok", "stock", "cutaway", "detay"],
+      "logo": ["logo", "watermark", "filigran"],
+      "lower_third": ["lower", "lowerthird", "lower_third", "altbant", "alt_bant", "l3", "isimlik", "kj", "alt-bant"],
+      "brand": ["brand", "marka", "kurumsal", "intro", "outro", "jenerik",
+                "seperator", "separator", "ayrac", "ayraç", "background", "bg", "daire", "isaretleyici", "işaretleyici",
+                "abone", "subscribe", "overlay"],
+      "sponsor": ["sponsor", "sponsorluk", "sponsorlar"],
+      "sound_effect": ["sfx", "sound_effect", "soundeffect", "ses_efekti", "efekt", "whoosh", "swoosh"]
+    }
+  },
+
+  "sync": {
+    "analysis_sample_rate": 8000,
+    "min_confidence": 1.25,
+    "_min_confidence_aciklama": "en yüksek korelasyon tepesinin ikinci tepeye oranı; eşleşmeyen dosyalarda ~1.0 çıkar"
+  },
+
+  "speech": {
+    "language": "tr",
+    "whisper_model": "large-v3",
+    "engine": "auto",
+    "_engine_secenekleri": "auto = Apple Silicon'da mlx-whisper, yoksa faster-whisper",
+    "filler_words": ["ııı", "ıı", "ııııı", "eee", "ee", "eeh", "ıhı", "hmm", "hım", "mmm", "aaa", "ımm", "eh", "ah"],
+    "soft_filler_words": ["şey", "yani", "hani", "işte"],
+    "remove_soft_fillers": false,
+    "cut_untranscribed": false,
+    "_cut_untranscribed_aciklama": "true: Whisper'ın yazmadığı kısa sesleri (yutulmuş ııı, nefes) de kes. false: sarı marker ile işaretle",
+    "silence_threshold_db": -42,
+    "min_silence_frames": 9,
+    "head_guard_frames": 3,
+    "tail_guard_frames": 2,
+    "keep_pause_frames": 6,
+    "_kare_aciklama": "timeline fps'ine göre kare. min_silence: bundan kısa sessizliğe dokunma | head_guard: sonraki kelimenin başına bırakılan pay | tail_guard: önceki kelimenin sonuna bırakılan pay | keep_pause: 'kısalt' modunda kalan nefes",
+    "snap_edit_frames": 3,
+    "_snap_edit_frames_aciklama": "Kaynak timeline daha önce kesilmişse: kesim sınırı mevcut bir kesim noktasına bu kadar kare yakınsa o noktaya taşınır, tek karelik kırpıntı kalmaz. 0 = kapalı",
+    "pause_cut": true,
+    "pause_rel_db": 16,
+    "pause_hole_ms": 0,
+    "pause_min_ms": 60,
+    "pause_tail_frames": 0,
+    "pause_head_frames": 0,
+    "pause_min_frames": 4,
+    "_pause_aciklama": "Kısa duraklama (kelime arası nefes): ses konuşma seviyesinin pause_rel_db altına indiği aralıklar. tail: konuşma bitince bırakılan kare, head: sonraki konuşmadan önce bırakılan kare, min_frames: bundan kısa duraklamaya dokunma. Ayar değişince duraklamalar 5. adımda kendiliğinden yeniden hesaplanır",
+    "cue_cut": true,
+    "backchannel_words": ["aynen", "tamam", "evet", "hıhı"],
+    "cue_safe_words": ["tamam", "dedim", "dedik", "deyip"],
+    "cue_words": ["dedim", "diyelim", "dedik", "deyip"],
+    "_cue_aciklama": "Tek başına cümle olan onay kelimeleri (Aynen., Tamam.) ve cümle başındaki yeniden çekim işaretleri (Dedim) aday olur; cue_safe_words otomatik kesilir, diğerleri onay ekranında",
+    "silence_safe_score": 40,
+    "safe_score": 70,
+    "_safe_score_aciklama": "0-100. Bu puanın üstündeki adaylar otomatik onaylanır, altındakiler onay ekranında kontrol edilir",
+    "review": true,
+    "_review_aciklama": "true: kesmeden önce onay ekranını aç | false: sadece güvenli adayları otomatik kes",
+    "analysis_tracks": "auto",
+    "_analysis_tracks_aciklama": "auto = müzik içermeyen tüm açık ses kanalları | [1,2] gibi liste = sadece bu kanallar",
+    "text_cut": true,
+    "_text_cut_aciklama": "true: Metin kurgu sayfasında transkriptten silinen kelimeler kaba kurguda kesilir",
+    "mode": "cut",
+    "_mode_secenekleri": "cut = sessizlik ve ııı'ları kes | shorten = sessizlikleri keep_pause'a kısalt, ııı'ları kes | mark = hiçbir şey silme, sadece marker koy"
+  },
+
+  "retakes": {
+    "enabled": true,
+    "similarity": 0.6,
+    "safe_similarity": 0.9,
+    "safe_min_gap_sec": 30,
+    "window_sec": 300,
+    "min_words": 4,
+    "_aciklama": "Yeniden çekim: bir cümle window_sec içinde benzer şekilde yeniden söylendiyse önceki söyleyiş aday olur. safe_similarity üstü otomatik kesilir"
+  },
+
+  "repeats": {
+    "enabled": true,
+    "similarity": 0.75,
+    "extend_similarity": 0.55,
+    "min_lag_sec": 0.3,
+    "max_lag_sec": 4.0,
+    "safe_score": 70,
+    "_aciklama": "Tekrar tespiti (kaba kurgu adımı). Aynı ifade min_lag-max_lag sn arayla iki kez söylendiyse (yeniden başlama) ilk söyleyiş kesim adayı olur. similarity: sesin kendine benzerlik eşiği (0-1). Whisper'ın yazdığı arka arkaya tekrarlar da ('bu bu') aday olur"
+  },
+
+  "content_cut": {
+    "enabled": true,
+    "model": "",
+    "min_sec": 5.0,
+    "auto_cut": false,
+    "safe_score": 90,
+    "max_examples": 16,
+    "chunk_chars": 200000,
+    "max_tokens": 8000,
+    "_aciklama": "İçerik bloğu (kaba kurgu adımı, Claude API anahtarı ya da Claude hesabı gerekir; bağlanılamazsa atlanır). Claude transkriptte min_sec'ten uzun, atılacak blokları bulur: çekim arası konuşma, uzun yeniden çekim, editoryal kısaltma. Örnekler worker/content_examples.json'daki elle kurgulardan. model boşsa concepts.model kullanılır. auto_cut false: hepsi onay ekranında kontrol edilir; true: safe_score üstü otomatik kesilir. Sonuç analizde saklanır, model / min_sec değişince yeniden sorulur"
+  },
+
+  "mics": {
+    "pad_frames": 5,
+    "dominance_db": 3,
+    "clear_db": 6,
+    "above_noise_db": 10,
+    "min_speech_ms": 120,
+    "bridge_ms": 250,
+    "_aciklama": "Konuşan mikrofon adımı. pad_frames: konuşmanın önüne/arkasına bırakılan kare | dominance_db: bir mikrofon, kendi konuşma seviyesine göre en baskın kanala bu kadar yakınsa konuşuyor sayılır (üst üste konuşma) | clear_db: kalibrasyon için bir mikrofonun diğerlerinden en az bu kadar yüksek olduğu anlar kullanılır | above_noise_db: gürültü tabanının bu kadar üstü ses sayılır | min_speech_ms: bundan kısa sesler yok sayılır | bridge_ms: bundan kısa duraklamalar konuşmanın parçası sayılır"
+  },
+
+  "multicam": {
+    "wide_on_v1": true,
+    "_aciklama": "Çok kameralı take'lerde genel plan V1'e, konuşmacı kameraları üstteki kanallara (kapalı) konur; açı değiştirmek için ilgili klibi açmanız yeterli"
+  },
+
+  "publish": {
+    "enabled": true,
+    "platform": "YouTube",
+    "channel": "",
+    "tone": "samimi, bilgilendirici",
+    "brief": ""
+  },
+
+  "concepts": {
+    "enabled": true,
+    "provider": "auto",
+    "_provider_secenekleri": "auto = API anahtarı varsa API, yoksa Claude hesabı | anthropic = API anahtarı | claude_account = Claude masaüstü uygulaması / Claude Code ile giriş yapılmış hesap",
+    "model": "claude-sonnet-5-5",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "audience": "genel izleyici",
+    "max_concepts": 15
+  },
+
+  "creative": {
+    "model": "claude-opus-5-5",
+    "folder": "claude assetler",
+    "track_name": "Claude",
+    "default_seconds": 4,
+    "_aciklama": "Yaratıcı sekmesi: Claude'un ürettiği görsel/animasyonlar <proje klasörü>/<folder> içine kaydedilir ve timeline'da cümlenin başladığı yere, adı track_name olan bir video kanalına konur"
+  },
+
+  "color": {
+    "frames_per_clip": 8,
+    "target_face_luma": 0.58,
+    "target_white": 0.92,
+    "target_black": 0.03,
+    "max_stops": 1.0,
+    "skin_hue_deg": 123.0,
+    "skin_weight": 0.5,
+    "skin_chroma_min": 0.055,
+    "skin_chroma_max": 0.13,
+    "node_index": 1
+  }
+}
