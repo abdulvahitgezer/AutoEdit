@@ -6,7 +6,7 @@ kısımlarını güven puanıyla işaretler, siz onayladıktan sonra yeni bir ka
 Açıklanabilecek kavramları ve yayın paketini (başlık, açıklama, bölümler, etiketler, thumbnail)
 hazırlar, ayrıca renk düzeltmesi yapar.
 
-**Gereksinimler:** macOS (Apple Silicon önerilir), DaVinci Resolve **Studio** 19 veya 20, Homebrew.
+**Gereksinimler:** macOS (Apple Silicon önerilir), DaVinci Resolve **Studio** 19 ya da üstü (Resolve 21 ile kullanılıyor), Homebrew.
 
 ---
 
@@ -24,6 +24,8 @@ Betik şunları yapar:
 - Paneli Resolve'un script menüsüne ekler.
 
 Kurulumdan sonra Resolve'u yeniden başlatın. Panel **Workspace › Scripts › Utility › AutoEdit** altında açılır.
+Resolve'un harici betikleri çalıştırabilmesi için *Preferences › System › General › External scripting using* ayarı
+**Local** olmalı.
 
 > API anahtarını sonradan eklemek isterseniz `~/Library/Application Support/AutoEdit/anthropic_key`
 > dosyasına yazın. Anahtar yoksa Claude hesabınız kullanılır (aşağıda *Claude bağlantısı*); ikisi de yoksa
@@ -47,8 +49,12 @@ Diğer durumlar:
 1. Resolve'da bir proje açın. Ham klasörden çalışırken fps'i ayarlamanız gerekmez: montaj adımı ana kameranın fps'ini bulup timeline'ı ona uydurur (bkz. aşağıda).
 2. Panelde **Kaynak** seçin:
    - **Ham klasörden:** klasörleme → senkron → montaj timeline'ı → analiz → kurgu.
-   - **Açık timeline'dan:** kendi hazırladığınız timeline doğrudan analiz edilip kesilir. Proje klasörü boş bırakılırsa çıktılar `~/Movies/AutoEdit/<timeline adı>` klasörüne yazılır.
-3. Adımları işaretleyin ve **Çalıştır**'a basın.
+   - **Açık timeline'dan:** kendi hazırladığınız timeline doğrudan analiz edilip kesilir.
+3. **Proje klasörü** alanını boş bırakırsanız AutoEdit, açık projenin medyasına bakarak daha önce kullandığı klasörü
+   (içinde `_AutoEdit/state.json` olan) kendisi bulur: önce medya dosyalarının üst klasörlerine, sonra
+   `~/Movies/AutoEdit` altına bakar; analizi olan ve timeline'ı bu projede bulunan klasörü seçer, başka projenin
+   klasörünü almaz. Bulamazsa çıktılar `~/Movies/AutoEdit/<timeline adı>` klasörüne yazılır.
+4. Adımları işaretleyin ve **Çalıştır**'a basın.
 
 ### Onay ekranı
 
@@ -83,7 +89,7 @@ Kelime başını ya da sonunu yediğini görürseniz koruma paylarını artırı
 
 | Adım | Ne yapar |
 |---|---|
-| 1 · Klasörleme | Dosyaları ham video, ses, müzik, ek görsel, b-roll, logo ve lower third olarak ayırır. Diskte ve Resolve bin'lerinde aynı düzeni kurar. İşlem geri alınabilir. |
+| 1 · Klasörleme | Dosyaları kamera, mikrofon, görsel, b-roll, müzik, ses efekti ve "other" (isimlik, logo, ayraç, arka plan, altbant, sponsor) olarak ayırır. Diskte ve Resolve bin'lerinde aynı düzeni kurar (bkz. *Klasör düzeni*). Sponsor videoları ve isimlikler footage'a ve senkron montaja girmez. İşlem geri alınabilir. |
 | 2 · Senkron | Tüm kamera × mikrofon çiftlerini dalga formuyla eşler ve take'leri kurar. |
 | 3 · Montaj | Önce ana kameranın (toplam süresi en uzun kamera klipleri) fps'ini bulup timeline'ı ona uydurur. Sonra senkronlu, kesilmemiş montaj timeline'ını kurar. Çok kameralı çekimde açılar üst üste dizilir, her mikrofon ayrı kanala konur. |
 | 4 · Analiz | Timeline'daki konuşma kanallarını birleştirip Whisper ile kelime zamanlı transkript çıkarır. Müzik kanalları otomatik olarak dışarıda tutulur. |
@@ -104,6 +110,32 @@ yayin/                 yayin_paketi.md (kopyala-yapıştır), thumbnail_aday_*.j
 renk_cdl.json, autoedit.log, state.json
 ```
 
+## Klasör düzeni
+
+Klasörleme adımı diskte proje klasörünün altında ve Resolve bin'lerinde aynı düzeni kurar:
+
+```
+MediaFiles/
+  01_footages/            kamera kayıtları
+  02_audio/               mikrofonlar (Resolve'da kamerayla birlikte 01_footages bin'inde)
+  03_media/
+    01_images/            ek görseller
+    02_video/             b-roll
+    03_music/             müzik
+    04_sound_effect/      ses efektleri (whoosh, sfx)
+    05_other/             isimlik (kj), logo, ayraç, arka plan, altbant
+      <sponsor adı>/       sponsor dosyaları (ör. getir-finans, fluxus)
+```
+
+- **Sponsorlar** üç yolla tanınır: diskte zaten `05_other/<ad>/` ya da `sponsor/<ad>/` altında duruyorsa o klasörün
+  adıyla; `config.json` içindeki `organize.sponsors` listesinden (sponsor adı → dosya adında geçen kelimeler, ör.
+  `"getir-finans": ["getir", "gf"]`); adında "sponsor" geçiyorsa genel `sponsor` klasörüne. Yeni bir sponsor için
+  listeye bir satır eklemeniz yeterli.
+- **İsimlik ve grafikler:** `kj`, isimlik, altbant, logo, `seperator`, `bg`/`background`, `daire`, `isaretleyici` gibi
+  adlar ve `05_other` klasöründe duran dosyalar `05_other`'a gider.
+- `03_media` ya da `02_video` klasöründe duran videolar b-roll sayılır, footage'a taşınmaz.
+- Taşıma (`disk_mode: move`) geri alınabilir: geri alma listesi `_AutoEdit/organize_manifest_<zaman>.json` dosyasına yazılır.
+
 ## Yaratıcı sayfası (Claude ile görsel / animasyon)
 
 Paneldeki soldaki listenin en altındaki **✨ Yaratıcı** sayfası, transkriptteki bir cümle için Claude'a görsel ya da animasyon ürettirir:
@@ -121,9 +153,21 @@ Paneldeki soldaki listenin en altındaki **✨ Yaratıcı** sayfası, transkript
    içeren `.json` da durur). **Timeline'a yerleştir** işaretliyse dosya `07_Claude` bin'ine alınır ve cümlenin başladığı
    kareye, en üstteki **Claude** adlı video kanalına konur (o aralık doluysa yeni bir Claude kanalı açılır).
 
-**Claude bağlantısı:** API anahtarı varsa o kullanılır. Yoksa Claude **hesabınız** kullanılır: Claude masaüstü
-uygulamasıyla gelen ya da kurduğunuz `claude` (Claude Code) komutu çağrılır. Bunun için bir kez giriş yapmanız yeter:
-Terminal'de `claude` komutunu çalıştırıp `/login` yazın. Seçim `config.json` içinde `concepts.provider`
+Sayfa açılınca transkript kendiliğinden yüklenmeye çalışılır. Üretim başlamazsa sebebi sayfanın altındaki durum
+kutusunda turuncu bir uyarı olarak yazar: transkript yok (analizi olan klasörü seçin, 4. adımı çalıştırın ya da SRT
+seçin), cümle seçilmemiş ya da komut boş.
+
+**Claude bağlantısı:** API anahtarı (`~/Library/Application Support/AutoEdit/anthropic_key`) varsa o kullanılır.
+Yoksa Claude **hesabınız** kullanılır: Claude masaüstü uygulamasıyla gelen ya da kurduğunuz `claude` (Claude Code)
+komutu çağrılır. Bunun için bir kez giriş yapmanız yeter:
+
+1. Terminal'de `claude` komutunu çalıştırın. Komut bulunamazsa masaüstü uygulamasının içindeki sürümü çalıştırın:
+   `~/Library/Application Support/Claude/claude-code/<sürüm>/<kimlik>/claude.app/Contents/MacOS/claude`.
+2. Açılan ekranda `/login` yazıp **Claude account with subscription** seçeneğini seçin.
+3. Tarayıcıda Claude hesabınızla giriş yapıp izin verin, sonra `/exit` ile çıkın.
+
+Giriş yapılmamışsa Yaratıcı ve diğer Claude'lu adımlar "Claude hesabı hatası: Not logged in" der. Üretimler
+aboneliğinizin kullanım hakkından düşer. Seçim `config.json` içinde `concepts.provider`
 (`auto` | `anthropic` | `claude_account`), model `creative.model` ayarıyla değiştirilebilir. Bu bağlantı içerik bloğu,
 kavram ve yayın paketi adımlarında da kullanılır.
 
