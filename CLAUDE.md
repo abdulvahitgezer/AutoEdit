@@ -1,0 +1,73 @@
+# AutoEdit — çalışma notları
+
+Bu dosya, 16–27 Ekim 2026 arasındaki AutoEdit oturumlarının birleştirilmiş özetidir. Kullanıcı Türkçe konuşur; yanıtlar Türkçe olmalı.
+
+## Ne bu proje
+DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). Ham çekimden klasörleme, senkron, montaj, Whisper analizi ve kaba kurgu yapar. Ayrıntılı kullanım README.md'de.
+
+## Konumlar
+| Ne | Yol |
+|---|---|
+| Kaynak (asıl kopya, git) | `~/Desktop/AutoEdit` — dal `main`, uzak depo `github.com/abdulvahitgezer/AutoEdit` (gizli) |
+| Kurulu kopya (panelin çalıştırdığı kod) | `~/Library/Application Support/AutoEdit/app` |
+| Resolve panel dosyası | `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/AutoEdit.py` |
+| Python ortamı | `~/Library/Application Support/AutoEdit/venv` |
+| Kullanıcı ayarları | `~/Library/Application Support/AutoEdit/config.json` |
+| Claude API anahtarı (henüz yok) | `~/Library/Application Support/AutoEdit/anthropic_key` |
+| Eski yedek | `~/Downloads/AutoEdit-yedek-2026-10-26` |
+
+- Kaynak 27 Ekim'de `~/Downloads/AutoEdit`'ten taşındı; o yol artık yok.
+- İş akışı: önce kaynakta değiştir → testleri çalıştır → kurulu kopyaya ve panel dosyasına kopyala → kullanıcıya "paneli kapatıp yeniden açın" de.
+- Kurulu kopyaya yazmadan önce kaynakla farkına bak: başka oturumlar daha önce üzerine yazıp değişiklik kaybettirdi (24 Ekim'deki klasör şablonu 26 Ekim'de ezilmişti).
+- `pekin_kronolojik_liste.csv` eklentiyle ilgisiz (Pekin projesi için çekim sırası listesi); commit'lenmez.
+
+## Ortam notları
+- Resolve, Python betiklerini çalıştırmak için python.org'dan kurulan Python 3.12'yi ister; Homebrew Python yetmedi.
+- Mac: M4, 16 GB RAM, disk sık sık %95 dolu. Whisper (mlx-whisper, `large-v3-turbo`) 100 dk ses için 10–20 dk sürer, ~10 GB bellek tutar.
+- Claude bağlantısı: API anahtarı yoksa Claude masaüstü uygulamasındaki `claude` aracı kullanılır (hesapla `/login` yapıldı, 26 Ekim'de çalıştığı doğrulandı).
+- `gh` Homebrew ile kuruldu, `abdulvahitgezer` hesabıyla giriş yapılı.
+
+## Adımlar (panel sırası)
+1 Klasörleme · 2 Senkron · 3 Montaj · 4 Analiz (Whisper) · 5 Kaba kurgu · 6 Konuşan mikrofon · 7 Kavram tespiti · 8 Yayın paketi · 9 Renk düzeltme. Ayrıca numarasız "✎ Metin kurgu" (4'ün altında) ve "✨ Yaratıcı" sayfaları.
+
+## Eklenen özellikler (kronolojik)
+- **Sayfalı panel** (16 Eki): her adım için ayrı sayfa, durum/süre/kayıt.
+- **Metin kurgu** (17 Eki): transkriptten silinen kelimeler kesim olur; `_AutoEdit/transkript/metin_kurgu.json`. Analiz yeniden çalışırsa eski düzenleme kullanılmaz.
+- **Durdur düğmesi** (17 Eki): çalışan worker'ı alt işlemleriyle öldürür; sıradaki adımı atlar. Resolve'un kendi işlemleri yarıda kesilemez.
+- **6 · Konuşan mikrofon** (18 Eki): kaba kurgunun kopyasında, her mikrofon yalnız sahibi konuşurken açık (±5 kare pay), diğer parçalar disabled.
+- **Timeline adı sorma** (18 Eki): 5 ve 6. adımlar yeni timeline adını sorar.
+- **Akustik tekrar tespiti** (18 Eki): Whisper'ın yazmadığı tekrarları sesin öz-benzerliğiyle bulur ("Tekrar" adayı).
+- **Elle kurguya göre ayar** (23 Eki): kısa duraklama (enerji temelli), yeniden çekim, onay/işaret kelimesi ("Tamam.", baştaki "Dedim") adayları.
+- **İçerik bloğu** (23 Eki): Claude 5 sn+ çekim arası/yeniden çekim/editoryal blokları önerir; `worker/content.py`, örnekler `worker/content_examples.json`. Otomatik kesilmez, onay ekranında karar verilir. Gerçek API ile ölçülmedi (vekil ölçüm: önerilen sürenin %95–98'i elle de atılmış).
+- **Yaratıcı sayfası** (26 Eki, öbür bilgisayardan birleştirildi): transkriptten cümle seç → Claude PNG ya da şeffaf MOV üretir → `claude assetler` klasörü ve "Claude" kanalı. Çoklu seçim kopyalama ve "Metin olarak göster" eklendi.
+- **Montajda fps uydurma** (24 Eki): ana kameranın fps'i bulunur; boş projede proje fps'i, aksi halde montaj timeline fps'i ayarlanır.
+- **Klasör şablonu** (26 Eki): `MediaFiles/01_footages`, `02_audio`, `03_media/01_images|02_video|03_music|04_sound_effect|05_other`. Sponsorlar `05_other/<sponsor>`, isimlik/logo/ayraç `05_other`; footage'a girmezler (`autoedit/classify.py`, `organize.sponsors`).
+- **Proje klasörünü otomatik bulma** (26 Eki): alan boşken açık projenin `_AutoEdit/state.json`'u aranır; Yaratıcı sekmesi transkript yoksa turuncu uyarı gösterir.
+
+## Çözülen hatalar (tekrar çıkarsa)
+- **Klipler arasında 1 kare boşluk** (16 Eki): Resolve 21 bitiş karesini dahil etmiyor. `resolve_ops.place` ilk parçayı ölçüp uyarlıyor.
+- **Fransa'da 2–7 karelik boşluk ve ses kayması** (24 Eki): kamera 25 fps, timeline 24 fps. Kaynak kareleri artık ses dahil klibin kendi fps'iyle hesaplanıyor, uzunluk yukarı yuvarlanıyor. Eski fransa timeline'larında ses dakikalarca kaymış; düzeltilmiş olanı "Kaba Kurgu metinden - düzeltildi".
+- **"İlerleme durdu"** (23 Eki): genelde takılma değil. Ya Whisper yavaş ilerliyor ya da onay ekranı Resolve'un arkasında bekliyor. Önce `autoedit.log`'a bak.
+- **Yaratıcı üretmiyor** (26 Eki): `claude` girişi yoktu ya da panel transkriptsiz boş klasöre bakıyordu.
+
+## Resolve API sınırları
+- Geçiş/fade eklenemez (elle kurgu her kesime 2 karelik ses geçişi koyuyor). Olası yol: FCPXML/OTIO + `ImportTimelineFromFile`, denenmedi.
+- Timeline fps'i yalnız tam sayı kabul eder; kesirli fps yalnız timeline'sız projede proje fps'i olarak ayarlanabilir.
+- WAV'lar havuza alındıkları andaki proje fps'iyle sayılır.
+- Resolve'un ücretsiz sürümü panel betiklerini çalıştırmaz.
+
+## Değerlendirme (elle kurgu setleri)
+- Setler `tests/data/`: `israil_secim_elle`, `ates_olcer_ideoloji_elle`, `fransa_protesto_elle` (her birinde `analiz.json` + `elle_kesim.json`).
+- Çalıştırma: `"$HOME/Library/Application Support/AutoEdit/venv/bin/python" tests/eval_elle_kurgu.py` (`--claude` içerik bloğunu gerçek API ile dener; anahtar gerekir).
+- Güncel ortalama F1: 0,776 (israil 0,781, ateş ölçer 0,791, fransa 0,756). Fransa'nın "elle de kesilmiş" eşiği %80, diğerleri %85.
+- Kenar payı denemesi: `pause_tail_frames 1 / pause_head_frames -1` F1'i 0,788'e çıkarıyor ama tık riskini %5,9 → %15,1 yapıyor; ses geçişi olmadan güvenli değil. Varsayılan 0/0 kaldı.
+- Diğer testler: `test_timemap`, `test_repeats`, `test_pipeline_mock` (sahte Resolve; `AUTOEDIT_CAM_FPS`, `AUTOEDIT_PROJECT_HAS_TL`, `AUTOEDIT_LOCK_FPS`), `test_panel_mock`, `test_content`, `test_creative`.
+
+## Açık işler / bekleyenler
+- Claude API anahtarı yok; içerik bloğu hesap üzerinden (`claude`) çalışıyor ama gerçek doğruluğu ölçülmedi.
+- Ses geçişi ekleme ve kenar payı değişikliği kullanıcı tarafından "şimdilik gerek yok" denerek bırakıldı.
+- Sıra değiştirme (sponsoru araya taşıma, kapanışı sona alma) AutoEdit'te yok.
+- 2–5 sn'lik yarım cümle/kısa tekrar kesimleri zayıf yakalanıyor.
+- Gerçek Resolve'da doğrulanmayanlar: boş projede kesirli proje fps'i ve WAV yeniden alma; Yaratıcı sayfasında çoklu seçim kopyalama.
+- Medya havuzunda `kaba_kurgu_altyazi.srt` aynı adla yeniden kullanılıyor (eski sürüm kalıyor); düzeltilmedi.
+- "orta sınıf" projesi (`/Volumes/T7 Zeren/orta-sinif`) analiz edildi ama elle kurgu seti olarak eklenmedi; drp'deki medya yolları `T7 Shield`'i gösteriyor.
