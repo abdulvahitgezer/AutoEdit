@@ -201,6 +201,44 @@ class Disp:
         assert "Transkript yüklenmedi — üretim başlamadı" in it["CrStatus"].Text, it["CrStatus"].Text
         print("UYARI:", it["CrStatus"].Text)
 
+        # Genel bakıştaki Claude sohbeti: gönder → yanıt → oturum devamı → durdur → yeni sohbet
+        def wait_chat(cond, secs=20):
+            end = time.time() + secs
+            while time.time() < end and not cond():
+                tick()
+                time.sleep(0.1)
+            tick()
+        it["Root"].Text = WORK
+        main_win.fire(navs[0], "Clicked")
+        assert "Henüz mesaj yok" in it["ChatView"].HTML, it["ChatView"].HTML
+        it["ChatInput"].PlainText = "en büyük kesimler hangileri?"
+        main_win.fire("ChatSend", "Clicked")
+        wait_chat(lambda: "Yanıt" in it["ChatStatus"].Text)
+        view = it["ChatView"].HTML
+        assert "Tamam: en büyük kesimler" in view and "Read: _AutoEdit/state.json" in view, view
+        assert view.count("Tamam: en büyük kesimler") == 1, "yanıt iki kez eklendi"
+        assert it["ChatInput"].PlainText == "" and not it["ChatStop"].Enabled
+        hist_path = os.path.join(WORK, "_AutoEdit", "claude_sohbet.json")
+        with open(hist_path, encoding="utf-8") as f:
+            assert '"sess-1"' in f.read()
+        it["ChatWrite"].Checked = True
+        it["ChatInput"].PlainText = "devam et"
+        main_win.fire("ChatSend", "Clicked")
+        wait_chat(lambda: "Tamam: devam et" in it["ChatView"].HTML)
+        with open(FAKE_LOG, encoding="utf-8") as f:
+            a = [__import__("json").loads(ln) for ln in f][-1]["args"]
+        assert a[a.index("--resume") + 1] == "sess-1" and "Bash" in a[a.index("--tools") + 1], a
+        it["ChatInput"].PlainText = "uzun bir iş yap"
+        main_win.fire("ChatSend", "Clicked")
+        wait_chat(lambda: it["ChatStop"].Enabled, 5)
+        assert it["ChatStop"].Enabled
+        main_win.fire("ChatStop", "Clicked")
+        wait_chat(lambda: "Durduruldu" in it["ChatStatus"].Text, 10)
+        assert "Durduruldu" in it["ChatStatus"].Text, it["ChatStatus"].Text
+        main_win.fire("ChatNew", "Clicked")
+        assert "Henüz mesaj yok" in it["ChatView"].HTML and not os.path.exists(hist_path)
+        print("SOHBET:", it["ChatStatus"].Text)
+
     def ExitLoop(self): pass
 
 
@@ -238,9 +276,13 @@ if __name__ == "__main__":
         c["worker_python"], c["ffmpeg"], c["ffprobe"] = tpm.CFG["worker_python"], tpm.CFG["ffmpeg"], tpm.CFG["ffprobe"]
         c["speech"]["review"] = True
         c["source"] = "folder"  # kullanıcının config.json'undaki kaynak seçimi testi etkilemesin
+        c["claude_cli"] = os.path.join(HERE, "fake_claude.py")  # sohbet sahte claude komutuyla
+        c["chat"]["allow_changes"] = False
         return c
     config.load = load
     config.save_user = lambda c: None
+    FAKE_LOG = os.path.join(WORK, "fake_claude.log")
+    os.environ["FAKE_CLAUDE_LOG"] = FAKE_LOG
     fr = tpm.FakeResolve()
     ui, disp = UI(), Disp()
     SRT = os.path.join(WORK, "deneme.srt")

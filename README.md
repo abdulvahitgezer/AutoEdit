@@ -136,6 +136,25 @@ MediaFiles/
 - `03_media` ya da `02_video` klasöründe duran videolar b-roll sayılır, footage'a taşınmaz.
 - Taşıma (`disk_mode: move`) geri alınabilir: geri alma listesi `_AutoEdit/organize_manifest_<zaman>.json` dosyasına yazılır.
 
+## Claude ile konuş (Genel bakış sayfası)
+
+Genel bakış sayfasının altındaki sohbet kutusuna, açık projeye özel istediğiniz işi yazıp **Gönder**'e basın:
+"kaba kurgudaki en uzun kesimleri listele", "bu projede neden boşluk kaldı?", "Mikrofon timeline'ının bir
+kopyasında sponsor bölümünü sona taşı" gibi.
+
+- Claude, Claude Code (`claude` komutu) olarak proje klasöründe çalışır. Proje klasörünü, `_AutoEdit` içindeki
+  analizi, transkripti ve kayıtları okuyabilir. Açık Resolve projesinin ve timeline'ların adlarını da bilir.
+- **Claude değişiklik yapabilsin** kapalıyken (varsayılan) yalnızca dosya okur. Açıkken komut çalıştırabilir,
+  dosya yazabilir ve Resolve'a dışarıdan bağlanıp timeline'larla çalışabilir. Bunun için Resolve'da
+  *Tercihler > Sistem > Genel > External scripting using = Local* ayarlı olmalı. Medya dosyalarını silmemesi,
+  var olan timeline yerine kopyasında çalışması ve büyük işlerden önce onay istemesi söylenir.
+- Claude'un yaptığı her adım (okuduğu dosya, çalıştırdığı komut) sohbette gri satır olarak görünür.
+  **Durdur** çalışan isteği hemen keser.
+- Sohbet projeye kaydedilir (`_AutoEdit/claude_sohbet.json`); panel yeniden açılınca aynı projede kaldığı
+  yerden devam eder. **Yeni sohbet** eskisini `.eski.json` olarak saklayıp temiz başlar.
+- Bağlantı Yaratıcı sayfasındakiyle aynıdır: API anahtarı varsa o, yoksa Claude hesabınız (`/login`).
+  Ayarlar `config.json` → `chat` (`model`, `allow_changes`, `timeout_sec`).
+
 ## Yaratıcı sayfası (Claude ile görsel / animasyon)
 
 Paneldeki soldaki listenin en altındaki **✨ Yaratıcı** sayfası, transkriptteki bir cümle için Claude'a görsel ya da animasyon ürettirir:
@@ -197,7 +216,8 @@ APP=~/Library/Application\ Support/AutoEdit
 python3 tests/test_timemap.py                    # adaylar, take kurma, altyazı, sınıflandırma
 python3 tests/test_pipeline_mock.py /tmp/ae      # 3 çekim senaryosu uçtan uca (sahte Resolve)
 AUTOEDIT_CAM_FPS=30 AUTOEDIT_END_EXCLUSIVE=1 python3 tests/test_pipeline_mock.py /tmp/ae  # kamera/timeline fps farkı, Resolve 21
-python3 tests/test_panel_mock.py /tmp/ae         # panel + onay ekranı + Yaratıcı sayfası (sahte arayüz)
+python3 tests/test_panel_mock.py /tmp/ae         # panel + onay ekranı + Yaratıcı + Claude sohbeti (sahte arayüz)
+python3 tests/test_chat.py /tmp/ae               # Claude sohbeti: oturum devamı, durdurma, geçmiş (sahte claude komutu)
 python3 tests/test_creative.py /tmp/ae           # Yaratıcı: PNG/MOV çizimi ve timeline'a yerleştirme (sahte Claude)
 python3 tests/test_content.py                    # içerik bloğu (sahte Claude yanıtı)
 <venv>/bin/python tests/eval_elle_kurgu.py       # elle kaba kurgularla karşılaştırma (+ içerik bloğu sonuçları)

@@ -168,6 +168,13 @@
     "_aciklama": "Yaratıcı sekmesi: Claude'un ürettiği görsel/animasyonlar <proje klasörü>/<folder> içine kaydedilir ve timeline'da cümlenin başladığı yere, adı track_name olan bir video kanalına konur"
   },
 
+  "chat": {
+    "model": "claude-opus-5-5",
+    "allow_changes": false,
+    "timeout_sec": 1800,
+    "_aciklama": "Genel bakıştaki Claude sohbeti: proje klasöründe çalışan Claude Code (claude komutu). allow_changes kapalıyken yalnızca dosya okur; açıkken komut çalıştırır, dosya yazar ve Resolve'a dışarıdan bağlanır. Sohbet <proje>/_AutoEdit/claude_sohbet.json içinde saklanır"
+  },
+
   "color": {
     "frames_per_clip": 8,
     "target_face_luma": 0.58,

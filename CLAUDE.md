@@ -42,6 +42,7 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - **Yaratıcı sayfası** (26 Eki, öbür bilgisayardan birleştirildi): transkriptten cümle seç → Claude PNG ya da şeffaf MOV üretir → `claude assetler` klasörü ve "Claude" kanalı. Çoklu seçim kopyalama ve "Metin olarak göster" eklendi.
 - **Montajda fps uydurma** (24 Eki): ana kameranın fps'i bulunur; boş projede proje fps'i, aksi halde montaj timeline fps'i ayarlanır.
 - **Klasör şablonu** (26 Eki): `MediaFiles/01_footages`, `02_audio`, `03_media/01_images|02_video|03_music|04_sound_effect|05_other`. Sponsorlar `05_other/<sponsor>`, isimlik/logo/ayraç `05_other`; footage'a girmezler (`autoedit/classify.py`, `organize.sponsors`).
+- **Claude ile konuş** (28 Eki): Genel bakış sayfasında proje özelinde sohbet; `autoedit/chat.py`, `claude` CLI proje klasöründe `--resume` ile çalışır, geçmiş `_AutoEdit/claude_sohbet.json`. "Değişiklik yapabilsin" kapalıyken yalnız Read/Glob/Grep; açıkken Bash/Edit/Write (Resolve'a dışarıdan bağlanma dahil). Gerçek Resolve içinde henüz denenmedi.
 - **Proje klasörünü otomatik bulma** (26 Eki): alan boşken açık projenin `_AutoEdit/state.json`'u aranır; Yaratıcı sekmesi transkript yoksa turuncu uyarı gösterir.
 
 ## Çözülen hatalar (tekrar çıkarsa)

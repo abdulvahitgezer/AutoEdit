@@ -3,6 +3,7 @@
 Kurulum sonrası: Resolve > Workspace > Scripts > Utility > AutoEdit
 Panel, genel bakış sayfası ve her adım için ayrı bir sayfadan oluşur.
 """
+import html
 import json
 import os
 import queue
@@ -17,6 +18,7 @@ if APP_HOME not in sys.path:
     sys.path.insert(0, APP_HOME)
 
 from autoedit import candidates as cmod  # noqa: E402
+from autoedit import chat as chatmod  # noqa: E402
 from autoedit import config as cfgmod  # noqa: E402
 from autoedit import creative  # noqa: E402
 from autoedit import textcut  # noqa: E402
@@ -92,7 +94,13 @@ FIELDS = {
     "color": [("Frames", "int", "color", "frames_per_clip", "Klip başına örnek kare", None),
               ("MaxStops", "float", "color", "max_stops", "En fazla düzeltme (stop)", None)],
     "textcut": [("TxEnable", "check", "speech", "text_cut", "Metinden silinenleri kaba kurguda kes", None)],
+    "chat": [("ChatWrite", "check", "chat", "allow_changes",
+              "Claude değişiklik yapabilsin (komut çalıştırma, dosya yazma, Resolve)", None)],
 }
+CHAT_HINT = ("<b>Claude ile konuş</b> — bu projeye özel istediğiniz işi yazın. Claude proje klasörünü, analizi ve "
+             "kayıtları okuyabilir; değişiklik izni verirseniz Resolve'da timeline kopyası açıp düzenleyebilir. "
+             "Sohbet projeye kaydedilir ve panel yeniden açılınca devam eder.")
+CHAT_STYLE = {"user": "#7fb2ff", "claude": "#ffb454", "error": "#ff6b6b"}
 
 # Soldaki sayfa listesi: genel bakış, adımlar ve analizden sonra metin kurgu sayfası
 PAGE_KEYS = ["overview"] + STEP_ORDER
@@ -288,7 +296,19 @@ def main():
         ui.Label({"ID": "Status", "Weight": 0, "WordWrap": True, "StyleSheet": STATUS_STYLE,
                   "Text": "<b>Durum:</b> hazır — çalışan adım yok."}),
         ui.Label({"Text": "<b>Tüm kayıt</b>", "Weight": 0}),
-        ui.TextEdit({"ID": "LogBox", "ReadOnly": True, "Weight": 1}),
+        ui.TextEdit({"ID": "LogBox", "ReadOnly": True, "Weight": 0.45}),
+        ui.Label({"Text": CHAT_HINT, "Weight": 0, "WordWrap": True}),
+        ui.TextEdit({"ID": "ChatView", "ReadOnly": True, "Weight": 1}),
+        ui.TextEdit({"ID": "ChatInput", "Weight": 0.25, "AcceptRichText": False,
+                     "PlaceholderText": "ör. Kaba kurgudaki en uzun 10 kesimi listele · 'Mikrofon' timeline'ının bir "
+                                        "kopyasında sponsor bölümünü sona taşı · Bu projede neden boşluk kaldı?"}),
+        ui.HGroup({"Weight": 0}, [
+            ui.Button({"ID": "ChatSend", "Text": "➤  Gönder", "Weight": 0}),
+            ui.Button({"ID": "ChatStop", "Text": "■  Durdur", "Enabled": False, "Weight": 0}),
+            ui.Button({"ID": "ChatNew", "Text": "Yeni sohbet", "Weight": 0}),
+            field_widget(*FIELDS["chat"][0][:5]),
+        ]),
+        ui.Label({"ID": "ChatStatus", "Weight": 0, "WordWrap": True, "Text": ""}),
     ])
     pages = {"overview": overview}
     for s in STEP_ORDER:
@@ -416,6 +436,8 @@ def main():
     steps_st = {s: {"status": "idle", "frac": 0.0, "t0": None, "t1": None, "note": ""} for s in STEP_ORDER}
     cur = {"step": None, "page": 0, "ticks": 0}
     cr = {"tl": None, "segs": [], "rows": {}, "active": False}
+    ch = {"root": None, "hist": {"session_id": None, "messages": []}, "chat": None, "thread": None,
+          "q": queue.Queue(), "t0": 0.0}
 
     def close_step(s, final):
         st = steps_st[s]
@@ -509,6 +531,8 @@ def main():
             tx_load(quiet=True)
         if PAGE_KEYS[i] == "creative" and not cr["segs"] and not cr["active"]:
             on_cr_load(None)  # transkript varsa hemen gelsin, yoksa uyarı durum kutusunda görünsün
+        if PAGE_KEYS[i] == "overview" and items["Root"].Text.strip():
+            ch_load(os.path.expanduser(items["Root"].Text.strip()))
         render_status()
 
     # ------------------------------------------------------------ onay ekranı
@@ -704,6 +728,7 @@ def main():
         for s in changed - {None}:
             set_log("Log_" + s, step_lines[s])
         render_status()
+        ch_tick()
         cur["ticks"] += 1
         if cur["ticks"] % 10 == 0:  # açık sayfanın çıktılarını ~3 sn'de bir yenile
             refresh_outputs(PAGE_KEYS[cur["page"]])
@@ -793,6 +818,7 @@ def main():
             items["Root"].Text = str(path)
             refresh_outputs(PAGE_KEYS[cur["page"]])
             tx["an"] = None  # başka proje: transkript yeniden yüklenmeli
+            ch_load(os.path.expanduser(str(path)))  # o projenin sohbeti
 
     def collect_cfg():
         c = cfgmod.load()
@@ -990,6 +1016,8 @@ def main():
         subprocess.Popen(["open", "-t", cfgmod.USER_CONFIG])
 
     def on_close(ev):
+        if ch["chat"] is not None:
+            ch["chat"].stop()
         if worker["thread"] and worker["thread"].is_alive():
             worker["stop"] = True
             review["event"].set()
@@ -1191,6 +1219,141 @@ def main():
             sink("Yaratıcı: henüz üretilmiş bir dosya yok.")
             tick()
 
+    # ------------------------------------------------------------ Claude sohbeti
+    def ch_active():
+        return bool(ch["thread"] and ch["thread"].is_alive()) or (timer is None and ch["chat"] is not None)
+
+    def ch_render():
+        parts = []
+        for m in ch["hist"]["messages"]:
+            body = html.escape(m.get("text", "")).replace("\n", "<br>")
+            role = m.get("role")
+            if role in ("user", "claude"):
+                who = "Siz" if role == "user" else "Claude"
+                parts.append(f"<p><b style='color:{CHAT_STYLE[role]}'>{who}</b> "
+                             f"<span style='color:#777'>{html.escape(m.get('t', ''))}</span><br>{body}</p>")
+            elif role == "error":
+                parts.append(f"<p style='color:{CHAT_STYLE['error']}'><b>✖</b> {body}</p>")
+            else:  # tool / info: Claude'un ne yaptığı
+                parts.append(f"<div style='color:#8a8a8a'>· {body}</div>")
+        if not parts:
+            parts.append("<p style='color:#8a8a8a'><i>Henüz mesaj yok. Bu projeyle ilgili bir istek yazıp Gönder'e "
+                         "basın.</i></p>")
+        items["ChatView"].HTML = "".join(parts)
+        try:
+            items["ChatView"].MoveCursor(11)  # QTextCursor.End
+        except Exception:
+            pass
+
+    def ch_load(root):
+        """Proje değiştiyse o projenin kayıtlı sohbetini getir."""
+        if root == ch["root"] or ch_active():
+            return
+        ch.update(root=root, hist=chatmod.load_history(root) if os.path.isdir(root) else
+                  {"session_id": None, "messages": []})
+        ch_render()
+
+    def ch_add(role, text):
+        ch["hist"]["messages"].append({"role": role, "text": text, "t": time.strftime("%d.%m %H:%M")})
+
+    def ch_tick():
+        changed = False
+        while True:
+            try:
+                kind, val = ch["q"].get_nowait()
+            except queue.Empty:
+                break
+            changed = True
+            if kind == "done":
+                ch["hist"]["session_id"] = val.get("session_id")
+                text = (val.get("text") or "").strip()
+                last = next((m["text"] for m in reversed(ch["hist"]["messages"]) if m["role"] != "tool"), None)
+                if val.get("error"):
+                    ch_add("error", text or "Claude yanıt vermedi.")
+                elif text and text != last:
+                    ch_add("claude", text)
+                ch["chat"] = None
+                try:
+                    chatmod.save_history(ch["root"], ch["hist"])
+                except OSError as exc:
+                    sink(f"Sohbet kaydedilemedi: {exc}")
+                items["ChatStatus"].Text = ("Durduruldu." if text == "Durduruldu." else
+                                            f"Yanıt {time.time() - ch['t0']:.0f} sn'de geldi.")
+            else:
+                ch_add({"text": "claude"}.get(kind, kind), val)
+        if changed:
+            ch_render()
+        busy = ch_active()
+        if items["ChatStop"].Enabled != busy:
+            items["ChatStop"].Enabled = busy
+        if busy:
+            items["ChatStatus"].Text = (f"<b>Claude çalışıyor…</b> {time.time() - ch['t0']:.0f} sn — "
+                                        "Durdur ile kesebilirsiniz.")
+
+    def ch_job(obj, message, sid, sysp, allow):
+        try:
+            r = obj.run(message, sid, sysp, allow)
+        except Exception as exc:
+            r = {"text": f"Sohbet hatası: {exc}", "session_id": sid, "error": True}
+        ch["q"].put(("done", r))
+
+    def on_chat_send(ev):
+        if ch_active():
+            items["ChatStatus"].Text = "Claude hâlâ önceki mesajı yanıtlıyor — bitmesini bekleyin ya da Durdur'a basın."
+            return
+        message = (items["ChatInput"].PlainText or "").strip()
+        if not message:
+            items["ChatStatus"].Text = "Önce bir mesaj yazın."
+            return
+        c = collect_cfg()
+        root = resolve_root(c)
+        if not root or not os.path.isdir(root):
+            items["ChatStatus"].Text = ("<span style='color:#ffb454'><b>⚠ Proje klasörü yok.</b> Üstteki alandan "
+                                        "projenin klasörünü seçin; sohbet o projeye kaydedilir.</span>")
+            return
+        ch_load(root)
+        cfgmod.save_user(_merge_user(c))
+        try:
+            rctx = ResolveContext(res)
+        except Exception:
+            rctx = None
+        allow = bool(c["chat"].get("allow_changes"))
+        sysp = chatmod.system_prompt(root, chatmod.project_context(rctx, root, _read_state(root)), allow, running())
+        ch_add("user", message)
+        if not allow:
+            ch_add("info", "Salt okuma: Claude dosyaları okuyabilir ama değişiklik yapamaz.")
+        items["ChatInput"].PlainText = ""
+        chatmod.save_history(root, ch["hist"])
+        ch_render()
+        ch["t0"] = time.time()
+        ch["chat"] = chatmod.Chat(c, root, lambda kind, text: ch["q"].put((kind, text)))
+        args = (ch["chat"], message, ch["hist"]["session_id"], sysp, allow)
+        if timer is None:
+            ch_job(*args)
+            return ch_tick()
+        ch["thread"] = threading.Thread(target=ch_job, args=args, daemon=True)
+        ch["thread"].start()
+        ch_tick()
+
+    def on_chat_stop(ev):
+        if ch["chat"] is not None:
+            ch["chat"].stop()
+            items["ChatStatus"].Text = "Durduruluyor…"
+
+    def on_chat_new(ev):
+        if ch_active():
+            items["ChatStatus"].Text = "Claude çalışırken yeni sohbet başlatılamaz — önce Durdur'a basın."
+            return
+        root = ch["root"] or os.path.expanduser(items["Root"].Text.strip())
+        if root and os.path.isdir(root):
+            chatmod.reset_history(root)
+        ch.update(root=root, hist={"session_id": None, "messages": []})
+        ch_render()
+        items["ChatStatus"].Text = "Yeni sohbet — önceki sohbet _AutoEdit klasöründe .eski.json olarak saklandı."
+
+    win.On.ChatSend.Clicked = on_chat_send
+    win.On.ChatStop.Clicked = on_chat_stop
+    win.On.ChatNew.Clicked = on_chat_new
     win.On.Browse.Clicked = on_browse
     win.On.Run.Clicked = on_run
     win.On.Stop.Clicked = on_stop
@@ -1220,6 +1383,7 @@ def main():
         getattr(win.On, "Out_" + s).Clicked = lambda ev, s=s: on_step_out(s)
         getattr(win.On, "Stop_" + s).Clicked = lambda ev, s=s: on_step_stop(s)
     win.Show()
+    ch_render()
     show_page(0)
     sink("AutoEdit hazır. Kaynağı seçin; tüm adımları Genel bakış'tan, tek bir adımı kendi sayfasından çalıştırın.")
     tick()
