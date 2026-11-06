@@ -194,6 +194,76 @@ class ResolveContext:
         self.project.SetCurrentTimeline(tl)
         return tl
 
+    def unique_timeline_name(self, name):
+        existing = {self.project.GetTimelineByIndex(i + 1).GetName()
+                    for i in range(self.project.GetTimelineCount())}
+        base, n = name, 2
+        while name in existing:
+            name = f"{base} ({n})"
+            n += 1
+        return name
+
+    def export_otio(self, tl, path):
+        """Timeline'ı OTIO dosyası olarak yazar; API desteklemiyorsa False."""
+        kind = getattr(self.resolve, "EXPORT_OTIO", None)
+        if kind is None or not hasattr(tl, "Export"):
+            return False
+        try:
+            return bool(tl.Export(path, kind, getattr(self.resolve, "EXPORT_NONE", 0)))
+        except Exception:
+            return False
+
+    def import_otio(self, path, name, bin_path=None):
+        """OTIO dosyasından timeline kurar. Klipler havuzdaki mevcut medyaya bağlanır (kopya eklenmez):
+        sourceClipsFolders alt klasörlere inmediği için medya içeren her klasör tek tek verilir."""
+        if not hasattr(self.mp, "ImportTimelineFromFile"):
+            return None
+        folders = []
+
+        def walk(f):
+            if any(c.GetClipProperty("Type") != "Timeline" for c in f.GetClipList() or []):
+                folders.append(f)
+            for s in f.GetSubFolderList() or []:
+                walk(s)
+        walk(self.root)
+        if bin_path:
+            self.mp.SetCurrentFolder(self.ensure_bin(bin_path))
+        try:
+            tl = self.mp.ImportTimelineFromFile(path, {"timelineName": self.unique_timeline_name(name),
+                                                       "importSourceClips": False,
+                                                       "sourceClipsFolders": folders})
+        except Exception:
+            tl = None
+        self.mp.SetCurrentFolder(self.root)
+        if tl:
+            self.project.SetCurrentTimeline(tl)
+        return tl
+
+    def check_import(self, tl, counts, fps):
+        """İçe aktarılan timeline'ı doğrular; sorun varsa açıklama döndürür. counts: [(tür, ad, parça)]
+        kaynaktaki kanal sırasıyla. Her kanalın klip sayısı ve baş/orta/son klibin medya bağlantısı bakılır."""
+        if abs(self.timeline_fps(tl) - fps) > 0.01:
+            return f"timeline {self.timeline_fps(tl):g} fps açıldı (beklenen {fps:g})"
+        idx = {"video": 0, "audio": 0}
+        for kind, name, n in counts:
+            ttype = str(kind).lower()
+            if ttype not in idx:
+                continue
+            idx[ttype] += 1
+            items = tl.GetItemListInTrack(ttype, idx[ttype]) or []
+            if len(items) != n:
+                return f"'{name}' kanalında {len(items)} klip var (beklenen {n})"
+            for it in {id(i): i for i in (items[:1] + items[len(items) // 2:][:1] + items[-1:])}.values():
+                if it.GetMediaPoolItem() is None:
+                    return f"'{name}' kanalındaki klipler medya havuzundaki dosyaya bağlanamadı"
+        return None
+
+    def delete_timeline(self, tl):
+        try:
+            return bool(self.mp.DeleteTimelines([tl]))
+        except Exception:
+            return False
+
     def duplicate_timeline(self, tl, name, bin_path=None):
         """Timeline'ın tam kopyasını (klipler, marker'lar, altyazılar) oluşturup açar."""
         existing = {self.project.GetTimelineByIndex(i + 1).GetName()

@@ -16,7 +16,7 @@ import os
 import time
 
 from . import candidates as cmod
-from . import classify, micsplit, report, sessions, textcut
+from . import classify, micsplit, otiocut, report, sessions, textcut
 from .timemap import TimeMap, build_captions, captions_to_srt
 from .util import Cancelled, State, claude_available, reset_cancel, run_worker
 
@@ -528,21 +528,43 @@ class Pipeline:
         with open(self.state.file("kesim_adaylari.json"), "w", encoding="utf-8") as f:
             json.dump(cands, f, ensure_ascii=False, indent=1)
 
-    def apply_cut(self, cands, src_tl, fps, total_frames, name=None):
-        cuts = cmod.cut_frames(cands, fps, total_frames)
-        keeps = cmod.keep_frames(cuts, total_frames)
-        items = self.r.read_timeline(src_tl)
-        snap = int(self.cfg["speech"].get("snap_edit_frames", 3))
-        if snap > 0:  # kaynakta önceki kesimler varsa sınırları onlara yapıştır: tek karelik kırpıntı kalmasın
-            edges = [e for i in items if i.get("mpi") for e in (i["start"], i["end"])]
-            n_before = len(keeps)
-            snapped = cmod.snap_keeps(keeps, edges, snap)
-            moved = sum(1 for x, y in zip(keeps, snapped) if x != y) if len(snapped) == n_before else None
-            keeps = snapped
-            if moved or len(keeps) != n_before:
-                self.log(f"  Kesim sınırları kaynaktaki mevcut kesim noktalarına yapıştırıldı "
-                         f"(≤{snap} kare kırpıntılar kesildi)")
-        name = name or f"Kaba Kurgu - {self.name} - {time.strftime('%d.%m %H.%M')}"
+    def _via_otio(self, src_tl, name, fps, make, stem):
+        """Yeni timeline'ı OTIO üzerinden tek seferde kurar: kaynak dışa aktarılır, make(otio) ile
+        dönüştürülür, içe aktarılıp doğrulanır. Olmazsa None döner (çağıran eski yola düşer).
+        Dönüş: (timeline, klip sayısı)."""
+        src_path = self.state.file(f"{stem}_kaynak.otio")
+        if not self.r.export_otio(src_tl, src_path):
+            self.log("  Timeline OTIO olarak dışa aktarılamadı — klipler tek tek eklenecek (uzun sürebilir)")
+            return None
+        with open(src_path, encoding="utf-8") as f:
+            src = json.load(f)
+        why = otiocut.unsupported(src)
+        if why:
+            self.log(f"  {why} — klipler tek tek eklenecek (uzun sürebilir)")
+            return None
+        res = make(src)
+        n = sum(c for _, _, c in res["counts"])
+        out_path = self.state.file(f"{stem}.otio")
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(res["otio"], f, ensure_ascii=False)
+        self._report(0.4, f"{n} parçalık timeline içe aktarılıyor (büyük timeline'da birkaç dakika sürer)")
+        t0 = time.time()
+        tl = self.r.import_otio(out_path, name, self.bins["timeline"])
+        if not tl:
+            self.log("  OTIO içe aktarılamadı — klipler tek tek eklenecek (uzun sürebilir)")
+            return None
+        problem = self.r.check_import(tl, res["counts"], fps)
+        if problem:
+            self.log(f"  ⚠ OTIO içe aktarımı hatalı ({problem}) — silinip klipler tek tek eklenecek")
+            self.r.project.SetCurrentTimeline(src_tl)
+            self.r.delete_timeline(tl)
+            return None
+        self.log(f"  {n} parça OTIO ile tek seferde yerleştirildi ({time.time() - t0:.0f} sn)")
+        return tl, n
+
+    def _place_cut(self, items, keeps, fps, name):
+        """Eski yol: klipleri AppendToTimeline ile tek tek yerleştirir (OTIO kullanılamazsa).
+        Ekleme süresi timeline'daki klip sayısıyla büyür; on binlerce parçada saatler sürebilir."""
         new = self.r.new_timeline(name, self.bins["timeline"], fps=fps)  # kaynak timeline'la aynı fps
         if abs(self.r.timeline_fps(new) - fps) > 0.01:
             raise RuntimeError(f"Kaba kurgu timeline'ı kaynakla aynı fps'te ({fps:g}) kurulamadı — "
@@ -575,9 +597,33 @@ class Pipeline:
                               "frames": b - a, "enabled": it["enabled"], "unit_fps": it["unit_fps"]})
         self._report(0.4, f"{len(place)} parça yeni timeline'a yerleştiriliyor")
         added = self.r.place(new, place, self.log)
-        self._report(0.85, "Marker ve altyazılar ekleniyor")
         if skipped:
             self.log(f"  ⚠ {skipped} başlık/efekt/Fusion klibi API ile kopyalanamadı — kurgudan sonra ekleyin")
+        return new, added
+
+    def apply_cut(self, cands, src_tl, fps, total_frames, name=None):
+        cuts = cmod.cut_frames(cands, fps, total_frames)
+        keeps = cmod.keep_frames(cuts, total_frames)
+        items = self.r.read_timeline(src_tl)
+        snap = int(self.cfg["speech"].get("snap_edit_frames", 3))
+        if snap > 0:  # kaynakta önceki kesimler varsa sınırları onlara yapıştır: tek karelik kırpıntı kalmasın
+            edges = [e for i in items if i.get("mpi") for e in (i["start"], i["end"])]
+            n_before = len(keeps)
+            snapped = cmod.snap_keeps(keeps, edges, snap)
+            moved = sum(1 for x, y in zip(keeps, snapped) if x != y) if len(snapped) == n_before else None
+            keeps = snapped
+            if moved or len(keeps) != n_before:
+                self.log(f"  Kesim sınırları kaynaktaki mevcut kesim noktalarına yapıştırıldı "
+                         f"(≤{snap} kare kırpıntılar kesildi)")
+        name = name or f"Kaba Kurgu - {self.name} - {time.strftime('%d.%m %H.%M')}"
+        built = self._via_otio(src_tl, name, fps, lambda src: otiocut.cut(src, keeps, name), "kaba_kurgu")
+        if built:
+            new, added = built
+            if new.GetName() != name:
+                self.log(f"  '{name}' adında bir timeline zaten var — '{new.GetName()}' olarak oluşturuldu")
+        else:
+            new, added = self._place_cut(items, keeps, fps, name)
+        self._report(0.85, "Marker ve altyazılar ekleniyor")
 
         tmap = TimeMap([(a / fps, b / fps) for a, b in keeps])
         an = self._analysis()
@@ -597,6 +643,7 @@ class Pipeline:
             f.write(captions_to_srt(build_captions(words)))
         self.r.add_subtitles(new, srt_path, self.bins["subtitle"], self.log)
         self.state["cut"] = {"timeline": new.GetName(), "keeps": keeps, "fps": fps}
+        acc = sum(b - a for a, b in keeps)
         removed = (total_frames - acc) / fps
         self.log(f"  '{new.GetName()}': {len(cuts)} kesim, {added} klip — {total_frames / fps / 60:.1f} dk → "
                  f"{acc / fps / 60:.1f} dk ({removed:.0f} sn kısaldı)")
@@ -623,51 +670,99 @@ class Pipeline:
         if name is None:
             self.log("  Timeline adı sorusunda iptal edildi — timeline oluşturulmadı")
             return
-        self._report(0.02, "Timeline kopyalanıyor")
-        tl = self.r.duplicate_timeline(base, name, self.bins["timeline"])
-        if tl.GetName() != name:
-            self.log(f"  '{name}' adında bir timeline zaten var — '{tl.GetName()}' olarak oluşturuldu")
-        self.log(f"  '{base.GetName()}' kopyalandı → '{tl.GetName()}' (orijinale dokunulmadı)")
-        items = self.r.read_timeline(tl)
-        speech = self._speech_tracks(items)
+        # Konuşma tespiti: kaba kurgu varsa montajın uzun mikrofon klipleri üzerinde yapılıp kurgu zamanına
+        # taşınır (kurgudaki binlerce parçayı tek tek okumak yerine).
+        keeps = cut["keeps"] if cut and base.GetName() == cut["timeline"] and cut.get("keeps") else None
+        det_tl = self._source_tl() if keeps else base
+        det_items = self.r.read_timeline(det_tl)
+        speech = self._speech_tracks(det_items)
         if not speech:
             raise RuntimeError("Timeline'da mikrofon (konuşma) kanalı bulunamadı")
         tracks = sorted({i["track"] for i in speech})
-        total_frames = max(i["end"] for i in items if i.get("mpi"))
+        det_frames = max(i["end"] for i in det_items if i.get("mpi"))
         self.log(f"  Mikrofon kanalları: A{', A'.join(map(str, tracks))}")
-        self._sub(0.05, 0.75, "Her mikrofonda kimin konuştuğu tespit ediliyor")
+        self._sub(0.05, 0.6, "Her mikrofonda kimin konuştuğu tespit ediliyor")
         res = run_worker(self.cfg, "mics", {
             "tracks": [{"track": t, "sources": [
                 {"path": i["path"], "src_start": i["src_in"], "dur": (i["end"] - i["start"]) / fps,
                  "dst_start": i["start"] / fps} for i in speech if i["track"] == t]} for t in tracks],
-            "duration": total_frames / fps}, self.log)
+            "duration": det_frames / fps}, self.log)
         pad = int(mc.get("pad_frames", 5))
-        self._report(0.8, "Ses klipleri konuşma yerlerinden bölünüyor")
-        delete, place, n_off = [], [], 0
+        active = {}
         for t in tracks:
-            active = micsplit.pad_frames(res["active"].get(str(t), []), fps, pad, total_frames)
-            for it in (i for i in speech if i["track"] == t):
-                pieces = micsplit.split(it["start"], it["end"], active)
-                if len(pieces) == 1 and pieces[0][2]:
-                    continue  # baştan sona konuşma: dokunma
-                delete.append(it["item"])
-                for a, b, on in pieces:
-                    place.append({"mpi": it["mpi"], "type": "audio", "track": t, "rec": a,
-                                  "src_start": round((it["src_in"] + (a - it["start"]) / fps) * it["unit_fps"]),
-                                  "frames": b - a, "enabled": on, "unit_fps": it["unit_fps"]})
-                    n_off += not on
+            active[t] = micsplit.pad_frames(res["active"].get(str(t), []), fps, pad, det_frames)
+            if keeps:
+                active[t] = micsplit.map_keeps(active[t], keeps)
+
+        self._report(0.65, "Ses klipleri konuşma yerlerinden bölünüyor")
+        made = {}
+
+        def make(src):
+            made.update(otiocut.split(src, active, name))
+            return made
+        built = self._via_otio(base, name, fps, make, "mikrofon")
+        if built:
+            tl = built[0]
+            n_on = n_off = 0
+            audio = 0
+            for tr in made["otio"]["tracks"]["children"]:
+                if tr.get("kind") != "Audio":
+                    continue
+                audio += 1
+                if audio in active:
+                    for ch in tr["children"]:
+                        if ch.get("OTIO_SCHEMA", "").startswith("Clip"):
+                            n_on += bool(ch.get("enabled", True))
+                            n_off += not ch.get("enabled", True)
+            n_pieces = n_on + n_off
+            if cut and base.GetName() == cut["timeline"]:
+                self._readd_subtitles(base, tl)
+        else:
+            tl, n_pieces, n_off = self._split_mics_append(base, name, tracks, active)
+        if tl.GetName() != name:
+            self.log(f"  '{name}' adında bir timeline zaten var — '{tl.GetName()}' olarak oluşturuldu")
+        self.log(f"  '{base.GetName()}' → '{tl.GetName()}' (orijinale dokunulmadı)")
+        for t in tracks:
+            self.log(f"  A{t}: konuşma {res['stats'].get(str(t), 0) / 60:.1f} dk")
+        self.log(f"  {n_pieces} ses parçası: {n_pieces - n_off} açık (konuşma), {n_off} kapalı — pay {pad} kare")
+        self.state["mics"] = {"timeline": tl.GetName(), "base": base.GetName(), "pad_frames": pad}
+        if cut and base.GetName() == cut["timeline"]:  # sonraki adımlar (kavram, renk) yeni timeline'da çalışsın
+            self.state["cut"] = dict(cut, timeline=tl.GetName())
+
+    def _readd_subtitles(self, base, tl):
+        """OTIO altyazı kanalını taşımazsa kaba kurgunun altyazısını yeni timeline'a yeniden ekler."""
+        try:
+            missing = (base.GetTrackCount("subtitle") or 0) > (tl.GetTrackCount("subtitle") or 0)
+        except Exception:
+            return
+        srt = self.state.file("transkript", "kaba_kurgu_altyazi.srt")
+        if missing and os.path.exists(srt):
+            self.r.add_subtitles(tl, srt, self.bins["subtitle"], self.log)
+
+    def _split_mics_append(self, base, name, tracks, active):
+        """Eski yol: timeline'ı kopyalayıp mikrofon kliplerini silip parçaları tek tek ekler."""
+        tl = self.r.duplicate_timeline(base, name, self.bins["timeline"])
+        items = self.r.read_timeline(tl)
+        speech = [i for i in self._speech_tracks(items) if i["track"] in active]
+        fps = self.r.timeline_fps(tl)
+        delete, place, n_off = [], [], 0
+        for it in speech:
+            pieces = micsplit.split(it["start"], it["end"], active[it["track"]])
+            if len(pieces) == 1 and pieces[0][2]:
+                continue  # baştan sona konuşma: dokunma
+            delete.append(it["item"])
+            for a, b, on in pieces:
+                place.append({"mpi": it["mpi"], "type": "audio", "track": it["track"], "rec": a,
+                              "src_start": round((it["src_in"] + (a - it["start"]) / fps) * it["unit_fps"]),
+                              "frames": b - a, "enabled": on, "unit_fps": it["unit_fps"]})
+                n_off += not on
         if delete:
             if not tl.DeleteClips(delete, False):
                 raise RuntimeError("Ses klipleri bölünemedi (DeleteClips başarısız)")
             added = self.r.place(tl, place, self.log)
             if added < len(place):
                 self.log(f"  ⚠ {len(place) - added} ses parçası yerleştirilemedi — '{tl.GetName()}' timeline'ını kontrol edin")
-        for t in tracks:
-            self.log(f"  A{t}: konuşma {res['stats'].get(str(t), 0) / 60:.1f} dk")
-        self.log(f"  {len(place)} ses parçası: {len(place) - n_off} açık (konuşma), {n_off} kapalı — pay {pad} kare")
-        self.state["mics"] = {"timeline": tl.GetName(), "base": base.GetName(), "pad_frames": pad}
-        if cut and base.GetName() == cut["timeline"]:  # sonraki adımlar (kavram, renk) yeni timeline'da çalışsın
-            self.state["cut"] = dict(cut, timeline=tl.GetName())
+        return tl, len(place), n_off
 
     # ------------------------------------------------------------------ kurgu zamanına eşleme
     def _target(self):

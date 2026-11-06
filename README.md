@@ -218,6 +218,7 @@ python3 tests/test_pipeline_mock.py /tmp/ae      # 3 çekim senaryosu uçtan uca
 AUTOEDIT_CAM_FPS=30 AUTOEDIT_END_EXCLUSIVE=1 python3 tests/test_pipeline_mock.py /tmp/ae  # kamera/timeline fps farkı, Resolve 21
 python3 tests/test_panel_mock.py /tmp/ae         # panel + onay ekranı + Yaratıcı + Claude sohbeti (sahte arayüz)
 python3 tests/test_chat.py /tmp/ae               # Claude sohbeti: oturum devamı, durdurma, geçmiş (sahte claude komutu)
+python3 tests/test_otiocut.py                    # kaba kurgu/mikrofon timeline'ının OTIO ile kurulması
 python3 tests/test_creative.py /tmp/ae           # Yaratıcı: PNG/MOV çizimi ve timeline'a yerleştirme (sahte Claude)
 python3 tests/test_content.py                    # içerik bloğu (sahte Claude yanıtı)
 <venv>/bin/python tests/eval_elle_kurgu.py       # elle kaba kurgularla karşılaştırma (+ içerik bloğu sonuçları)

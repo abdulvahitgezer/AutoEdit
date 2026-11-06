@@ -49,10 +49,12 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - **Klipler arasında 1 kare boşluk** (16 Eki): Resolve 21 bitiş karesini dahil etmiyor. `resolve_ops.place` ilk parçayı ölçüp uyarlıyor.
 - **Fransa'da 2–7 karelik boşluk ve ses kayması** (24 Eki): kamera 25 fps, timeline 24 fps. Kaynak kareleri artık ses dahil klibin kendi fps'iyle hesaplanıyor, uzunluk yukarı yuvarlanıyor. Eski fransa timeline'larında ses dakikalarca kaymış; düzeltilmiş olanı "Kaba Kurgu metinden - düzeltildi".
 - **"İlerleme durdu"** (23 Eki): genelde takılma değil. Ya Whisper yavaş ilerliyor ya da onay ekranı Resolve'un arkasında bekliyor. Önce `autoedit.log`'a bak.
+- **Kaba kurgu saatlerce sürüp Resolve'u kilitledi** (29 Eki, "ai yuvarlak masa": 167 dk, 4 kamera + 7 ses kanalı, 4.587 parça × 11 kanal ≈ 48.700 klip): yerleştirme 4+ saat sürdü, Resolve belleği 95 GB'a çıktı, 22:07'de bağlantı koptu (`'NoneType' object is not callable`). 5. ve 6. adım artık OTIO ile tek seferde kuruluyor (`autoedit/otiocut.py`; aynı iş ~1–8 dk, 30 fps kamerada eski yoldaki 1 karelik kaymalar da yok). OTIO olmazsa ya da doğrulama tutmazsa eski yola düşer. 6. adım konuşmayı montajın uzun mikrofon klipleri üzerinde bulup kurgu zamanına taşıyor.
 - **Yaratıcı üretmiyor** (26 Eki): `claude` girişi yoktu ya da panel transkriptsiz boş klasöre bakıyordu.
 
 ## Resolve API sınırları
-- Geçiş/fade eklenemez (elle kurgu her kesime 2 karelik ses geçişi koyuyor). Olası yol: FCPXML/OTIO + `ImportTimelineFromFile`, denenmedi.
+- Geçiş/fade eklenemez (elle kurgu her kesime 2 karelik ses geçişi koyuyor). Olası yol: OTIO'ya Transition ekleyip `ImportTimelineFromFile` (içe aktarma artık kullanılıyor, geçiş denenmedi).
+- `AppendToTimeline` her klipte timeline'daki klip sayısıyla orantılı yavaşlar (15.700 klip 6 dk; büyüdükçe karesel) ve Resolve belleği geri vermez. Büyük timeline'lar OTIO ile kurulur: `Timeline.Export(..., EXPORT_OTIO)` kareleri timeline fps'iyle ve kaynak saat koduna göre yazar; `ImportTimelineFromFile` için `importSourceClips: False` + medya içeren her klasör `sourceClipsFolders`'ta tek tek verilmeli (alt klasöre inmez; verilmezse klipler bağlantısız, `importSourceClips: True` ise havuza kopya ekler).
 - Timeline fps'i yalnız tam sayı kabul eder; kesirli fps yalnız timeline'sız projede proje fps'i olarak ayarlanabilir.
 - WAV'lar havuza alındıkları andaki proje fps'iyle sayılır.
 - Resolve'un ücretsiz sürümü panel betiklerini çalıştırmaz.
@@ -62,7 +64,7 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - Çalıştırma: `"$HOME/Library/Application Support/AutoEdit/venv/bin/python" tests/eval_elle_kurgu.py` (`--claude` içerik bloğunu gerçek API ile dener; anahtar gerekir).
 - Güncel ortalama F1: 0,776 (israil 0,781, ateş ölçer 0,791, fransa 0,756). Fransa'nın "elle de kesilmiş" eşiği %80, diğerleri %85.
 - Kenar payı denemesi: `pause_tail_frames 1 / pause_head_frames -1` F1'i 0,788'e çıkarıyor ama tık riskini %5,9 → %15,1 yapıyor; ses geçişi olmadan güvenli değil. Varsayılan 0/0 kaldı.
-- Diğer testler: `test_timemap`, `test_repeats`, `test_pipeline_mock` (sahte Resolve; `AUTOEDIT_CAM_FPS`, `AUTOEDIT_PROJECT_HAS_TL`, `AUTOEDIT_LOCK_FPS`), `test_panel_mock`, `test_content`, `test_creative`.
+- Diğer testler: `test_timemap`, `test_repeats`, `test_pipeline_mock` (sahte Resolve; `AUTOEDIT_CAM_FPS`, `AUTOEDIT_PROJECT_HAS_TL`, `AUTOEDIT_LOCK_FPS`), `test_panel_mock`, `test_content`, `test_creative`, `test_otiocut` (OTIO dilimleme/mikrofon bölme; OTIO yolu sahte Resolve'da yok, gerçek Resolve'da denendi).
 
 ## Açık işler / bekleyenler
 - Claude API anahtarı yok; içerik bloğu hesap üzerinden (`claude`) çalışıyor ama gerçek doğruluğu ölçülmedi.

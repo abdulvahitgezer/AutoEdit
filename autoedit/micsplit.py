@@ -40,3 +40,24 @@ def split(start, end, active, min_piece=2):
         else:
             merged.append(p)
     return [tuple(p) for p in merged]
+
+
+def map_keeps(active, keeps):
+    """Kaynak timeline karesindeki konuşma aralıklarını kaba kurgu karesine taşır.
+    keeps: kaba kurguda korunan kaynak aralıkları (sıralı). Kesimle birleşen aralıklar tek parça olur."""
+    out, off, i = [], 0, 0
+    for ka, kb in keeps:
+        while i < len(active) and active[i][1] <= ka:
+            i += 1
+        j = i
+        while j < len(active) and active[j][0] < kb:
+            a, b = max(active[j][0], ka), min(active[j][1], kb)
+            if b > a:
+                a, b = off + a - ka, off + b - ka
+                if out and a <= out[-1][1]:
+                    out[-1][1] = max(out[-1][1], b)
+                else:
+                    out.append([a, b])
+            j += 1
+        off += kb - ka
+    return [tuple(r) for r in out]
