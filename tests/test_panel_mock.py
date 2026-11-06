@@ -1,4 +1,4 @@
-"""AutoEdit.py panelini sahte Fusion UIManager ile çalıştırır: Çalıştır → onay ekranı → Uygula → Yaratıcı.
+"""Caesar.py panelini sahte Fusion UIManager ile çalıştırır: Çalıştır → onay ekranı → Uygula → Yaratıcı.
 
 Çalıştırma:  python3 tests/test_panel_mock.py <çalışma_klasörü>
 """
@@ -289,7 +289,7 @@ if __name__ == "__main__":
     g = {"resolve": fr, "fusion": type("F", (), {"UIManager": ui, "RequestDir": lambda s: WORK,
                                                  "RequestFile": lambda s: SRT})(),
          "bmd": type("B", (), {"UIDispatcher": staticmethod(lambda u: disp)})()}
-    runpy.run_path(os.path.join(ROOT, "AutoEdit.py"), init_globals=g, run_name="__main__")
+    runpy.run_path(os.path.join(ROOT, "Caesar.py"), init_globals=g, run_name="__main__")
     tls = [t.name for t in fr.p.timelines]
     print("Timeline'lar:", tls)
     assert len(NAMES_ASKED) == 2, NAMES_ASKED  # kaba kurgu + konuşan mikrofon

@@ -1,6 +1,8 @@
-"""AutoEdit — DaVinci Resolve Studio paneli.
+"""Caesar — DaVinci Resolve Studio paneli (eski adı AutoEdit).
 
-Kurulum sonrası: Resolve > Workspace > Scripts > Utility > AutoEdit
+Kurulum sonrası: Resolve > Workspace > Scripts > Utility > Caesar
+Veri klasörleri eski adıyla kalır (projede _AutoEdit, ~/Library/Application Support/AutoEdit) ki
+önceki projeler ve ayarlar bulunmaya devam etsin.
 Panel, genel bakış sayfası ve her adım için ayrı bir sayfadan oluşur.
 """
 import html
@@ -38,8 +40,23 @@ CR_KINDS = [("image", "Görsel (PNG)"), ("animation", "Animasyon (MOV, şeffaf)"
 KIND = {"silence": "Sessizlik", "filler": "Dolgu (ııı)", "unknown": "Yazısız ses", "text": "Metin kesimi", "repeat": "Tekrar",
         "pause": "Kısa duraklama", "retake": "Yeniden çekim", "cue": "Onay / işaret kelimesi",
         "content": "İçerik bloğu"}
-STATUS_STYLE = ("QLabel { border: 1px solid #5a5a5a; border-radius: 4px; padding: 8px;"
+# Roma teması: imparatorluk kırmızısı ve altın
+GOLD, CRIMSON = "#e8b84a", "#a3202e"
+LOGO = os.path.join(APP_HOME, "assets", "caesar_logo_64.png")
+STATUS_STYLE = ("QLabel { border: 1px solid #6b5a33; border-radius: 4px; padding: 8px;"
                 " background-color: #26282b; color: #e6e6e6; }")
+RUN_STYLE = (f"QPushButton {{ background-color: {CRIMSON}; color: #fff6e0; font-weight: bold;"
+             " border: 1px solid #5e0f18; border-radius: 4px; padding: 5px 12px; }"
+             " QPushButton:hover { background-color: #bd2a39; }")
+NAV_STYLE = "QPushButton { text-align: left; padding: 4px 10px; }"
+NAV_SEL_STYLE = (f"QPushButton {{ text-align: left; padding: 4px 10px; border-left: 3px solid {GOLD};"
+                 f" color: {GOLD}; font-weight: bold; }}")
+HEADER = (f"<table cellspacing='0' cellpadding='0'><tr>"
+          f"<td valign='middle'><img src='{LOGO}' width='48' height='48'></td>"
+          f"<td valign='middle' style='padding-left:10px'>"
+          f"<span style='font-family:Georgia, Times New Roman, serif; font-size:24px; letter-spacing:6px;"
+          f" color:{GOLD}'><b>CAESAR</b></span><br>"
+          f"<span style='color:#9a9a9a'>otomatik ön kurgu · DaVinci Resolve</span></td></tr></table>")
 
 # Her adım sayfasının açıklaması
 STEP_DESC = {
@@ -288,7 +305,7 @@ def main():
                           "kaydı soldaki kendi sayfasında.", "Weight": 0, "WordWrap": True}),
         ui.HGroup({"Weight": 0}, [ui.VGroup(step_boxes[:5]), ui.VGroup(step_boxes[5:])]),
         ui.HGroup({"Weight": 0}, [
-            ui.Button({"ID": "Run", "Text": "▶  Seçili adımları çalıştır"}),
+            ui.Button({"ID": "Run", "Text": "▶  Seçili adımları çalıştır", "StyleSheet": RUN_STYLE}),
             ui.Button({"ID": "Stop", "Text": "Durdur"}),
             ui.Button({"ID": "OpenOut", "Text": "Çıktı klasörü"}),
             ui.Button({"ID": "Settings", "Text": "Tüm ayarlar…"}),
@@ -393,11 +410,12 @@ def main():
 
     nav_names = [{"overview": "Genel bakış", "textcut": TEXTCUT_LABEL, "creative": CREATIVE_LABEL}.get(k) or STEP_LABELS[k]
                  for k in PAGE_KEYS]
-    nav = [ui.Button({"ID": f"Nav_{i}", "Text": n, "Weight": 0, "MinimumSize": [220, 30]})
+    nav = [ui.Button({"ID": f"Nav_{i}", "Text": n, "Weight": 0, "MinimumSize": [220, 30], "StyleSheet": NAV_STYLE})
            for i, n in enumerate(nav_names)]
     win = disp.AddWindow(
-        {"ID": "AutoEditWin", "WindowTitle": "AutoEdit — otomatik ön kurgu", "Geometry": [100, 80, 1080, 880]},
+        {"ID": "CaesarWin", "WindowTitle": "Caesar — otomatik ön kurgu", "Geometry": [100, 80, 1080, 900]},
         ui.VGroup({"Spacing": 6}, [
+            ui.Label({"ID": "Header", "Text": HEADER, "Weight": 0}),
             ui.HGroup({"Weight": 0}, [ui.Label({"Text": "Kaynak:", "Weight": 0.15}),
                                       ui.ComboBox({"ID": "Source", "Weight": 0.85})]),
             ui.Label({"Text": "<b>Proje klasörü</b> — ham dosyalar burada; çıktılar <i>_AutoEdit</i> klasörüne yazılır",
@@ -435,6 +453,7 @@ def main():
     status = {"info": None, "t0": 0.0, "shown": None}
     steps_st = {s: {"status": "idle", "frac": 0.0, "t0": None, "t1": None, "note": ""} for s in STEP_ORDER}
     cur = {"step": None, "page": 0, "ticks": 0}
+    nav_style = {}  # sol menüde son uygulanan stil (seçili sayfa altınla vurgulanır)
     cr = {"tl": None, "segs": [], "rows": {}, "active": False}
     ch = {"root": None, "hist": {"session_id": None, "messages": []}, "chat": None, "thread": None,
           "q": queue.Queue(), "t0": 0.0}
@@ -488,6 +507,9 @@ def main():
             status["shown"] = info
         for i, s in enumerate(PAGE_KEYS):
             sel = "▸ " if cur["page"] == i else ""
+            style = NAV_SEL_STYLE if sel else NAV_STYLE
+            if nav_style.get(i) != style:
+                items[f"Nav_{i}"].StyleSheet = nav_style[i] = style
             if s not in steps_st:  # genel bakış / metin kurgu
                 label = sel + nav_names[i]
                 if items[f"Nav_{i}"].Text != label:
@@ -539,7 +561,7 @@ def main():
     def open_review(info):
         cands, fps, total = info["cands"], info["fps"], info["total_frames"]
         rw = disp.AddWindow(
-            {"ID": "ReviewWin", "WindowTitle": "AutoEdit — kesim onayı", "Geometry": [160, 140, 980, 640]},
+            {"ID": "ReviewWin", "WindowTitle": "Caesar — kesim onayı", "Geometry": [160, 140, 980, 640]},
             ui.VGroup({"Spacing": 6}, [
                 ui.Label({"ID": "Summary", "Weight": 0, "Text": ""}),
                 ui.HGroup({"Weight": 0}, [
@@ -658,7 +680,7 @@ def main():
     # ------------------------------------------------------------ yeni timeline adı
     def open_namer(info):
         nw = disp.AddWindow(
-            {"ID": "NameWin", "WindowTitle": "AutoEdit — yeni timeline adı", "Geometry": [220, 220, 560, 170]},
+            {"ID": "NameWin", "WindowTitle": "Caesar — yeni timeline adı", "Geometry": [220, 220, 560, 170]},
             ui.VGroup({"Spacing": 8}, [
                 ui.Label({"Text": f"<b>{info['label']}</b> kesim yapıp yeni bir timeline oluşturacak.<br>"
                                   "Yeni timeline'ın adını yazın:", "Weight": 0, "WordWrap": True}),
@@ -843,7 +865,7 @@ def main():
     auto_root = {"path": None}  # panelin kendisinin doldurduğu varsayılan klasör
 
     def guess_root():
-        """Açık projenin AutoEdit klasörü (medyanın üst klasörlerinde ya da ~/Movies/AutoEdit altında state.json)."""
+        """Açık projenin Caesar çalışma klasörü (medyanın üst klasörlerinde ya da ~/Movies/AutoEdit altında state.json)."""
         try:
             rctx = ResolveContext(res)
             tl = rctx.project.GetCurrentTimeline()
@@ -1102,7 +1124,7 @@ def main():
         c = collect_cfg()
         root = resolve_root(c)
         if not root or not os.path.isdir(root):
-            return cr_warn("Proje klasörü yok. Üstteki proje klasörü alanından AutoEdit'in çalıştığı klasörü seçin.")
+            return cr_warn("Proje klasörü yok. Üstteki proje klasörü alanından Caesar'ın çalıştığı klasörü seçin.")
         try:
             tl_name, segs = creative.load_transcript(ResolveContext(res), c, root, Log(sink))
         except Exception as exc:
@@ -1195,7 +1217,7 @@ def main():
         c = collect_cfg()
         root = resolve_root(c)
         if not root or not os.path.isdir(root):
-            return cr_warn("Proje klasörü yok. Üstteki proje klasörü alanından AutoEdit'in çalıştığı klasörü seçin.")
+            return cr_warn("Proje klasörü yok. Üstteki proje klasörü alanından Caesar'ın çalıştığı klasörü seçin.")
         kind = CR_KINDS[items["CrKind"].CurrentIndex][0]
         args = (root, c, ids, command, kind, seconds, bool(items["CrPlace"].Checked))
         worker["stop"] = False
@@ -1359,7 +1381,7 @@ def main():
     win.On.Stop.Clicked = on_stop
     win.On.OpenOut.Clicked = on_open_out
     win.On.Settings.Clicked = on_settings
-    win.On.AutoEditWin.Close = on_close
+    win.On.CaesarWin.Close = on_close
     win.On.TxLoad.Clicked = lambda ev: tx_load()
     win.On.TxSave.Clicked = lambda ev: tx_save()
     win.On.TxReset.Clicked = tx_reset
@@ -1385,7 +1407,7 @@ def main():
     win.Show()
     ch_render()
     show_page(0)
-    sink("AutoEdit hazır. Kaynağı seçin; tüm adımları Genel bakış'tan, tek bir adımı kendi sayfasından çalıştırın.")
+    sink("Caesar hazır. Kaynağı seçin; tüm adımları Genel bakış'tan, tek bir adımı kendi sayfasından çalıştırın.")
     tick()
     disp.RunLoop()
     win.Hide()

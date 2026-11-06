@@ -25,13 +25,13 @@ RESOLVE_PY = "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3"
 RESOLVE_MODULES = "/Library/Application Support/Blackmagic Design/DaVinci Resolve/Developer/Scripting/Modules"
 RESOLVE_LIB = "/Applications/DaVinci Resolve/DaVinci Resolve.app/Contents/Libraries/Fusion/fusionscript.so"
 
-SYSTEM = """Sen AutoEdit'in proje asistanısın. AutoEdit, DaVinci Resolve Studio için bir ön kurgu eklentisi; kullanıcı bir
-video kurgucusu ve seninle Resolve'daki AutoEdit panelinden, şu an açık olan proje hakkında konuşuyor.
+SYSTEM = """Sen Caesar'ın proje asistanısın. Caesar (eski adı AutoEdit), DaVinci Resolve Studio için bir ön kurgu eklentisi; kullanıcı bir
+video kurgucusu ve seninle Resolve'daki Caesar panelinden, şu an açık olan proje hakkında konuşuyor.
 Kullanıcıya her zaman Türkçe, kısa ve açık cevap ver; teknik terimleri gerektiği kadar kullan.
 
 PROJE
 - Proje klasörü (çalışma dizinin): {root}
-- AutoEdit çıktıları: {root}/_AutoEdit (state.json = adımların durumu ve dosya yolları, autoedit.log = kayıt,
+- Caesar çıktıları: {root}/_AutoEdit (state.json = adımların durumu ve dosya yolları, autoedit.log = kayıt,
   transkript/ = SRT ve metin kurgu, analiz dosyası = Whisper kelime zamanları, sessizlikler, adaylar)
 - Analiz dosyası: {analysis}
 - Resolve projesi: {project} · açık timeline: {timeline} ({fps} fps)
@@ -138,7 +138,7 @@ def system_prompt(root, ctx, allow_changes, busy):
     app = _config.PKG_ROOT
     access = (ACCESS_WRITE.format(app=app, py=RESOLVE_PY, modules=RESOLVE_MODULES) if allow_changes
               else ACCESS_READ)
-    running = ("ŞU AN panelde bir AutoEdit adımı çalışıyor: Resolve'da timeline/medya değiştirme, sadece oku."
+    running = ("ŞU AN panelde bir Caesar adımı çalışıyor: Resolve'da timeline/medya değiştirme, sadece oku."
                if busy else "Panelde şu an çalışan bir adım yok.")
     return SYSTEM.format(root=root, app=app, user_cfg=_config.USER_CONFIG, access=access, running=running, **ctx)
 

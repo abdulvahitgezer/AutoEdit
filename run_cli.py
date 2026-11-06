@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AutoEdit komut satırı — Resolve açıkken terminalden çalıştırın (Studio, harici scripting açık).
+"""Caesar komut satırı — Resolve açıkken terminalden çalıştırın (Studio, harici scripting açık).
 
 Örnekler:
   python3 run_cli.py ~/Cekimler/Bolum12                       # tüm adımlar
@@ -21,7 +21,7 @@ from autoedit.util import Log  # noqa: E402
 
 
 def main():
-    ap = argparse.ArgumentParser(description="AutoEdit — Resolve ön kurgu otomasyonu")
+    ap = argparse.ArgumentParser(description="Caesar — Resolve ön kurgu otomasyonu")
     ap.add_argument("root", help="Ham dosyaların bulunduğu proje klasörü")
     ap.add_argument("--steps", nargs="+", choices=STEP_ORDER, default=STEP_ORDER)
     ap.add_argument("--source", choices=["folder", "timeline"], default="folder",

@@ -1,16 +1,20 @@
-# AutoEdit — çalışma notları
+# Caesar (eski adı AutoEdit) — çalışma notları
 
 Bu dosya, 16–27 Ekim 2026 arasındaki AutoEdit oturumlarının birleştirilmiş özetidir. Kullanıcı Türkçe konuşur; yanıtlar Türkçe olmalı.
 
 ## Ne bu proje
 DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). Ham çekimden klasörleme, senkron, montaj, Whisper analizi ve kaba kurgu yapar. Ayrıntılı kullanım README.md'de.
 
+## Ad değişikliği (6 Kas)
+- Uygulamanın adı **Caesar** oldu; panel dosyası `Caesar.py`, Resolve menüsünde Utility › Caesar. Logo 8 bit pugio: `assets/make_logo.py` → `assets/caesar_logo_{32,64,128,256}.png`.
+- Bilerek eski adla kalanlar (değiştirmek mevcut projeleri/ayarları koparır): proje içindeki `_AutoEdit` klasörü, `~/Library/Application Support/AutoEdit`, `~/Movies/AutoEdit`, Python paketi `autoedit`, git deposu adı.
+
 ## Konumlar
 | Ne | Yol |
 |---|---|
 | Kaynak (asıl kopya, git) | `~/Desktop/AutoEdit` — dal `main`, uzak depo `github.com/abdulvahitgezer/AutoEdit` (gizli) |
 | Kurulu kopya (panelin çalıştırdığı kod) | `~/Library/Application Support/AutoEdit/app` |
-| Resolve panel dosyası | `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/AutoEdit.py` |
+| Resolve panel dosyası | `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Utility/Caesar.py` |
 | Python ortamı | `~/Library/Application Support/AutoEdit/venv` |
 | Kullanıcı ayarları | `~/Library/Application Support/AutoEdit/config.json` |
 | Claude API anahtarı (henüz yok) | `~/Library/Application Support/AutoEdit/anthropic_key` |

@@ -1,6 +1,10 @@
-# AutoEdit — DaVinci Resolve Studio için otomatik ön kurgu
+<img src="assets/caesar_logo_128.png" width="96" align="right" alt="Caesar logosu: 8 bit pugio">
 
-AutoEdit ham çekim klasörünüzü ya da Resolve'da açık olan kendi montajınızı alır. Kameraları ve
+# Caesar — DaVinci Resolve Studio için otomatik ön kurgu
+
+> Eski adı AutoEdit. Veri klasörleri uyumluluk için eski adla kalır: projede `_AutoEdit`, ayarlar ve kurulum `~/Library/Application Support/AutoEdit`. Logo: sol üstten sağ alta inen 8 bit bir *pugio* (Roma hançeri); `python3 assets/make_logo.py` yeniden üretir.
+
+Caesar ham çekim klasörünüzü ya da Resolve'da açık olan kendi montajınızı alır. Kameraları ve
 mikrofonları senkronlar ve Whisper ile transkript çıkarır. Sessizlik ve "ııı"
 kısımlarını güven puanıyla işaretler, siz onayladıktan sonra yeni bir kaba kurgu timeline'ı kurar.
 Açıklanabilecek kavramları ve yayın paketini (başlık, açıklama, bölümler, etiketler, thumbnail)
@@ -23,7 +27,7 @@ Betik şunları yapar:
 - Claude API anahtarınızı sorar (isteğe bağlı).
 - Paneli Resolve'un script menüsüne ekler.
 
-Kurulumdan sonra Resolve'u yeniden başlatın. Panel **Workspace › Scripts › Utility › AutoEdit** altında açılır.
+Kurulumdan sonra Resolve'u yeniden başlatın. Panel **Workspace › Scripts › Utility › Caesar** altında açılır.
 Resolve'un harici betikleri çalıştırabilmesi için *Preferences › System › General › External scripting using* ayarı
 **Local** olmalı.
 
@@ -33,7 +37,7 @@ Resolve'un harici betikleri çalıştırabilmesi için *Preferences › System �
 
 ## Desteklenen çekim düzenleri
 
-| Senaryo | Kamera | Mikrofon | AutoEdit ne yapar |
+| Senaryo | Kamera | Mikrofon | Caesar ne yapar |
 |---|---|---|---|
 | 1 | 1 | 2 (önde konuşan + kamera arkasında soru soran) | İki mikrofon da kameraya senkronlanır ve A1 ile A2'ye konur. Analiz iki sesi birlikte dinler, böylece soru soranın konuşması sessizlik sanılmaz. |
 | 2 | 3 (2 konuşmacı + genel plan) | 2 | Kameralar V1–V3'e üst üste konur. **V1 genel plan olur ve açık kalır**, diğer açılar kapalı durur. Mikrofonlar A1 ve A2'ye konur. |
@@ -50,7 +54,7 @@ Diğer durumlar:
 2. Panelde **Kaynak** seçin:
    - **Ham klasörden:** klasörleme → senkron → montaj timeline'ı → analiz → kurgu.
    - **Açık timeline'dan:** kendi hazırladığınız timeline doğrudan analiz edilip kesilir.
-3. **Proje klasörü** alanını boş bırakırsanız AutoEdit, açık projenin medyasına bakarak daha önce kullandığı klasörü
+3. **Proje klasörü** alanını boş bırakırsanız Caesar, açık projenin medyasına bakarak daha önce kullandığı klasörü
    (içinde `_AutoEdit/state.json` olan) kendisi bulur: önce medya dosyalarının üst klasörlerine, sonra
    `~/Movies/AutoEdit` altına bakar; analizi olan ve timeline'ı bu projede bulunan klasörü seçer, başka projenin
    klasörünü almaz. Bulamazsa çıktılar `~/Movies/AutoEdit/<timeline adı>` klasörüne yazılır.
@@ -167,7 +171,7 @@ Paneldeki soldaki listenin en altındaki **✨ Yaratıcı** sayfası, transkript
    Örnek: *"Bu cümledeki üç ilkeyi sırayla beliren ikonlu kartlar olarak göster, lacivert-turuncu."*
 3. **Tür** seçin: *Görsel (PNG)* ya da *Animasyon (MOV, şeffaf ProRes 4444)*. **Süre** boşsa cümle süresi kullanılır
    (en az 4 sn).
-4. **✨ Claude ile üret:** Claude bir SVG tasarlar (animasyonda anahtar kareleriyle), AutoEdit bunu timeline
+4. **✨ Claude ile üret:** Claude bir SVG tasarlar (animasyonda anahtar kareleriyle), Caesar bunu timeline
    çözünürlüğünde çizer ve `<proje klasörü>/claude assetler/` içine kaydeder (yanında düzenlenebilir `.svg` ve komutu
    içeren `.json` da durur). **Timeline'a yerleştir** işaretliyse dosya `07_Claude` bin'ine alınır ve cümlenin başladığı
    kareye, en üstteki **Claude** adlı video kanalına konur (o aralık doluysa yeni bir Claude kanalı açılır).
@@ -195,7 +199,7 @@ kavram ve yayın paketi adımlarında da kullanılır.
 - **Kesimde kopyalanmayanlar:** Kaba kurgu, kaynak timeline'daki medya kliplerini (açık/kapalı durumlarıyla) kopyalar. Başlıklar, Fusion klipleri, efektler ve renk ayarları API üzerinden kopyalanamaz. Bu yüzden önce kurgu, sonra renk ve grafik yapın.
 - **Kenar payı ve ses geçişi:** Kesimler sert kesimdir; Resolve API'si geçiş (transition) ekleyemez. Bu yüzden duraklama kesimi kelimenin sesi düştüğü yerde başlar ve bir sonraki kelimenin hemen önünde biter (`pause_tail_frames` 0, `pause_head_frames` 0), birleşim sessizlikte kalır. Elle kurgularda (fransa) kesim ~1 kare sonra ve kelimeye daha sıkı yapılıp her kesime 2 karelik ses geçişi konmuştu. Aynı sıkılığı istiyorsanız `pause_tail_frames: 1`, `pause_head_frames: -1` yapın ve kaba kurgudan sonra ses kanallarındaki tüm kesimlere 2 karelik ses geçişi ekleyin (Tercihler > Kullanıcı > Kurgu'da standart geçiş süresini 2 kare yapın; varsayılan 1 sn kesilen sesi duyurur). Geçiş eklemeden bu ayar sert kesimde tık riskini artırır.
 - **Resolve API sınırları:** Voice Isolation ve Fairlight efektleri API'de yok; ses temizliği gerekiyorsa Resolve'da elle yapın.
-- **Timeline fps'i:** Resolve proje fps'ini sadece projede hiç timeline yokken değiştirebiliyor. Boş bir projede AutoEdit proje fps'ini kameraya göre ayarlar (29,97 ve 23,976 dahil) ve daha önce alınmış ses dosyalarını yeni fps'le yeniden alır. Timeline'ı olan bir projede sadece montaj timeline'ının fps'i değiştirilebilir ve API bunu yalnız tam sayılarda (24, 25, 30, 50, 60) kabul ediyor. Harici mikrofon varken timeline proje fps'inin üstüne çıkarılmaz. Uyduramazsa log'a uyarı yazar; kurgu yine boşluksuz ve senkron olur ama kare dönüşümü yapılır. En temizi, boş bir projeyle başlamak.
+- **Timeline fps'i:** Resolve proje fps'ini sadece projede hiç timeline yokken değiştirebiliyor. Boş bir projede Caesar proje fps'ini kameraya göre ayarlar (29,97 ve 23,976 dahil) ve daha önce alınmış ses dosyalarını yeni fps'le yeniden alır. Timeline'ı olan bir projede sadece montaj timeline'ının fps'i değiştirilebilir ve API bunu yalnız tam sayılarda (24, 25, 30, 50, 60) kabul ediyor. Harici mikrofon varken timeline proje fps'inin üstüne çıkarılmaz. Uyduramazsa log'a uyarı yazar; kurgu yine boşluksuz ve senkron olur ama kare dönüşümü yapılır. En temizi, boş bir projeyle başlamak.
 - **Log çekim:** Renk adımı görüntünün Rec.709 olduğunu varsayar. S-Log/V-Log çekiyorsanız projeyi Color Managed yapın.
 - **Timecode:** "Resolve'da göster" drop-frame (29,97 DF) timeline'larda bir iki kare sapabilir.
 - **Gerçek Resolve testi:** Eklenti sahte bir Resolve API'si ile test edildi. İlk denemeyi kısa bir çekimle yapın ve sorun görürseniz `autoedit.log` dosyasını paylaşın.

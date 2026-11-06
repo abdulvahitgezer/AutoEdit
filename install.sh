@@ -1,5 +1,5 @@
 #!/bin/bash
-# AutoEdit kurulumu (macOS, DaVinci Resolve Studio 19/20)
+# Caesar (eski adı AutoEdit) kurulumu (macOS, DaVinci Resolve Studio 19/20)
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
@@ -26,7 +26,7 @@ echo "==> 3/5 Uygulama dosyaları -> $APP/app"
 mkdir -p "$APP"
 rm -rf "$APP/app"
 mkdir -p "$APP/app"
-cp -R "$SRC/autoedit" "$SRC/worker" "$SRC/config.default.json" "$SRC/run_cli.py" "$APP/app/"
+cp -R "$SRC/autoedit" "$SRC/worker" "$SRC/assets" "$SRC/config.default.json" "$SRC/run_cli.py" "$APP/app/"
 
 echo "==> 4/5 Worker ortamı (Whisper, OpenCV, Claude SDK, SVG çizici) — birkaç dakika sürebilir"
 [ -d "$APP/venv" ] || "$PY" -m venv "$APP/venv"
@@ -44,10 +44,11 @@ fi
 
 echo "==> 5/5 Resolve menüsüne ekleniyor"
 mkdir -p "$SCRIPTS"
-cp "$SRC/AutoEdit.py" "$SCRIPTS/AutoEdit.py"
+cp "$SRC/Caesar.py" "$SCRIPTS/Caesar.py"
+rm -f "$SCRIPTS/AutoEdit.py"  # eski ad: menüde iki kez görünmesin
 
 echo
 echo "Kurulum tamam."
-echo "  • Resolve'u yeniden başlatın → Workspace > Scripts > Utility > AutoEdit"
+echo "  • Resolve'u yeniden başlatın → Workspace > Scripts > Utility > Caesar"
 echo "  • Whisper modeli ilk çalıştırmada indirilir (large-v3 ≈ 3 GB)."
 echo "  • Ayarlar: $APP/config.json"
