@@ -16,7 +16,7 @@ import os
 import time
 
 from . import candidates as cmod
-from . import classify, micsplit, otiocut, report, sessions, textcut
+from . import classify, layout, micsplit, otiocut, report, sessions, textcut
 from .timemap import TimeMap, build_captions, captions_to_srt
 from .util import Cancelled, State, claude_available, reset_cancel, run_worker
 
@@ -182,11 +182,31 @@ class Pipeline:
         self.log(f"  {total} dosya Resolve bin'lerine yerleştirildi")
 
     # ------------------------------------------------------------------ 2
+    def _layout(self, paths):
+        """Panelde kaydedilen çekim düzeni, dosya adları tam yollara çevrilmiş (yoksa None)."""
+        lay = self.state.get("layout")
+        if not lay:
+            return None
+        res, missing = layout.resolve(lay, paths)
+        if missing:
+            raise RuntimeError(f"Çekim düzenindeki dosyalar klasörde yok: {', '.join(missing)} — "
+                               "Çekim düzeni sayfasını kontrol edip yeniden kaydedin")
+        return res
+
     def step_sync(self):
         cats = self._cats()
         videos, audios = sorted(cats.get("raw_video", [])), sorted(cats.get("raw_audio", []))
         if not videos:
             raise RuntimeError("Ham video yok")
+        lay = self._layout(videos + audios)
+        if lay:
+            vids = lay["wide"] + [sp["video"] for sp in lay["speakers"] if sp["video"]]
+            auds = [sp["audio"] for sp in lay["speakers"] if sp["audio"]]
+            self.log(f"  Çekim düzeni: {len(lay['speakers'])} konuşmacı, {len(lay['wide'])} genel plan dosyası")
+            left = [os.path.basename(p) for p in videos + audios if p not in vids + auds]
+            if left:
+                self.log(f"  Düzende olmayan dosyalar senkrona ve montaja alınmadı: {', '.join(left)}")
+            videos, audios = vids, auds
         if audios:
             self._sub(0.0, 0.7, f"{len(videos)} video × {len(audios)} ses eşleniyor")
             res = run_worker(self.cfg, "sync", {"videos": videos, "audios": audios}, self.log)
@@ -204,7 +224,16 @@ class Pipeline:
             self.log(f"  ⚠ {os.path.basename(m)} hiçbir kamerayla eşleşmedi — elle kontrol edin")
 
         multi = [c["path"] for t in takes if len(t["cameras"]) > 1 for c in t["cameras"]]
-        if multi:
+        if lay:  # genel plan ve kamera sırası düzenden: önce genel plan, sonra konuşmacılar tablodaki sırayla
+            order = {p: i for i, p in enumerate(lay["wide"] + [sp["video"] for sp in lay["speakers"] if sp["video"]])}
+            for t in takes:
+                t["cameras"].sort(key=lambda c: order.get(c["path"], len(order)))
+                for c in t["cameras"]:
+                    c["wide"] = c["path"] in lay["wide"]
+            if len(takes) > 1:
+                self.log("  ⚠ Kameraların hepsi tek çekimde birleşmedi: senkronlanamayan kamera ayrı take olarak "
+                         "arkaya eklenecek. Kamera sesini ve mikrofon eşleşmesini kontrol edin")
+        elif multi:
             self.log("  Çok kameralı take var — genel plan kamerası aranıyor")
             self._sub(0.75, 1.0, "Genel plan kamerası aranıyor (yüz analizi)")
             st = run_worker(self.cfg, "faces", {"paths": multi}, self.log)["stats"]
@@ -274,9 +303,16 @@ class Pipeline:
             self.log(f"  Timeline fps'i ana kameraya uyduruldu: {proj_fps:g} → {fps:g} fps")
             if abs(float(self.r.project.GetSetting("timelineFrameRate") or 0) - fps) < 0.01:
                 self._refresh_audio_fps(takes, fps)
-        n_video = max(len(t["cameras"]) for t in takes)
-        n_audio = max(1, max(len(t["mics"]) for t in takes))
-        self.r.ensure_tracks(tl, n_video, ["mono"] * n_audio)
+        lay = self._layout([c["path"] for t in takes for c in t["cameras"]] + [m["path"] for t in takes for m in t["mics"]])
+        plan = layout.tracks(lay) if lay else None
+        if plan:
+            n_video, n_audio = plan["n_video"], plan["n_audio"]
+            self.r.ensure_tracks(tl, n_video, plan["subtypes"])
+        else:
+            n_video = max(len(t["cameras"]) for t in takes)
+            n_audio = max(1, max(len(t["mics"]) for t in takes))
+            self.r.ensure_tracks(tl, n_video, ["mono"] * n_audio)
+        wide = set(lay["wide"]) if lay else set()
         place, cursor, take_marks = [], 0, []
         for ti, t in enumerate(takes, 1):
             start, end = t["start"], t["end"]
@@ -292,8 +328,14 @@ class Pipeline:
                     frames = min(frames, int(int(mpi.GetClipProperty("Frames")) * fps / cfps))
                 except (TypeError, ValueError):
                     pass
-                place.append({"mpi": mpi, "type": "video", "track": k + 1, "rec": rec, "src_start": 0,
-                              "frames": frames, "enabled": k == 0, "unit_fps": cfps})
+                track = plan["video"].get(cam["path"], k + 1) if plan else k + 1
+                on = (cam["path"] in wide) if wide else track == 1
+                place.append({"mpi": mpi, "type": "video", "track": track, "rec": rec, "src_start": 0,
+                              "frames": frames, "enabled": on, "unit_fps": cfps})
+                ctype = mpi.GetClipProperty("Type")
+                if plan and cam["path"] in plan["cam_audio"] and (ctype is None or "Audio" in str(ctype)):
+                    place.append({"mpi": mpi, "type": "audio", "track": plan["cam_audio"][cam["path"]], "rec": rec,
+                                  "src_start": 0, "frames": frames, "enabled": False, "unit_fps": cfps})
             mics = t["mics"]
             if not mics:  # harici mikrofon yoksa kamera sesi
                 cam = t["cameras"][0]
@@ -305,7 +347,8 @@ class Pipeline:
                     continue
                 mpi = self.r.item_for(m["path"])
                 mfps = self.r.clip_fps(mpi, fps)
-                place.append({"mpi": mpi, "type": "audio", "track": j + 1,
+                place.append({"mpi": mpi, "type": "audio",
+                              "track": plan["mic"].get(m["path"], j + 1) if plan else j + 1,
                               "rec": cursor + round((a - start) * fps),
                               "src_start": round((a - m["pos"]) * mfps), "frames": round((b - a) * fps),
                               "unit_fps": mfps})
@@ -313,6 +356,12 @@ class Pipeline:
             cursor += round((end - start) * fps)
         self._report(0.4, f"{len(place)} klip timeline'a yerleştiriliyor")
         added = self.r.place(tl, place, self.log)
+        if plan:
+            for (ttype, idx), nm in plan["names"].items():
+                try:
+                    tl.SetTrackName(ttype, idx, nm)
+                except Exception:
+                    pass
         if len(takes) > 1 or n_video > 1:
             for frame, ti, t in take_marks:
                 self.r.add_marker(tl, frame, "Cyan", f"Take {ti}", sessions.describe(t))
@@ -322,6 +371,8 @@ class Pipeline:
         self.state.save()
         extra = (f" Kamera açıları V1-V{n_video}'de üst üste; V1 = genel plan, diğerleri kapalı. "
                  "Açı değiştirmek için ilgili klibi açın (D tuşu).") if n_video > 1 else ""
+        if plan and plan["cam_audio"]:
+            extra += " Kamera sesleri mikrofonlardan sonraki kanallarda, kapalı."
         self.log(f"  '{tl.GetName()}': {added} klip, {cursor / fps / 60:.1f} dk, "
                  f"{n_video} video / {n_audio} ses kanalı.{extra}")
 

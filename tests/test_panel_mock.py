@@ -239,6 +239,20 @@ class Disp:
         assert "Henüz mesaj yok" in it["ChatView"].HTML and not os.path.exists(hist_path)
         print("SOHBET:", it["ChatStatus"].Text)
 
+        # Çekim düzeni sayfası: dosyalar taranır, kaydedilen düzen state.json'a yazılır
+        main_win.fire("Nav_1", "Clicked")
+        assert "video" in it["LyStatus"].Text, it["LyStatus"].Text
+        it["LyCams"].CurrentIndex, it["LyMics"].CurrentIndex = 0, 1  # 1 kamera, 2 mikrofon
+        main_win.fire("LyMatch", "Clicked")
+        assert not it["LyName_1"].Hidden and it["LyName_2"].Hidden and not it["LyWide_0"].Hidden
+        main_win.fire("LySave", "Clicked")
+        assert "Kaydedildi" in it["LyStatus"].Text, it["LyStatus"].Text
+        with open(os.path.join(WORK, "_AutoEdit", "state.json"), encoding="utf-8") as f:
+            lay = __import__("json").load(f)["layout"]
+        assert lay["wide"] == ["CAM1_C001.mp4"] and len(lay["speakers"]) == 2, lay
+        assert all(sp["audio"] for sp in lay["speakers"]) and not any(sp["video"] for sp in lay["speakers"]), lay
+        print("DÜZEN:", it["LyStatus"].Text)
+
     def ExitLoop(self): pass
 
 

@@ -283,12 +283,20 @@ def fake_run_worker(cfg, cmd, payload, log):
 CFG = None
 
 
-def run_scenario(work, n_cams, n_spk, offscreen=False, review=False):
+def run_scenario(work, n_cams, n_spk, offscreen=False, review=False, with_layout=False):
     global CFG
     import make_scenarios
     if os.path.exists(work):
         shutil.rmtree(work)
     truth, turns = make_scenarios.make(work, n_cams, n_spk, offscreen)
+    lay = None
+    if with_layout:  # panelin Çekim düzeni sayfası: adlar eşleşmiyor, elle seçilmiş gibi
+        assert n_cams == n_spk + 1
+        lay = {"cameras": n_cams, "mics": n_spk, "wide": ["GENEL_PLAN.mp4"],
+               "speakers": [{"name": f"Kişi {k + 1}", "video": f"CAM{k + 1}_C001.mp4",
+                             "audio": f"mic_konusmaci{k + 1}.wav"} for k in range(n_spk)]}
+        open(os.path.join(work, "ses_fazlasi.wav"), "wb").write(open(os.path.join(work, "mic_konusmaci1.wav"), "rb").read())
+        util.State(work)["layout"] = lay
     CFG = config.load()
     CFG["worker_python"] = sys.executable
     CFG["ffmpeg"], CFG["ffprobe"] = shutil.which("ffmpeg"), shutil.which("ffprobe")
@@ -341,6 +349,17 @@ def run_scenario(work, n_cams, n_spk, offscreen=False, review=False):
     assert mont.GetTrackCount("video") == n_cams and mont.GetTrackCount("audio") >= n_spk
     v_en = [mont.tracks["video"][i][0].enabled for i in range(n_cams)]
     assert v_en[0] and not any(v_en[1:]), v_en
+    if lay:  # V1 genel plan, V2.. konuşmacılar; A1.. mikrofonlar, sonra kamera sesleri (kapalı)
+        vnames = [os.path.basename(mont.tracks["video"][i][0].mpi.path) for i in range(n_cams)]
+        assert vnames == ["GENEL_PLAN.mp4"] + [f"CAM{k + 1}_C001.mp4" for k in range(n_spk)], vnames
+        assert mont.GetTrackCount("audio") == n_spk + n_cams, mont.GetTrackCount("audio")
+        anames = [os.path.basename(mont.tracks["audio"][i][0].mpi.path) for i in range(n_spk + n_cams)]
+        assert anames == [f"mic_konusmaci{k + 1}.wav" for k in range(n_spk)] + vnames, anames
+        assert all(it.enabled for i in range(n_spk) for it in mont.tracks["audio"][i])
+        assert not any(it.enabled for i in range(n_spk, n_spk + n_cams) for it in mont.tracks["audio"][i])
+        assert mont.GetTrackName("video", 2) == "Kişi 1" and mont.GetTrackName("audio", n_spk + 1) == "Genel plan kamera sesi"
+        assert all("ses_fazlasi" not in os.path.basename(it.mpi.path) for tr in mont.tracks["audio"] for it in tr)
+        print("   ✓ çekim düzeni: V1 genel plan, konuşmacı kameraları, mikrofonlar ve kapalı kamera sesleri")
 
     # --- kaba kurguda parçalar arasında boşluk kalmamalı ---
     for ttype in ("video", "audio"):
@@ -453,5 +472,6 @@ if __name__ == "__main__":
     run_scenario(os.path.join(base, "s1"), 1, 2, offscreen=True, review=True)
     run_scenario(os.path.join(base, "s2"), 3, 2)
     fr, work = run_scenario(os.path.join(base, "s3"), 4, 3)
+    run_scenario(os.path.join(base, "s4"), 4, 3, with_layout=True)
     test_open_timeline(fr, work)
     print("\nTÜM SENARYOLAR BAŞARILI")

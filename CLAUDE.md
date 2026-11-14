@@ -47,6 +47,7 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - **Montajda fps uydurma** (24 Eki): ana kameranın fps'i bulunur; boş projede proje fps'i, aksi halde montaj timeline fps'i ayarlanır.
 - **Klasör şablonu** (26 Eki): `MediaFiles/01_footages`, `02_audio`, `03_media/01_images|02_video|03_music|04_sound_effect|05_other`. Sponsorlar `05_other/<sponsor>`, isimlik/logo/ayraç `05_other`; footage'a girmezler (`autoedit/classify.py`, `organize.sponsors`).
 - **Claude ile konuş** (28 Eki): Genel bakış sayfasında proje özelinde sohbet; `autoedit/chat.py`, `claude` CLI proje klasöründe `--resume` ile çalışır, geçmiş `_AutoEdit/claude_sohbet.json`. "Değişiklik yapabilsin" kapalıyken yalnız Read/Glob/Grep; açıkken Bash/Edit/Write (Resolve'a dışarıdan bağlanma dahil). Gerçek Resolve içinde henüz denenmedi.
+- **Çekim düzeni** (14 Kas): panelde "⚙ Çekim düzeni" sayfası; kamera/mikrofon sayısı + Konuşmacı 1..N satırlarında video ve ses seçimi, adı aynı dosyalar (`omer.mov`↔`omer.wav`) kendiliğinden eşlenir, konuşmacıya ait olmayan kamera genel plan. `state.json` → `layout` (dosya adlarıyla; `autoedit/layout.py`). Klasör kaynağında düzen yoksa panel açılışta ve klasör seçilince bu sayfayı açıp sorar. Senkron yalnız düzendeki dosyaları kullanır (ör. `Stereo Mix.wav` dışarıda), montaj V1 genel plan / V2.. konuşmacılar (kapalı) / A1..AN mikrofonlar / ardından kamera sesleri (kapalı) ve kanal adları. Gerçek Resolve'da panel görünümü denenmedi.
 - **Proje klasörünü otomatik bulma** (26 Eki): alan boşken açık projenin `_AutoEdit/state.json`'u aranır; Yaratıcı sekmesi transkript yoksa turuncu uyarı gösterir.
 
 ## Çözülen hatalar (tekrar çıkarsa)
@@ -54,6 +55,7 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - **Fransa'da 2–7 karelik boşluk ve ses kayması** (24 Eki): kamera 25 fps, timeline 24 fps. Kaynak kareleri artık ses dahil klibin kendi fps'iyle hesaplanıyor, uzunluk yukarı yuvarlanıyor. Eski fransa timeline'larında ses dakikalarca kaymış; düzeltilmiş olanı "Kaba Kurgu metinden - düzeltildi".
 - **"İlerleme durdu"** (23 Eki): genelde takılma değil. Ya Whisper yavaş ilerliyor ya da onay ekranı Resolve'un arkasında bekliyor. Önce `autoedit.log`'a bak.
 - **Kaba kurgu saatlerce sürüp Resolve'u kilitledi** (29 Eki, "ai yuvarlak masa": 167 dk, 4 kamera + 7 ses kanalı, 4.587 parça × 11 kanal ≈ 48.700 klip): yerleştirme 4+ saat sürdü, Resolve belleği 95 GB'a çıktı, 22:07'de bağlantı koptu (`'NoneType' object is not callable`). 5. ve 6. adım artık OTIO ile tek seferde kuruluyor (`autoedit/otiocut.py`; aynı iş ~1–8 dk, 30 fps kamerada eski yoldaki 1 karelik kaymalar da yok). OTIO olmazsa ya da doğrulama tutmazsa eski yola düşer. 6. adım konuşmayı montajın uzun mikrofon klipleri üzerinde bulup kurgu zamanına taşıyor.
+- **Kameralar senkronlanmayıp art arda dizildi** (14 Kas, "rusya yuvarlak masa"): Blackmagic Pocket 6K'nın tek parça 334–500 GB ProRes kayıtlarında ffmpeg ses kanalının dizinini kuramıyor (370 milyon PCM örneği), ses boş geliyor → kamera hiçbir mikrofonla eşleşmiyor, ayrı take olup V1'e arkaya diziliyor. `worker/movpcm.py` sesi stsc+co64 tablolarından doğrudan okuyor (`common.load_mono` ffmpeg boş dönünce devreye girer; 2 saatlik kayıt ~20 sn). Senkron güveni 5–11.
 - **Yaratıcı üretmiyor** (26 Eki): `claude` girişi yoktu ya da panel transkriptsiz boş klasöre bakıyordu.
 
 ## Resolve API sınırları
@@ -68,7 +70,8 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - Çalıştırma: `"$HOME/Library/Application Support/AutoEdit/venv/bin/python" tests/eval_elle_kurgu.py` (`--claude` içerik bloğunu gerçek API ile dener; anahtar gerekir).
 - Güncel ortalama F1: 0,776 (israil 0,781, ateş ölçer 0,791, fransa 0,756). Fransa'nın "elle de kesilmiş" eşiği %80, diğerleri %85.
 - Kenar payı denemesi: `pause_tail_frames 1 / pause_head_frames -1` F1'i 0,788'e çıkarıyor ama tık riskini %5,9 → %15,1 yapıyor; ses geçişi olmadan güvenli değil. Varsayılan 0/0 kaldı.
-- Diğer testler: `test_timemap`, `test_repeats`, `test_pipeline_mock` (sahte Resolve; `AUTOEDIT_CAM_FPS`, `AUTOEDIT_PROJECT_HAS_TL`, `AUTOEDIT_LOCK_FPS`), `test_panel_mock`, `test_content`, `test_creative`, `test_otiocut` (OTIO dilimleme/mikrofon bölme; OTIO yolu sahte Resolve'da yok, gerçek Resolve'da denendi).
+- Diğer testler: `test_timemap`, `test_repeats`, `test_pipeline_mock` (sahte Resolve; `AUTOEDIT_CAM_FPS`, `AUTOEDIT_PROJECT_HAS_TL`, `AUTOEDIT_LOCK_FPS`), `test_panel_mock`, `test_content`, `test_creative`, `test_otiocut` (OTIO dilimleme/mikrofon bölme; OTIO yolu sahte Resolve'da yok, gerçek Resolve'da denendi). `test_pipeline_mock`'un s4 senaryosu çekim düzenini, `test_panel_mock` düzen sayfasını sınar.
+- Testler `~/Library/Application Support/AutoEdit/config.json`'u da okur; kullanıcı kenar payı ayarlarını değiştirince (`head_guard_frames`/`tail_guard_frames`) `test_timemap`, `test_content` ve `test_pipeline_mock` düşer. Temiz ayarla çalıştırmak için: `HOME=<boş klasör> .../venv/bin/python tests/...`.
 
 ## Açık işler / bekleyenler
 - Claude API anahtarı yok; içerik bloğu hesap üzerinden (`claude`) çalışıyor ama gerçek doğruluğu ölçülmedi.

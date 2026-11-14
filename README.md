@@ -140,6 +140,20 @@ MediaFiles/
 - `03_media` ya da `02_video` klasöründe duran videolar b-roll sayılır, footage'a taşınmaz.
 - Taşıma (`disk_mode: move`) geri alınabilir: geri alma listesi `_AutoEdit/organize_manifest_<zaman>.json` dosyasına yazılır.
 
+## Çekim düzeni (çok kameralı çekim)
+
+Panelin **⚙ Çekim düzeni** sayfasında kaç kamera ve kaç mikrofonla çekildiğini seçip her konuşmacının
+kamerasını ve mikrofonunu eşlersiniz. Proje klasörü seçildiğinde (ya da panel açıldığında) projede düzen
+yoksa panel bu sayfayı kendisi açar.
+
+- Adı aynı olan video ve ses (ör. `omer.mov` ve `omer.wav`) kendiliğinden aynı konuşmacıya konur.
+- Konuşmacıya ait olmayan kamera **genel plan**dır. Kaydı birkaç dosyaya bölünmüşse kamera sayısını dosya
+  sayısı kadar artırıp her parçayı bir genel plan satırına seçin.
+- Tabloda seçilmeyen ses dosyaları (ör. ses masasının `Stereo Mix.wav` kaydı) senkrona ve montaja alınmaz.
+- Montaj: V1 genel plan (açık), V2… konuşmacı kameraları (kapalı); A1… mikrofonlar, ardından genel plan ve
+  konuşmacı kameralarının kendi sesleri (kapalı). Kanallar konuşmacı adlarıyla adlandırılır.
+- Düzen `_AutoEdit/state.json`'a dosya adlarıyla yazılır; "Düzeni kaldır" eski otomatik eşleştirmeye döner.
+
 ## Claude ile konuş (Genel bakış sayfası)
 
 Genel bakış sayfasının altındaki sohbet kutusuna, açık projeye özel istediğiniz işi yazıp **Gönder**'e basın:

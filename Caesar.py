@@ -21,12 +21,14 @@ if APP_HOME not in sys.path:
 
 from autoedit import candidates as cmod  # noqa: E402
 from autoedit import chat as chatmod  # noqa: E402
+from autoedit import classify  # noqa: E402
 from autoedit import config as cfgmod  # noqa: E402
 from autoedit import creative  # noqa: E402
+from autoedit import layout as laymod  # noqa: E402
 from autoedit import textcut  # noqa: E402
 from autoedit.pipeline import FOLDER_ONLY, STEP_LABELS, STEP_ORDER, Pipeline  # noqa: E402
 from autoedit.resolve_ops import ResolveContext, connect  # noqa: E402
-from autoedit.util import Log, cancel_worker, find_project_root, has_analysis  # noqa: E402
+from autoedit.util import Log, State, cancel_worker, find_project_root, has_analysis  # noqa: E402
 
 SOURCES = [("folder", "Ham klasörden (klasörle → senkronla → montaj)"),
            ("timeline", "Açık timeline'dan (kendi montajım)")]
@@ -120,9 +122,17 @@ CHAT_HINT = ("<b>Claude ile konuş</b> — bu projeye özel istediğiniz işi ya
 CHAT_STYLE = {"user": "#7fb2ff", "claude": "#ffb454", "error": "#ff6b6b"}
 
 # Soldaki sayfa listesi: genel bakış, adımlar ve analizden sonra metin kurgu sayfası
-PAGE_KEYS = ["overview"] + STEP_ORDER
+PAGE_KEYS = ["overview", "layout"] + STEP_ORDER
 PAGE_KEYS.insert(PAGE_KEYS.index("analyze") + 1, "textcut")
 TEXTCUT_LABEL = "✎ Metin kurgu"
+LAYOUT_LABEL = "⚙ Çekim düzeni"
+LAYOUT_DESC = ("Kaç kamera ve kaç mikrofonla çekildiğini seçin, sonra her konuşmacının kamerasını ve mikrofonunu "
+               "eşleyin. Adı aynı olan video ve ses (ör. <i>omer.mov</i> ve <i>omer.wav</i>) kendiliğinden aynı "
+               "konuşmacıya konur. Konuşmacıya ait olmayan kamera <b>genel plan</b>dır; kaydı birden fazla dosyaya "
+               "bölünmüşse kamera sayısını dosya sayısı kadar artırıp her parçayı bir genel plan satırına seçin. "
+               "Montaj: V1 genel plan, sonra konuşmacı kameraları (kapalı); önce mikrofonlar, ardından kamera "
+               "sesleri (kapalı). Tabloda seçilmeyen ses dosyaları (ör. <i>Stereo Mix</i>) montaja alınmaz.")
+LAYOUT_MAX_SPK, LAYOUT_MAX_WIDE = 8, 4
 TEXTCUT_DESC = ("Whisper transkripti aşağıda düzenlenebilir metin olarak açılır; her satır bir konuşma bölümüdür "
                 "ve başında videodaki zamanı yazar. Videodan çıkarmak istediğiniz kelime ya da cümleleri metinden "
                 "silin ve kaydedin. Kaba kurgu adımı, silinen kelimeleri sessizlik / ııı kesimleriyle birleştirip "
@@ -353,6 +363,46 @@ def main():
             ui.TextEdit({"ID": "Log_" + s, "ReadOnly": True, "Weight": 1}),
         ]
         pages[s] = ui.VGroup({"Spacing": 6}, body)
+    ly_rows = []
+    for i in range(LAYOUT_MAX_SPK):
+        ly_rows.append(ui.HGroup({"Weight": 0}, [
+            ui.Label({"ID": f"LySpk_{i}", "Text": f"Konuşmacı {i + 1}", "Weight": 0, "MinimumSize": [100, 0]}),
+            ui.LineEdit({"ID": f"LyName_{i}", "PlaceholderText": "ad", "Weight": 0.2}),
+            ui.ComboBox({"ID": f"LyVid_{i}", "Weight": 0.4}),
+            ui.ComboBox({"ID": f"LyAud_{i}", "Weight": 0.4}),
+        ]))
+    for i in range(LAYOUT_MAX_WIDE):
+        ly_rows.append(ui.HGroup({"Weight": 0}, [
+            ui.Label({"ID": f"LyWideL_{i}", "Text": "Genel plan" + (f" ({i + 1}. parça)" if i else ""),
+                      "Weight": 0, "MinimumSize": [100, 0]}),
+            ui.ComboBox({"ID": f"LyWide_{i}", "Weight": 0.6}),
+            ui.Label({"ID": f"LyWideN_{i}", "Text": "", "Weight": 0.4}),
+        ]))
+    pages["layout"] = ui.VGroup({"Spacing": 6}, [
+        ui.Label({"Text": f"<span style='font-size:15px'><b>{LAYOUT_LABEL}</b></span>", "Weight": 0}),
+        ui.Label({"Text": LAYOUT_DESC, "Weight": 0, "WordWrap": True}),
+        ui.HGroup({"Weight": 0}, [
+            ui.Label({"Text": "Kamera sayısı:", "Weight": 0}),
+            ui.ComboBox({"ID": "LyCams", "Weight": 0.15}),
+            ui.Label({"Text": "Mikrofon sayısı:", "Weight": 0}),
+            ui.ComboBox({"ID": "LyMics", "Weight": 0.15}),
+            ui.Button({"ID": "LyMatch", "Text": "Dosyaları tara ve adlara göre eşle", "Weight": 0}),
+        ]),
+        ui.HGroup({"Weight": 0}, [
+            ui.Label({"Text": "", "Weight": 0, "MinimumSize": [100, 0]}),
+            ui.Label({"Text": "<b>Ad</b>", "Weight": 0.2}),
+            ui.Label({"Text": "<b>Video (kamera)</b>", "Weight": 0.4}),
+            ui.Label({"Text": "<b>Ses (mikrofon)</b>", "Weight": 0.4}),
+        ]),
+    ] + ly_rows + [
+        ui.HGroup({"Weight": 0}, [
+            ui.Button({"ID": "LySave", "Text": "Kaydet", "Weight": 0, "StyleSheet": RUN_STYLE}),
+            ui.Button({"ID": "LyClear", "Text": "Düzeni kaldır (otomatik senkron)", "Weight": 0}),
+        ]),
+        ui.Label({"ID": "LyStatus", "Weight": 0, "WordWrap": True, "StyleSheet": STATUS_STYLE,
+                  "Text": "Proje klasörü seçilince dosyalar burada listelenir."}),
+        ui.VGap(0, 1),
+    ])
     pages["textcut"] = ui.VGroup({"Spacing": 6}, [
         ui.Label({"Text": f"<span style='font-size:15px'><b>{TEXTCUT_LABEL}</b></span>", "Weight": 0}),
         ui.Label({"Text": TEXTCUT_DESC, "Weight": 0, "WordWrap": True}),
@@ -408,7 +458,8 @@ def main():
         ui.TextEdit({"ID": "Log_creative", "ReadOnly": True, "Weight": 0.4}),
     ])
 
-    nav_names = [{"overview": "Genel bakış", "textcut": TEXTCUT_LABEL, "creative": CREATIVE_LABEL}.get(k) or STEP_LABELS[k]
+    nav_names = [{"overview": "Genel bakış", "layout": LAYOUT_LABEL, "textcut": TEXTCUT_LABEL,
+                  "creative": CREATIVE_LABEL}.get(k) or STEP_LABELS[k]
                  for k in PAGE_KEYS]
     nav = [ui.Button({"ID": f"Nav_{i}", "Text": n, "Weight": 0, "MinimumSize": [220, 30], "StyleSheet": NAV_STYLE})
            for i, n in enumerate(nav_names)]
@@ -443,6 +494,10 @@ def main():
             if kind == "combo":
                 fill_combo(id_, opts, cfg[sec][key])
     fill_combo("CrKind", CR_KINDS, "image")
+    for n in range(1, 13):
+        items["LyCams"].AddItem(str(n))
+    for n in range(1, LAYOUT_MAX_SPK + 1):
+        items["LyMics"].AddItem(str(n))
 
     q = queue.Queue()
     lines = []
@@ -455,6 +510,7 @@ def main():
     cur = {"step": None, "page": 0, "ticks": 0}
     nav_style = {}  # sol menüde son uygulanan stil (seçili sayfa altınla vurgulanır)
     cr = {"tl": None, "segs": [], "rows": {}, "active": False}
+    ly = {"root": None, "videos": [], "audios": [], "busy": False}
     ch = {"root": None, "hist": {"session_id": None, "messages": []}, "chat": None, "thread": None,
           "q": queue.Queue(), "t0": 0.0}
 
@@ -555,7 +611,139 @@ def main():
             on_cr_load(None)  # transkript varsa hemen gelsin, yoksa uyarı durum kutusunda görünsün
         if PAGE_KEYS[i] == "overview" and items["Root"].Text.strip():
             ch_load(os.path.expanduser(items["Root"].Text.strip()))
+        if PAGE_KEYS[i] == "layout":
+            ly_load(os.path.expanduser(items["Root"].Text.strip()))
         render_status()
+
+    # ------------------------------------------------------------ çekim düzeni
+    def ly_files(root):
+        """Proje klasöründeki ham video ve ses dosyalarının adları (klasörlemeden sonra state'teki yerleri)."""
+        cats = State(root).get("categories") if os.path.isdir(os.path.join(root, "_AutoEdit")) else None
+        if not cats:
+            try:
+                cats = classify.scan(root, cfg["organize"]["keywords"], cfg["organize"].get("sponsors"))
+            except Exception:
+                cats = {}
+        vids = sorted({os.path.basename(p) for p in cats.get("raw_video", [])}, key=str.lower)
+        auds = sorted({os.path.basename(p) for p in cats.get("raw_audio", [])}, key=str.lower)
+        return vids, auds
+
+    def ly_combo(id_, opts, val):
+        w = items[id_]
+        w.Clear()
+        for o in [laymod.NONE] + opts:
+            w.AddItem(o)
+        w.CurrentIndex = (opts.index(val) + 1) if val in opts else 0
+
+    def ly_show(lay):
+        n_mics = lay["mics"]
+        n_wide = max(0, lay["cameras"] - sum(1 for sp in lay["speakers"] if sp.get("video")))
+        ly["busy"] = True
+        ly["shown"] = (lay["cameras"], n_mics)  # sayı kutularının olayı geç gelirse düzeni yeniden kurmasın
+        items["LyCams"].CurrentIndex = max(0, lay["cameras"] - 1)
+        items["LyMics"].CurrentIndex = max(0, n_mics - 1)
+        for i in range(LAYOUT_MAX_SPK):
+            sp = lay["speakers"][i] if i < len(lay["speakers"]) else {"name": "", "video": None, "audio": None}
+            hide = i >= n_mics
+            for pre in ("LySpk_", "LyName_", "LyVid_", "LyAud_"):
+                items[pre + str(i)].Hidden = hide
+            items[f"LyName_{i}"].Text = sp.get("name") or ""
+            ly_combo(f"LyVid_{i}", ly["videos"], sp.get("video"))
+            ly_combo(f"LyAud_{i}", ly["audios"], sp.get("audio"))
+        wide = lay.get("wide", [])
+        for i in range(LAYOUT_MAX_WIDE):
+            hide = i >= max(n_wide, len(wide))
+            for pre in ("LyWideL_", "LyWide_", "LyWideN_"):
+                items[pre + str(i)].Hidden = hide
+            ly_combo(f"LyWide_{i}", ly["videos"], wide[i] if i < len(wide) else None)
+        ly["busy"] = False
+
+    def ly_collect():
+        def pick(id_, opts):
+            k = items[id_].CurrentIndex
+            return opts[k - 1] if 0 < k <= len(opts) else None
+        n_cams, n_mics = items["LyCams"].CurrentIndex + 1, items["LyMics"].CurrentIndex + 1
+        speakers = []
+        for i in range(n_mics):
+            v, a = pick(f"LyVid_{i}", ly["videos"]), pick(f"LyAud_{i}", ly["audios"])
+            name = items[f"LyName_{i}"].Text.strip() or (os.path.splitext(a or v or "")[0]) or f"Konuşmacı {i + 1}"
+            speakers.append({"name": name, "video": v, "audio": a})
+        wide = [w for w in (pick(f"LyWide_{i}", ly["videos"]) for i in range(LAYOUT_MAX_WIDE)
+                            if not items[f"LyWide_{i}"].Hidden) if w]
+        return {"cameras": n_cams, "mics": n_mics, "speakers": speakers, "wide": wide}
+
+    def ly_status(text, warn=False):
+        items["LyStatus"].Text = f"<span style='color:#ffb454'><b>⚠ {text}</b></span>" if warn else text
+
+    def ly_load(root, prompt=False):
+        """Projenin düzenini (yoksa adlara göre önerisini) sayfaya yükler."""
+        ly["root"] = root
+        if not root or not os.path.isdir(root):
+            ly_status("Proje klasörü yok. Üstteki alandan ham dosyaların bulunduğu klasörü seçin.", warn=True)
+            return False
+        ly["videos"], ly["audios"] = ly_files(root)
+        saved = State(root).get("layout")
+        if saved:
+            ly_show(saved)
+            ly_status(f"Kayıtlı düzen: {len(saved['speakers'])} konuşmacı, "
+                      f"{len(saved.get('wide', []))} genel plan dosyası. Değiştirip Kaydet'e basabilirsiniz.")
+            return True
+        n_v, n_a = len(ly["videos"]), len(ly["audios"])
+        ly_show(laymod.auto(ly["videos"], ly["audios"], max(1, n_v), max(1, min(n_a, LAYOUT_MAX_SPK))))
+        ly_status(("Bu proje için çekim düzeni yok. " if prompt else "") +
+                  f"Klasörde {n_v} video ve {n_a} ses dosyası var. Kamera ve mikrofon sayısını seçin, "
+                  "eşleşmeleri kontrol edip Kaydet'e basın.", warn=prompt)
+        return False
+
+    def on_ly_counts(ev):
+        if ly["busy"] or not ly["root"]:
+            return
+        n_cams, n_mics = items["LyCams"].CurrentIndex + 1, items["LyMics"].CurrentIndex + 1
+        if ev is not None and ly.get("shown") == (n_cams, n_mics):
+            return
+        ly_show(laymod.auto(ly["videos"], ly["audios"], n_cams, n_mics))
+
+    def on_ly_match(ev):
+        root = os.path.expanduser(items["Root"].Text.strip())
+        ly_load(root)
+        if ly["root"]:
+            on_ly_counts(None)
+            ly_status("Dosyalar tarandı, adı aynı olan video ve sesler eşlendi. Kontrol edip Kaydet'e basın.")
+
+    def on_ly_save(ev):
+        root = os.path.expanduser(items["Root"].Text.strip())
+        if not root or not os.path.isdir(root):
+            return ly_status("Proje klasörü yok.", warn=True)
+        lay = ly_collect()
+        bad = laymod.problems(lay)
+        if bad:
+            return ly_status("; ".join(bad), warn=True)
+        st = State(root)
+        st.data.pop("takes", None)  # senkron yeni düzene göre yeniden kurulsun
+        st["layout"] = lay
+        plan = laymod.tracks(laymod.resolve(lay, [os.path.join(root, n) for n in
+                                                  ly["videos"] + ly["audios"]])[0])
+        ly_status(f"Kaydedildi. Montaj: {plan['n_video']} video, {plan['n_audio']} ses kanalı. "
+                  "2. adım (senkron) ve 3. adım (montaj) bu düzene göre çalışacak.")
+        sink(f"Çekim düzeni kaydedildi: {len(lay['speakers'])} konuşmacı, {len(lay['wide'])} genel plan dosyası")
+
+    def on_ly_clear(ev):
+        root = os.path.expanduser(items["Root"].Text.strip())
+        if root and os.path.isdir(os.path.join(root, "_AutoEdit")):
+            st = State(root)
+            if st.data.pop("layout", None) is not None:
+                st.data.pop("takes", None)
+                st.save()
+        ly_load(root)
+        ly_status("Düzen kaldırıldı: senkron kameraları ve mikrofonları kendisi eşleştirecek.")
+
+    def ly_prompt(root):
+        """Proje açılınca: klasör kaynağında düzen yoksa çekim düzeni sayfasını açıp sor."""
+        if not root or SOURCES[items["Source"].CurrentIndex][0] != "folder":
+            return
+        if os.path.isdir(root) and not State(root).get("layout"):
+            show_page(PAGE_KEYS.index("layout"))
+            ly_load(root, prompt=True)
 
     # ------------------------------------------------------------ onay ekranı
     def open_review(info):
@@ -841,6 +1029,7 @@ def main():
             refresh_outputs(PAGE_KEYS[cur["page"]])
             tx["an"] = None  # başka proje: transkript yeniden yüklenmeli
             ch_load(os.path.expanduser(str(path)))  # o projenin sohbeti
+            ly_prompt(os.path.expanduser(str(path)))
 
     def collect_cfg():
         c = cfgmod.load()
@@ -1377,6 +1566,11 @@ def main():
     win.On.ChatStop.Clicked = on_chat_stop
     win.On.ChatNew.Clicked = on_chat_new
     win.On.Browse.Clicked = on_browse
+    win.On.LyCams.CurrentIndexChanged = on_ly_counts
+    win.On.LyMics.CurrentIndexChanged = on_ly_counts
+    win.On.LyMatch.Clicked = on_ly_match
+    win.On.LySave.Clicked = on_ly_save
+    win.On.LyClear.Clicked = on_ly_clear
     win.On.Run.Clicked = on_run
     win.On.Stop.Clicked = on_stop
     win.On.OpenOut.Clicked = on_open_out
@@ -1407,6 +1601,11 @@ def main():
     win.Show()
     ch_render()
     show_page(0)
+    if not items["Root"].Text.strip() and SOURCES[items["Source"].CurrentIndex][0] == "folder":
+        found = guess_root()  # açık projenin klasörü: düzen sorusu için
+        if found:
+            items["Root"].Text = found[0]
+    ly_prompt(os.path.expanduser(items["Root"].Text.strip()))
     sink("Caesar hazır. Kaynağı seçin; tüm adımları Genel bakış'tan, tek bir adımı kendi sayfasından çalıştırın.")
     tick()
     disp.RunLoop()

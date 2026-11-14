@@ -67,6 +67,16 @@ def load_mono(path, sr, cfg, start=None, duration=None):
         cmd += ["-t", str(duration)]
     cmd += ["-vn", "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"]
     raw = run(cmd).stdout
+    if not raw and os.path.splitext(path)[1].lower() in (".mov", ".mp4", ".m4v"):
+        # ffmpeg çok büyük kamera kayıtlarında ses kanalının dizinini kuramayıp boş dönebiliyor (Blackmagic
+        # 300+ GB ProRes); düz PCM ise dosyadan doğrudan okunur.
+        from movpcm import load as load_pcm
+        ffprobe = find_tool("ffprobe", cfg)
+        out = run([ffprobe, "-v", "error", "-select_streams", "a:0", "-show_entries",
+                   "stream=codec_name,channels", "-of", "json", path]).stdout
+        st = (json.loads(out).get("streams") or [{}])[0]
+        if st.get("codec_name", "").startswith("pcm_"):
+            return load_pcm(path, sr, st["codec_name"], int(st.get("channels") or 1), start, duration)
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
