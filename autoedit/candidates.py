@@ -416,6 +416,66 @@ def keep_frames(cuts, total_frames, min_keep=3):
     return [(a, b) for a, b in keeps if b - a >= min_keep]
 
 
+# Cümle sonu payı: elle kurgularda noktalamayla biten kelimeden sonraki kesim, kelimenin son harfine göre
+# AutoEdit'ten birkaç kare geç başlıyor (liderler-lula: ötümsüz/ötümlü +2, r ve m-n-ünlü +1).
+# Sınıf → kare config'te speech.sentence_end_pads; tests/eval_kenar.py elle kurgulardan öğrenir.
+_ONES = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+_TENS = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+
+
+def last_letter(word):
+    w = re.sub(r"[^\w]", "", word.strip().replace("İ", "i").replace("I", "ı").lower())
+    if not w:
+        return ""
+    if w[-1].isdigit():  # sayı okunuşunun son harfi
+        d = re.search(r"\d+$", w).group()
+        if d.endswith("000"):
+            return "n"
+        if d.endswith("00"):
+            return "z"
+        if d[-1] != "0":
+            return _ONES[int(d[-1])][-1]
+        return _TENS[int(d[-2])][-1] if len(d) >= 2 else "r"
+    return w[-1]
+
+
+def end_class(word):
+    """Kelimenin sonundaki kesim sınıfı; noktalamayla bitmiyorsa None."""
+    if not re.search(r"[.!?…]['\"”’)]*$", word.strip()):
+        return None
+    c = last_letter(word)
+    if c == "r":
+        return "r"
+    if c in "pçtkşsfh":
+        return "ötümsüz"
+    if c in "bcdgzvj":
+        return "ötümlü"
+    return "m-n-ünlü" if c in "mnaeıi" else "diğer"
+
+
+def pad_sentence_ends(keeps, words, fps, pads):
+    """Noktalamayla biten kelimede biten korunan parçanın sonunu sınıf payı kadar uzatır (sonraki parçaya
+    taşmadan). keeps: [(a, b)] kare. Dönüş: (yeni keeps, uzatılan sayısı)."""
+    if not pads or not keeps:
+        return keeps, 0
+    starts = [w["start"] for w in words]
+    out, n = [], 0
+    for i, (a, b) in enumerate(keeps):
+        nxt = keeps[i + 1][0] if i + 1 < len(keeps) else None
+        if nxt is not None and nxt > b:
+            j = bisect.bisect_left(starts, b / fps - 0.1) - 1  # kenardan önce başlayan son kelime
+            cls = end_class(words[j]["word"]) if j >= 0 and words[j]["end"] > b / fps - 0.5 else None
+            pad = int(pads.get(cls, 0)) if cls else 0
+            if pad > 0:
+                b = min(b + pad, nxt)
+                n += 1
+        if out and a <= out[-1][1]:  # uzatma kesimi kapattı: birleştir
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out, n
+
+
 def snap_keeps(keeps, edges, snap=3, min_keep=3):
     """Korunan parçaların sınırlarını kaynak timeline'daki mevcut kesim noktalarına yapıştırır.
     Kaynak daha önce kesilmiş bir timeline ise yeni kesim, eski kesim noktasının 1-2 kare yanında

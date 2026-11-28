@@ -68,6 +68,8 @@
     "keep_pause_frames": 6,
     "_kare_aciklama": "timeline fps'ine göre kare. min_silence: bundan kısa sessizliğe dokunma | head_guard: sonraki kelimenin başına bırakılan pay | tail_guard: önceki kelimenin sonuna bırakılan pay | keep_pause: 'kısalt' modunda kalan nefes",
     "snap_edit_frames": 3,
+    "sentence_end_pads": {"ötümsüz": 2, "ötümlü": 2},
+    "_sentence_end_aciklama": "Noktalamayla biten kelimeden sonraki kesimin kare payı, kelimenin son harfine göre (ötümsüz: p ç t k ş s f h, ötümlü: b c d g z v j; ayrıca r, m-n-ünlü, diğer). 4 elle kurgudan öğrenildi (tests/eval_kenar.py): bu iki sınıf her kurguda cümle sonlarını elle kurguya yaklaştırıyor; r ve ünlülere +1 bazı kurgularda iyileştirip bazılarında kötüleştiriyor. Kapatmak için {}",
     "_snap_edit_frames_aciklama": "Kaynak timeline daha önce kesilmişse: kesim sınırı mevcut bir kesim noktasına bu kadar kare yakınsa o noktaya taşınır, tek karelik kırpıntı kalmaz. 0 = kapalı",
     "pause_cut": true,
     "pause_rel_db": 16,
@@ -121,7 +123,7 @@
     "min_sec": 5.0,
     "auto_cut": false,
     "safe_score": 90,
-    "max_examples": 16,
+    "max_examples": 24,
     "chunk_chars": 200000,
     "max_tokens": 8000,
     "_aciklama": "İçerik bloğu (kaba kurgu adımı, Claude API anahtarı ya da Claude hesabı gerekir; bağlanılamazsa atlanır). Claude transkriptte min_sec'ten uzun, atılacak blokları bulur: çekim arası konuşma, uzun yeniden çekim, editoryal kısaltma. Örnekler worker/content_examples.json'daki elle kurgulardan. model boşsa concepts.model kullanılır. auto_cut false: hepsi onay ekranında kontrol edilir; true: safe_score üstü otomatik kesilir. Sonuç analizde saklanır, model / min_sec değişince yeniden sorulur"

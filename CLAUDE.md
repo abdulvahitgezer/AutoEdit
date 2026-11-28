@@ -32,7 +32,7 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - `gh` Homebrew ile kuruldu, `abdulvahitgezer` hesabıyla giriş yapılı.
 
 ## Adımlar (panel sırası)
-1 Klasörleme · 2 Senkron · 3 Montaj · 4 Analiz (Whisper) · 5 Kaba kurgu · 6 Konuşan mikrofon · 7 Kavram tespiti · 8 Yayın paketi · 9 Renk düzeltme. Ayrıca numarasız "✎ Metin kurgu" (4'ün altında) ve "✨ Yaratıcı" sayfaları.
+1 Klasörleme · 2 Senkron · 3 Montaj · 4 Analiz (Whisper) · 5 Kaba kurgu · 6 Konuşan mikrofon · 7 Görsel plan (iç adı hâlâ `concepts`) · 8 Yayın paketi · 9 Renk düzeltme. Ayrıca numarasız "✎ Metin kurgu" (4'ün altında) ve "✨ Yaratıcı" sayfaları.
 
 ## Eklenen özellikler (kronolojik)
 - **Sayfalı panel** (16 Eki): her adım için ayrı sayfa, durum/süre/kayıt.
@@ -48,6 +48,7 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 - **Klasör şablonu** (26 Eki): `MediaFiles/01_footages`, `02_audio`, `03_media/01_images|02_video|03_music|04_sound_effect|05_other`. Sponsorlar `05_other/<sponsor>`, isimlik/logo/ayraç `05_other`; footage'a girmezler (`autoedit/classify.py`, `organize.sponsors`).
 - **Claude ile konuş** (28 Eki): Genel bakış sayfasında proje özelinde sohbet; `autoedit/chat.py`, `claude` CLI proje klasöründe `--resume` ile çalışır, geçmiş `_AutoEdit/claude_sohbet.json`. "Değişiklik yapabilsin" kapalıyken yalnız Read/Glob/Grep; açıkken Bash/Edit/Write (Resolve'a dışarıdan bağlanma dahil). Gerçek Resolve içinde henüz denenmedi.
 - **Çekim düzeni** (14 Kas): panelde "⚙ Çekim düzeni" sayfası; kamera/mikrofon sayısı + Konuşmacı 1..N satırlarında video ve ses seçimi, adı aynı dosyalar (`omer.mov`↔`omer.wav`) kendiliğinden eşlenir, konuşmacıya ait olmayan kamera genel plan. `state.json` → `layout` (dosya adlarıyla; `autoedit/layout.py`). Klasör kaynağında düzen yoksa panel açılışta ve klasör seçilince bu sayfayı açıp sorar. Senkron yalnız düzendeki dosyaları kullanır (ör. `Stereo Mix.wav` dışarıda), montaj V1 genel plan / V2.. konuşmacılar (kapalı) / A1..AN mikrofonlar / ardından kamera sesleri (kapalı) ve kanal adları. Gerçek Resolve'da panel görünümü denenmedi.
+- **liderler-lula'dan eğitim** (28 Kas): son kurgu (`03-03 - Görsel İşaretler`) dördüncü elle kurgu seti oldu (`tests/data/liderler_lula_elle`; F1 0,802). İçerik bloğu örnekleri dört setten 6'şar (24, `max_examples` 24). Cümle sonu payı: noktalamalı kelime ötümsüz/ötümlü harfle bitiyorsa kesim 2 kare geç (`speech.sentence_end_pads`, `candidates.pad_sentence_ends`; dört sette de sonları elle kurguya yaklaştırıyor, r/ünlü payları kurgucuya göre değiştiği için kapalı — `tests/eval_kenar.py`). Sese göre kenar ölçümü (lula sohbetindeki `kesim_ince`/`kiyas` betikleri) denendi: ölçüm 2–3 kare saçılıyor, AutoEdit'in kenarlarından kötü; kısa kesimi geri getirme kuralı da AutoEdit kesimlerinde %20–37 doğru — ikisi de alınmadı. 7. adım "Görsel plan" oldu (`worker/visuals.py`): kişi/haber/kavram/veri/yaratıcı → renkli marker + `gorsel_plan.csv`; örnekler `tests/data/liderler_lula_elle/gorseller.json`'dan (yayındaki 151 görsel, önerilip kullanılan 98 / kullanılmayan 48; haber 31/32, kavram %62, kişi %54, yaratıcı %56 kullanılmış).
 - **Proje klasörünü otomatik bulma** (26 Eki): alan boşken açık projenin `_AutoEdit/state.json`'u aranır; Yaratıcı sekmesi transkript yoksa turuncu uyarı gösterir.
 
 ## Çözülen hatalar (tekrar çıkarsa)
@@ -68,7 +69,7 @@ DaVinci Resolve Studio 21 için Python eklentisi (panel + arka plan worker'ı). 
 ## Değerlendirme (elle kurgu setleri)
 - Setler `tests/data/`: `israil_secim_elle`, `ates_olcer_ideoloji_elle`, `fransa_protesto_elle` (her birinde `analiz.json` + `elle_kesim.json`).
 - Çalıştırma: `"$HOME/Library/Application Support/AutoEdit/venv/bin/python" tests/eval_elle_kurgu.py` (`--claude` içerik bloğunu gerçek API ile dener; anahtar gerekir).
-- Güncel ortalama F1: 0,776 (israil 0,781, ateş ölçer 0,791, fransa 0,756). Fransa'nın "elle de kesilmiş" eşiği %80, diğerleri %85.
+- Güncel ortalama F1: 0,782 (israil 0,781, ateş ölçer 0,788, fransa 0,758, liderler-lula 0,802). Fransa'nın "elle de kesilmiş" eşiği %80, diğerleri %85.
 - Kenar payı denemesi: `pause_tail_frames 1 / pause_head_frames -1` F1'i 0,788'e çıkarıyor ama tık riskini %5,9 → %15,1 yapıyor; ses geçişi olmadan güvenli değil. Varsayılan 0/0 kaldı.
 - Diğer testler: `test_timemap`, `test_repeats`, `test_pipeline_mock` (sahte Resolve; `AUTOEDIT_CAM_FPS`, `AUTOEDIT_PROJECT_HAS_TL`, `AUTOEDIT_LOCK_FPS`), `test_panel_mock`, `test_content`, `test_creative`, `test_otiocut` (OTIO dilimleme/mikrofon bölme; OTIO yolu sahte Resolve'da yok, gerçek Resolve'da denendi). `test_pipeline_mock`'un s4 senaryosu çekim düzenini, `test_panel_mock` düzen sayfasını sınar.
 - Testler `~/Library/Application Support/AutoEdit/config.json`'u da okur; kullanıcı kenar payı ayarlarını değiştirince (`head_guard_frames`/`tail_guard_frames`) `test_timemap`, `test_content` ve `test_pipeline_mock` düşer. Temiz ayarla çalıştırmak için: `HOME=<boş klasör> .../venv/bin/python tests/...`.

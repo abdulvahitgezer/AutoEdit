@@ -1,0 +1,2136 @@
+{
+ "kaynak": "liderler-lula_v1 '03-03 - Görsel İşaretler' (elle yerleştirilmiş görseller, 54,4 dk yayın). 'sn' kesilmemiş kaydın (analiz.json) saniyesi. 'kullanilan': yayında olan görseller; 'kullanilmayan': Claude'un 16 Kasım'da önerip kullanıcının koymadığı yerler. 'kullanilan_oneriler': önerilip yeri kullanılan (10 sn içinde uygun türde görsel ya da 90 sn içinde adı örtüşen görsel konmuş) yerler.",
+ "yayin_dk": 54.4,
+ "oneri_kabul": {
+  "haber": {
+   "oneri": 32,
+   "kullanilan": 31
+  },
+  "yaratici": {
+   "oneri": 32,
+   "kullanilan": 18
+  },
+  "kisi": {
+   "oneri": 24,
+   "kullanilan": 13
+  },
+  "kavram": {
+   "oneri": 58,
+   "kullanilan": 36
+  }
+ },
+ "kullanilan": [
+  {
+   "sn": 92.4,
+   "tur": "arsiv_video",
+   "sure_sn": 0.8,
+   "cumle": "Bence al ya. Geçtiğimiz ay Brezilya tarihinde bir ilk yaşandı.",
+   "ne": "Lula Arsiv Video"
+  },
+  {
+   "sn": 105.7,
+   "tur": "arsiv_video",
+   "sure_sn": 1.8,
+   "cumle": "İlk turunu önde tamamlayan aday... Başkanlık seçiminin ilk turunu önde tamamlayan aday...",
+   "ne": "Lula Arsiv Video"
+  },
+  {
+   "sn": 136.4,
+   "tur": "arsiv_video",
+   "sure_sn": 4.6,
+   "cumle": "Aynen, boyun eğmememenin de bir sembolü oldu. Lula'nın zaferi yalnızca Latin Amerika'da yükselen sağ dalgaya karşı bir tepki değil,",
+   "ne": "Lula Arsiv Video"
+  },
+  {
+   "sn": 141.4,
+   "tur": "haber",
+   "sure_sn": 4.8,
+   "cumle": "Lula'nın zaferi yalnızca Latin Amerika'da yükselen sağ dalgaya karşı bir tepki değil, Aynı zamanda ABD'nin siyasi baskılarına boyun eğmemenin de bir sembolü oldu.",
+   "ne": "Flavio Bolsonaro arrives in the US after fleeing Brazil following election defeat"
+  },
+  {
+   "sn": 247.4,
+   "tur": "arsiv_video",
+   "sure_sn": 11.0,
+   "cumle": "Her videoda yaptığımız gibi bu videoda da önce ne yapıyoruz? Tarihte geriye gidiyoruz ve liderimizi doğurtuyoruz.",
+   "ne": "01"
+  },
+  {
+   "sn": 247.4,
+   "tur": "fotograf",
+   "sure_sn": 3.7,
+   "cumle": "Her videoda yaptığımız gibi bu videoda da önce ne yapıyoruz? Tarihte geriye gidiyoruz ve liderimizi doğurtuyoruz.",
+   "ne": "10"
+  },
+  {
+   "sn": 280.7,
+   "tur": "fotograf",
+   "sure_sn": 4.6,
+   "cumle": "Kuzeydoğu Brezilya'nın tarihsel olarak geri kalmış bölgelerinden biridir Şimdi Lula'nın doğduğu aile fakir bir aile tabi",
+   "ne": "11"
+  },
+  {
+   "sn": 285.4,
+   "tur": "fotograf",
+   "sure_sn": 4.0,
+   "cumle": "Şimdi Lula'nın doğduğu aile fakir bir aile tabi 8 kardeşten 7.si olarak dünyaya geliyor ve babası Lula doğmadan önce Sao Paulo'ya göçmüş.",
+   "ne": "12"
+  },
+  {
+   "sn": 290.1,
+   "tur": "fotograf",
+   "sure_sn": 4.1,
+   "cumle": "8 kardeşten 7.si olarak dünyaya geliyor ve babası Lula doğmadan önce Sao Paulo'ya göçmüş. Babası niye Sao Paulo'ya göçmüş?",
+   "ne": "01"
+  },
+  {
+   "sn": 308.4,
+   "tur": "fotograf",
+   "sure_sn": 4.1,
+   "cumle": "Baba gidiyor. Lula babasız büyüyor. Annesi diyor ki artık biz de gidelim şu Sao Paulo'ya.",
+   "ne": "14"
+  },
+  {
+   "sn": 318.6,
+   "tur": "fotograf",
+   "sure_sn": 5.3,
+   "cumle": "10 çocuk daha yapmış. Nasıl 10 çocuk yaptın? Ne ara yaptın? Yani",
+   "ne": "13"
+  },
+  {
+   "sn": 341.4,
+   "tur": "fotograf",
+   "sure_sn": 6.9,
+   "cumle": "çocuklarını alıyor. Bir göz odada yaşamaya başlıyorlar. Ki Sao Paulo'da da",
+   "ne": "04"
+  },
+  {
+   "sn": 349.2,
+   "tur": "fotograf",
+   "sure_sn": 2.4,
+   "cumle": "korunaklı siteler, öbür tarafta favela gibi. Eşitsizlik deyince aklıma",
+   "ne": "06"
+  },
+  {
+   "sn": 351.6,
+   "tur": "fotograf",
+   "sure_sn": 4.0,
+   "cumle": "favela gibi. Eşitsizlik deyince aklıma biyogörsel gelir, bir de şey",
+   "ne": "05"
+  },
+  {
+   "sn": 367.1,
+   "tur": "fotograf",
+   "sure_sn": 4.4,
+   "cumle": "öğrenecek ve bugün bile hala konuşulan bir şeydir. Eğitimine devam edemeyecek.",
+   "ne": "15"
+  },
+  {
+   "sn": 372.1,
+   "tur": "fotograf",
+   "sure_sn": 4.7,
+   "cumle": "zorunda kalacak. Bu süreçte zaten sokaklarda satıcılık yapmaya başlamış. 14 yaşında",
+   "ne": "16"
+  },
+  {
+   "sn": 377.2,
+   "tur": "fotograf",
+   "sure_sn": 6.5,
+   "cumle": "14 yaşında fabrikaya girmeyle başlayan süreç daha 19 yaşındayken",
+   "ne": "17"
+  },
+  {
+   "sn": 377.2,
+   "tur": "fotograf",
+   "sure_sn": 6.5,
+   "cumle": "14 yaşında fabrikaya girmeyle başlayan süreç daha 19 yaşındayken",
+   "ne": "16"
+  },
+  {
+   "sn": 405.0,
+   "tur": "haber",
+   "sure_sn": 12.3,
+   "cumle": "Bolsonaro 9 parmak diye dalga geçmeye çalışmıştı.",
+   "ne": "Bolsonaro nezaket kurallarını çiğnedi Lula ya dokuz parmak dedi ve eski cumhurbaşkanının interneti sansürlemeyi amaçladığına dair yalan haberler yaydı – Brasil 247"
+  },
+  {
+   "sn": 456.2,
+   "tur": "fotograf",
+   "sure_sn": 5.6,
+   "cumle": "En son yaptığımız Tito'da böyleydir. Hatırlarsınız. Şimdi bu arada 1964'de",
+   "ne": "08"
+  },
+  {
+   "sn": 488.6,
+   "tur": "arsiv_video",
+   "sure_sn": 27.8,
+   "cumle": "Bunun garipliği şurada. Brezilya, Napolyonik savaşlar olunca",
+   "ne": "02"
+  },
+  {
+   "sn": 542.4,
+   "tur": "fotograf",
+   "sure_sn": 5.3,
+   "cumle": "bağımsızlık kazanılıyor. Ondan farklı şekilde bağımsızlığını kazanacak. Fakat",
+   "ne": "19"
+  },
+  {
+   "sn": 574.0,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "1945'te kurulup 1964 darbesinde sonlanan bu rejime de",
+   "baslik": "Popülist Cumhuriyet",
+   "aciklama": "1945'te Vargas'ın Estado Novo'sunun bitişinden 1964 darbesine kadar süren dönem; seçim var ama oy hakkı yalnızca okuryazarlara tanınıyor"
+  },
+  {
+   "sn": 601.9,
+   "tur": "veri",
+   "sure_sn": 24.2,
+   "cumle": "1940'da 1940'da nüfusun",
+   "ne": "Kentleşme ve okuryazarlık (1940-1960)"
+  },
+  {
+   "sn": 637.8,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Ekonomik olarak da Brezilya'nın durumu aslında o zamanki diğer gelişmekte olan ülkelerle benzer. Bu dönemde bilirsiniz yani 1945 sonrası özellikle.",
+   "baslik": "İthal ikameci sanayileşme",
+   "aciklama": "İthal edilen sanayi ürünlerini gümrük duvarları ve devlet teşvikleriyle yurt içinde üretmeyi hedefleyen kalkınma modeli"
+  },
+  {
+   "sn": 660.2,
+   "tur": "veri",
+   "sure_sn": 8.8,
+   "cumle": "Yani Brezilya'nın darbeye kadar giden sürecine bakanlar şunu derler. Brezilya aslında 1950-1960 arasında Latin Amerika'nın ortalamasından daha hızlı büyümüştür.",
+   "ne": "1950-60 büyüme: Brezilya %6.8"
+  },
+  {
+   "sn": 690.4,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Bu itali kameciliğin bir takım sınırları var. Aslında bütün gelişmekte olan ülkelerde de aynı sorunlar oluyor.",
+   "baslik": "Döviz darboğazı",
+   "aciklama": "Sanayi için gereken makine ve ara malı ithalatını karşılayacak dövizin yetmemesi; ithal ikameci modellerin tipik sorunu"
+  },
+  {
+   "sn": 711.1,
+   "tur": "arsiv_video",
+   "sure_sn": 15.8,
+   "cumle": "Üstüne Brezilya o dönemlerde henüz petrolünü kendi kendine yeten petrolü çıkartıp bunu ihraç eden bir ülke değil. Dolayısıyla bir döviz sıkıntısı var.",
+   "ne": "03"
+  },
+  {
+   "sn": 738.9,
+   "tur": "arsiv_video",
+   "sure_sn": 1.3,
+   "cumle": "Hem enflasyon patlamış hem de büyümeler durmuş İşte tam bu noktada darbe oluyor",
+   "ne": "20"
+  },
+  {
+   "sn": 741.0,
+   "tur": "fotograf",
+   "sure_sn": 2.0,
+   "cumle": "İşte tam bu noktada darbe oluyor 1964'de darbe olduktan sonra",
+   "ne": "23"
+  },
+  {
+   "sn": 743.0,
+   "tur": "fotograf",
+   "sure_sn": 1.8,
+   "cumle": "1964'de darbe olduktan sonra Sonra 1985'e kadar bazıları da 1988-89'u alır aslında rejimin bitmesine.",
+   "ne": "22"
+  },
+  {
+   "sn": 745.6,
+   "tur": "fotograf",
+   "sure_sn": 3.6,
+   "cumle": "1964'de darbe olduktan sonra Sonra 1985'e kadar bazıları da 1988-89'u alır aslında rejimin bitmesine.",
+   "ne": "24"
+  },
+  {
+   "sn": 749.6,
+   "tur": "fotograf",
+   "sure_sn": 2.0,
+   "cumle": "Sonra 1985'e kadar bazıları da 1988-89'u alır aslında rejimin bitmesine. Biz bir askeri diktatörlük göreceğiz.",
+   "ne": "21"
+  },
+  {
+   "sn": 752.4,
+   "tur": "fotograf",
+   "sure_sn": 5.1,
+   "cumle": "Biz bir askeri diktatörlük göreceğiz. Tamam mı?",
+   "ne": "25"
+  },
+  {
+   "sn": 761.6,
+   "tur": "fotograf",
+   "sure_sn": 8.3,
+   "cumle": "Siyasi faaliyetlerine başlayacak. Sendikal faaliyetlerine başlaması da şöyle olacak.",
+   "ne": "18"
+  },
+  {
+   "sn": 761.6,
+   "tur": "haber",
+   "sure_sn": 6.5,
+   "cumle": "Siyasi faaliyetlerine başlayacak. Sendikal faaliyetlerine başlaması da şöyle olacak.",
+   "ne": "09"
+  },
+  {
+   "sn": 775.8,
+   "tur": "fotograf",
+   "sure_sn": 5.0,
+   "cumle": "Nula'yı. Nula 1960'ların sonunda sendikaya giriyor. Ve zamanla yükseliyor.",
+   "ne": "26"
+  },
+  {
+   "sn": 783.6,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "şöyle düşünün. Şimdi o zaman genel bir sendika yok.",
+   "baslik": "ABC Paulista",
+   "aciklama": "São Paulo'nun sanayi banliyöleri: Santo André, São Bernardo do Campo ve São Caetano do Sul. Otomotiv sanayinin ve metal işçileri sendikasının merkezi"
+  },
+  {
+   "sn": 826.4,
+   "tur": "fotograf",
+   "sure_sn": 3.6,
+   "cumle": "Lula'da işçiliğini otomotif sanayinin merkez bölgesinin",
+   "ne": "27"
+  },
+  {
+   "sn": 831.4,
+   "tur": "fotograf",
+   "sure_sn": 3.2,
+   "cumle": "sendikasında başkan oluyor aslında Lula'da. Tamam mı? Ford gelmiş buraya.",
+   "ne": "28"
+  },
+  {
+   "sn": 850.2,
+   "tur": "fotograf",
+   "sure_sn": 6.4,
+   "cumle": "Aslında Türkiye'ye kıyaslarsanız Brezilya'da otomotif sanayinin kurulması, bu fabrikaların kurulması ve bu büyük şirketlerin gelmesi Türkiye'den daha erken olacak. Şimdi Lula için en kritik nokta aslında Lula'nın siyaset sahnesine atılmaya başlaması 1978'deki bu ABC bölgesindeki metal işçilerinin grevleriyle olacak.",
+   "ne": "30"
+  },
+  {
+   "sn": 862.4,
+   "tur": "fotograf",
+   "sure_sn": 5.3,
+   "cumle": "Şimdi Lula için en kritik nokta aslında Lula'nın siyaset sahnesine atılmaya başlaması 1978'deki bu ABC bölgesindeki metal işçilerinin grevleriyle olacak. Bu işçi grevlerine Lula da katılacak. İşçi grevinin önderlerinden olacak. 1980'de de aynı şekilde bunlar yine genel grevler organize edecekler. Bu grevleri organize ettiği için Lula görevden de alınacak. Yani sendika damaçında kayyum da atılacak. Sendika damaçında kayyum atılacak. Lula hapse atılacak. 30-40 gün hapiste kalacak.",
+   "ne": "29"
+  },
+  {
+   "sn": 869.0,
+   "tur": "fotograf",
+   "sure_sn": 4.8,
+   "cumle": "Şimdi Lula için en kritik nokta aslında Lula'nın siyaset sahnesine atılmaya başlaması 1978'deki bu ABC bölgesindeki metal işçilerinin grevleriyle olacak. Bu işçi grevlerine Lula da katılacak. İşçi grevinin önderlerinden olacak. 1980'de de aynı şekilde bunlar yine genel grevler organize edecekler. Bu grevleri organize ettiği için Lula görevden de alınacak. Yani sendika damaçında kayyum da atılacak. Sendika damaçında kayyum atılacak. Lula hapse atılacak. 30-40 gün hapiste kalacak.",
+   "ne": "32"
+  },
+  {
+   "sn": 898.3,
+   "tur": "arsiv_video",
+   "sure_sn": 5.0,
+   "cumle": "Bu rejim 21 yıl boyunca inanılmaz bir baskı ve zorbalamayla iktidarda kalıyor. Hayır böyle değil.",
+   "ne": "04"
+  },
+  {
+   "sn": 905.8,
+   "tur": "arsiv_video",
+   "sure_sn": 26.8,
+   "cumle": "Yani gevşetiyor, siyasi kontrolü gevşetiyor. Zaten rejim o dönemlerde de iki tane parti kurmuş, iki tane parti var ve seçimler kısmen yapılabiliyor.",
+   "ne": "04"
+  },
+  {
+   "sn": 931.7,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Kısmi seçimden kastım şu, zaten hangi partilerin yaraşacağına da rejim karar veriyor. İki tane rejimin kendi partisi var. Bir parti muhalefet partisi, bir parti de rejimin desteklediği parti.",
+   "baslik": "ARENA ve MDB",
+   "aciklama": "Askeri rejim döneminin iki yasal partisi: ARENA rejimin partisi, MDB ise rejimin izin verdiği tek resmî muhalefet partisi"
+  },
+  {
+   "sn": 947.8,
+   "tur": "arsiv_video",
+   "sure_sn": 8.5,
+   "cumle": "Bu arada böyle gitmesinin sebebi de şu aslında. 1979'da ikinci petrol krizi olacak.",
+   "ne": "05"
+  },
+  {
+   "sn": 957.8,
+   "tur": "arsiv_video",
+   "sure_sn": 0.9,
+   "cumle": "1979'da ikinci petrol krizi olacak. İkinci petrol krizi üstüne 1980'den sonra ABD'de faizlerin artmasıyla beraber bu rejim yine aynı krize girecek.",
+   "ne": "05"
+  },
+  {
+   "sn": 977.8,
+   "tur": "arsiv_video",
+   "sure_sn": 3.7,
+   "cumle": "Yani dövize ulaşamayacak, dış borç, dış borcun fazlalığı büyük bir sıkıntı yaratacak, enflasyon patlayacak ve ekonomik olarak işler kötüye gittiği için de rejim meşruiyetini sağlamaya, rejim meşruiyetini kaybetmeye başlayacak. Bununla beraber aslında biz rejimin demokratikleşmesini görüyoruz.",
+   "ne": "05"
+  },
+  {
+   "sn": 983.2,
+   "tur": "kavram",
+   "sure_sn": 6.0,
+   "cumle": "Ve 1980'e geldiğimizde daha fazla partinin kurulmasına izin verecekler. Daha fazla partinin kurulmasına izin verdikleri noktada da Lula kendi partisini kuracak.",
+   "baslik": "PT",
+   "aciklama": "Partido dos Trabalhadores (İşçi Partisi): Lula ve arkadaşlarının 1980'de kurduğu Brezilya'nın en büyük sol partisi"
+  },
+  {
+   "sn": 989.2,
+   "tur": "kavram",
+   "sure_sn": 1.3,
+   "cumle": "PT partisi. Yani PT'nin açılımında aslında işçi partisi.",
+   "baslik": "Petismo",
+   "aciklama": "PT'ye ve Lula'ya duyulan bağlılık ve destek. Karşıtı antipetismo; Brezilya siyasetindeki ana kutuplaşma eksenlerinden biri"
+  },
+  {
+   "sn": 999.3,
+   "tur": "fotograf",
+   "sure_sn": 8.9,
+   "cumle": "Şimdi bu PT'ye atfedilen bir şey. PT 1980'de şöyle bir koalisyon olarak kuruluyor.",
+   "ne": "31"
+  },
+  {
+   "sn": 999.3,
+   "tur": "fotograf",
+   "sure_sn": 8.9,
+   "cumle": "Şimdi bu PT'ye atfedilen bir şey. PT 1980'de şöyle bir koalisyon olarak kuruluyor.",
+   "ne": "32"
+  },
+  {
+   "sn": 999.3,
+   "tur": "kavram",
+   "sure_sn": 9.1,
+   "cumle": "Şimdi bu PT'ye atfedilen bir şey. PT 1980'de şöyle bir koalisyon olarak kuruluyor.",
+   "baslik": "Petismo",
+   "aciklama": "PT'ye ve Lula'ya duyulan bağlılık ve destek. Karşıtı antipetismo; Brezilya siyasetindeki ana kutuplaşma eksenlerinden biri"
+  },
+  {
+   "sn": 1037.5,
+   "tur": "fotograf",
+   "sure_sn": 8.4,
+   "cumle": "Sistemde o zaman merkez solda yer alan daha güçlü bir parti de var. Fakat parti kurulduktan sonra adım adım güçlenecek.",
+   "ne": "37"
+  },
+  {
+   "sn": 1078.7,
+   "tur": "arsiv_video",
+   "sure_sn": 8.5,
+   "cumle": "İlk doğrudan cumhurbaşkanlığı seçimlerinin yapılması da 1989 olacak. 1989 seçimlerine Lula katılacak.",
+   "ne": "06"
+  },
+  {
+   "sn": 1089.5,
+   "tur": "arsiv_video",
+   "sure_sn": 2.3,
+   "cumle": "2002'ye kadar hiçbirini kazanamayacak. Fakat bu süreçte sürekli oylarını arttırarak girecek.",
+   "ne": "06"
+  },
+  {
+   "sn": 1102.0,
+   "tur": "arsiv_video",
+   "sure_sn": 1.7,
+   "cumle": "Normalde aslında ilk turun sonunda da çıkması beklenmeyen bir adayken sürpriz bir şekilde ilk turun sonunda ikinci aday olarak ikinci tura kalabiliyor.",
+   "ne": "06"
+  },
+  {
+   "sn": 1118.1,
+   "tur": "haber",
+   "sure_sn": 8.5,
+   "cumle": "Başkan adayları münazaraya çıkıyor ve tartışıyorlar. Lula bu münazaraya çıktığında rakip aday, Color diye bir aday var.",
+   "ne": "Ekran Resmi 2026 11 17 21.38.36"
+  },
+  {
+   "sn": 1127.9,
+   "tur": "kavram",
+   "sure_sn": 13.2,
+   "cumle": "Lula'nın performansından herkes şikayetçi. Lula'ya zayıf bir performans göstermiş.",
+   "baslik": "Rede Globo",
+   "aciklama": "Brezilya'nın en büyük televizyon ağı; Latin Amerika'nın en büyük medya grubunun amiral gemisi"
+  },
+  {
+   "sn": 1163.1,
+   "tur": "haber",
+   "sure_sn": 8.2,
+   "cumle": "Rakip adaya daha fazla süre vermiş Ve rakip aday atak yapıyor Lula defans yapıyor gibi gözükmüş",
+   "ne": "Globo tartışmada Collor u Lula ya karşı kayırarak hata yaptığını kabul etti"
+  },
+  {
+   "sn": 1207.7,
+   "tur": "veri",
+   "sure_sn": 3.2,
+   "cumle": "aynen şimdi Lula Lula'nın birinci tur oyları",
+   "ne": "Lula'nın ilk tur oyları 1989-2002"
+  },
+  {
+   "sn": 1273.0,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "de var çünkü. Brizia da öyle değil. Brezilya'da seçim sisteminden de kaynaklı biraz bunu.",
+   "baslik": "Açık liste",
+   "aciklama": "Seçmen partiye değil doğrudan adaya oy verir. Partinin kazandığı sandalyeler en çok oy alan adaylarına dağıtılır; aday partiden güçlü olabilir"
+  },
+  {
+   "sn": 1318.4,
+   "tur": "kavram",
+   "sure_sn": 10.2,
+   "cumle": "Herkes için böyle bu arada. O kadar aslında garip bir sistem var ki.",
+   "baslik": "Nispi temsil",
+   "aciklama": "Proportional representation: partilerin meclisteki sandalye oranının aldıkları oy oranına yakın olduğu seçim sistemi"
+  },
+  {
+   "sn": 1330.9,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Çok fazla parti meclise girebiliyor. Şimdi ortalama 20 parti giriyor diyelim meclise.",
+   "baslik": "Centrão",
+   "aciklama": "'Büyük merkez': Kongre'de belirli bir ideolojisi olmayan, kim başkan olursa bakanlık ve kaynak karşılığında hükümete destek veren merkez partiler bloğu"
+  },
+  {
+   "sn": 1421.7,
+   "tur": "fotograf",
+   "sure_sn": 6.5,
+   "cumle": "sayılabilecek işçiler aslında. en fakirler için şöyle bir durum var.",
+   "ne": "40"
+  },
+  {
+   "sn": 1421.7,
+   "tur": "kisi_yazisi",
+   "sure_sn": 6.5,
+   "cumle": "sayılabilecek işçiler aslında. en fakirler için şöyle bir durum var.",
+   "metin": "André Singer"
+  },
+  {
+   "sn": 1444.0,
+   "tur": "fotograf",
+   "sure_sn": 6.6,
+   "cumle": "literatürde tartışılan bir şeydir. Klasik anlamda mesela Melenchon gibi",
+   "ne": "38"
+  },
+  {
+   "sn": 1444.0,
+   "tur": "kisi_yazisi",
+   "sure_sn": 6.6,
+   "cumle": "literatürde tartışılan bir şeydir. Klasik anlamda mesela Melenchon gibi",
+   "metin": "Jean-Luc Mélenchon"
+  },
+  {
+   "sn": 1484.1,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "sosyalizm kelimesinin kendisi bir tık mesafe yaratıyor bu",
+   "baslik": "Lulismo",
+   "aciklama": "Siyaset bilimci André Singer'ın kavramı: Lula'nın en yoksul ve muhafazakâr kesimleri sosyal politikalar ve istikrarla kendine bağladığı yeni siyasi denge"
+  },
+  {
+   "sn": 1512.4,
+   "tur": "arsiv_video",
+   "sure_sn": 8.1,
+   "cumle": "baktığında. Yani Lula'ya oy verenler baktığında eğitim",
+   "ne": "07"
+  },
+  {
+   "sn": 1555.4,
+   "tur": "fotograf",
+   "sure_sn": 12.4,
+   "cumle": "Fakat solda başka bir partiyle yarışmak da zarar veriyor. Mesela 1994'te",
+   "ne": "39"
+  },
+  {
+   "sn": 1555.4,
+   "tur": "kisi_yazisi",
+   "sure_sn": 12.4,
+   "cumle": "Fakat solda başka bir partiyle yarışmak da zarar veriyor. Mesela 1994'te",
+   "metin": "Fernando Henrique Cardoso"
+  },
+  {
+   "sn": 1650.3,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "bu noktada Cardozo o dönemin",
+   "baslik": "Real Planı",
+   "aciklama": "1994'te Fernando Henrique Cardoso'nun öncülüğünde URV geçiş birimi ve yeni para birimi Real ile hiperenflasyonu bitiren istikrar programı"
+  },
+  {
+   "sn": 1725.9,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Adamların para birimini değiştirmesi, paradan bilmem kaç sıfır atması, hiçbir şey bir işe yaramıyor. Sonra adamlar şöyle bir şeye geçiyorlar.",
+   "baslik": "URV",
+   "aciklama": "Unidade Real de Valor: 1994'te fiyat ve ücretlerin ifade edildiği, 1 dolara sabit sanal hesap birimi. Sonra 1 URV = 1 Real olarak yeni paraya geçildi"
+  },
+  {
+   "sn": 1851.1,
+   "tur": "veri",
+   "sure_sn": 13.5,
+   "cumle": "bu işin başında da kardozo var kardozo bu işin",
+   "ne": "Cardoso 1994'te ilk turda %54"
+  },
+  {
+   "sn": 2258.6,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "98 seçimlerini Kardozu kazanıyor. Bu sistem, 94'te kurulan bu sistem 98'e kadar gidecek.",
+   "baslik": "1998 Rusya krizi",
+   "aciklama": "Rusya'nın borçlarında temerrüde düşüp rubleyi devalüe etmesi; gelişmekte olan piyasalardan sermaye kaçışına ve Brezilya'nın 1999 kur krizine yol açtı"
+  },
+  {
+   "sn": 2296.2,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Yani bu enflasyonla mücadele programlarının yan etkisi yüksek real faiz ve değerli kur oluyor. Brezilya'yı da bu patlatacak ve IMF ile yeni bir anlaşma yapmak zorunda kalacaklar.",
+   "baslik": "Makroekonomik üçlü",
+   "aciklama": "Birincil fazla: faiz hariç bütçenin fazla vermesi Enflasyon hedeflemesi: açık bir enflasyon hedefi Dalgalı kur: döviz kurunun piyasada belirlenmesi"
+  },
+  {
+   "sn": 2536.0,
+   "tur": "fotograf",
+   "sure_sn": 4.0,
+   "cumle": "Hatırlıyorsunuz. Arjantin borsanı ben ödeyemiyorum dedi.",
+   "ne": "43"
+  },
+  {
+   "sn": 2607.6,
+   "tur": "haber",
+   "sure_sn": 7.6,
+   "cumle": "geçen seçim kazandı. Herhalde Lula geçen seçim kazandı. Brezilya borsası",
+   "ne": "Ibovespa seçim sonuçlarının ardından 14 01 oranında düşüş yaşadı ve işlem durdurma mekanizmasını tetikledi Brezilya 61"
+  },
+  {
+   "sn": 2650.0,
+   "tur": "fotograf",
+   "sure_sn": 5.9,
+   "cumle": "Başkan yardımcılarını tabanını genişletmek için kullanacak bunlar. Ve kendisine başkan yardımcısı olarak liberal partiden birini seçecek.",
+   "ne": "41"
+  },
+  {
+   "sn": 2657.0,
+   "tur": "fotograf",
+   "sure_sn": 3.0,
+   "cumle": "Yani liberal partiyle koalisyon yaparak aslında seçime girecek. Seçtiği kişi bir sanayici.",
+   "ne": "42"
+  },
+  {
+   "sn": 2662.0,
+   "tur": "haber",
+   "sure_sn": 7.4,
+   "cumle": "Bak bu benim başkan yardımcım diyecek. 2002 yılında Brezilya halkına mektup diye bir mektup yazıyor.",
+   "ne": "Brezilya Halkına Mektup ve 2002 seçimleri üzerindeki etkileri Politize"
+  },
+  {
+   "sn": 2727.8,
+   "tur": "fotograf",
+   "sure_sn": 4.3,
+   "cumle": "Tamam buna da uyacağız diyor. Bu anlaşmaya da uyacağız diyor.",
+   "ne": "44"
+  },
+  {
+   "sn": 2819.1,
+   "tur": "haber",
+   "sure_sn": 4.5,
+   "cumle": "Hatta bu programlar öyle bir noktaya getirilecek ki Lula kendi tabanının ayağına sıkacak. Lula'nın yaptığı ilk reformlardan biri ne olacak?",
+   "ne": "Folha de S Paulo Baskı altındaki reform Lula geri adım attı ve Meclis Sosyal Güvenlik reformunu onayladı 06 08 2003"
+  },
+  {
+   "sn": 2844.7,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "aksi yönde oy kullananlar olacak. Tamam mı? Reform geçerken. Aksi yönde oy kullananları",
+   "baslik": "PSOL",
+   "aciklama": "Partido Socialismo e Liberdade: 2003 emeklilik reformuna karşı oy verip PT'den ihraç edilen milletvekillerinin 2004'te kurduğu sol parti"
+  },
+  {
+   "sn": 2898.0,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "gibi bir modda olmak gerekiyor. Ya Brezilya'da sen şunu diyemezsin. Ben piyasalara kapatacağım.",
+   "baslik": "Venezuelalaşmak",
+   "aciklama": "Chávez–Maduro dönemi Venezuela'sı gibi piyasalarla çatışıp ekonomik çöküşe ve otoriterleşmeye sürüklenmeyi anlatan deyim"
+  },
+  {
+   "sn": 2929.7,
+   "tur": "veri",
+   "sure_sn": 5.6,
+   "cumle": "Fazla vermeye çalışıyoruz. Dolayısıyla asgari ücret ilk 2 yıl realde çok artmayacak.",
+   "ne": "Asgari ücret: %25 reel artış, gıda sepeti oranı"
+  },
+  {
+   "sn": 2935.8,
+   "tur": "veri",
+   "sure_sn": 2.4,
+   "cumle": "%1'lerde artacak. Fakat 4 yılın sonunda 2006'ya geldiğimizde totalde %25 real artış olacak.",
+   "ne": "Asgari ücret: %25 reel artış, gıda sepeti oranı"
+  },
+  {
+   "sn": 2952.9,
+   "tur": "veri",
+   "sure_sn": 11.7,
+   "cumle": "tabii ki seçim yılı asgari ücreti arttırıyor. Arttırıyor ve bunu mesela",
+   "ne": "Asgari ücret: %25 reel artış, gıda sepeti oranı"
+  },
+  {
+   "sn": 2985.5,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "ne oluyor? Daha fazla hakkı oluyor aslında. Sosyal güvenceleri oluyor. Buradan da çok",
+   "baslik": "Bolsa Família",
+   "aciklama": "2003'te başlatılan şartlı nakit yardımı: yoksul ailelere genelde anne adına kartla aylık para verilir; karşılığında çocukların okula gitmesi ve aşıları şart koşulur"
+  },
+  {
+   "sn": 3077.6,
+   "tur": "veri",
+   "sure_sn": 8.9,
+   "cumle": "Fakat Bolsa Familia'daki ortalama dağıtılan paraya baktım ben. Ortalama dağıtılan para",
+   "ne": "Bolsa Família ortalama ödeme (190 real)"
+  },
+  {
+   "sn": 3111.5,
+   "tur": "veri",
+   "sure_sn": 8.7,
+   "cumle": "ailelere gerçekten anlamlı bir katkı yapıyor Bolsa Familiya. Yıllar içinde bu arada",
+   "ne": "Bolsa Família kapsamı: 3.6 -> 11 milyon aile"
+  },
+  {
+   "sn": 3134.8,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Müthiş bir kapsam genişliği var. Bu ilk döneminde",
+   "baslik": "Mensalão",
+   "aciklama": "'Büyük aylık': PT hükümetinin 2003-2005'te Kongre'deki destek karşılığında müttefik partilerin milletvekillerine düzenli para ödediği ortaya çıkan yolsuzluk skandalı"
+  },
+  {
+   "sn": 3157.4,
+   "tur": "veri",
+   "sure_sn": 10.4,
+   "cumle": "bir skandal olacak. Büyük bir skandal. Mensalau skandalı. Mensalau skandalı da şu abi. Şimdi ben dedim ya başkanların koalisyonlar kurması lazım. Kongrede destek alabilmesi için. Yani meclisten yasa geçirmen de gerekir neticede. Onun için de mecliste ortakların olması lazım. Bunlar işçi partisi şöyle bir şey yapmış. Aylığa bağlamış küçük partileri. Bizi desteklesinler diye milletvekillerine aylık para veriyorlar.",
+   "ne": "Milletvekillerine aylık 30 bin real"
+  },
+  {
+   "sn": 3178.0,
+   "tur": "fotograf",
+   "sure_sn": 4.6,
+   "cumle": "Nasıl ortaya çıkıyor? Desteği satın aldıkları partinin başkanı gazetede söylüyor.",
+   "ne": "45"
+  },
+  {
+   "sn": 3183.7,
+   "tur": "fotograf",
+   "sure_sn": 4.0,
+   "cumle": "Bunlar oy satın alıyorlar diye. Bu kriz patlak verince Lula'nın bakanı yargılanıyor.",
+   "ne": "46"
+  },
+  {
+   "sn": 3218.8,
+   "tur": "fotograf",
+   "sure_sn": 6.2,
+   "cumle": "Aynen. yani bu arada",
+   "ne": "47"
+  },
+  {
+   "sn": 3234.4,
+   "tur": "kavram",
+   "sure_sn": 14.5,
+   "cumle": "negatifleşiyor ve ilerleyen yıllarda şunu göreceğiz. Brezilya siyasetindeki en büyük kırılmalardan biri şu",
+   "baslik": "Antipetismo",
+   "aciklama": "PT ve Lula karşıtlığı; Mensalão ve Lava Jato skandallarıyla güçlenen, Bolsonaro'nun yükselişini besleyen siyasi kimlik"
+  },
+  {
+   "sn": 3254.9,
+   "tur": "veri",
+   "sure_sn": 3.2,
+   "cumle": "Böyle bir kutuplaşma oluyor aslında Belize siyasetinde. Şimdi ikinci dönemi",
+   "ne": "Lula 2006'da %60, onay %80"
+  },
+  {
+   "sn": 3263.6,
+   "tur": "veri",
+   "sure_sn": 2.3,
+   "cumle": "%60 olarak gelecek. İkinci dönemi ustalık eseri. Ustalık dönemi.",
+   "ne": "Lula 2006'da %60, onay %80"
+  },
+  {
+   "sn": 3266.1,
+   "tur": "veri",
+   "sure_sn": 4.0,
+   "cumle": "İkinci dönemi ustalık eseri. Ustalık dönemi. İkinci döneminin sonunda artık",
+   "ne": "Lula 2006'da %60, onay %80"
+  },
+  {
+   "sn": 3285.3,
+   "tur": "kavram",
+   "sure_sn": 13.7,
+   "cumle": "Gayri saf yurt içi hansılasına, ekonomik bümelerine. 2002-2008",
+   "baslik": "Emtia süper döngüsü",
+   "aciklama": "2000'lerde Çin'in hızlı büyümesiyle demir cevheri, soya, petrol gibi hammaddelerin fiyatlarının uzun süre yüksek seyretmesi"
+  },
+  {
+   "sn": 3305.0,
+   "tur": "fotograf",
+   "sure_sn": 4.6,
+   "cumle": "2006'da yeni rezervler keşfedecek.",
+   "ne": "48"
+  },
+  {
+   "sn": 3310.9,
+   "tur": "veri",
+   "sure_sn": 16.7,
+   "cumle": "Bunlar petrol ihraç etmeye başlayacaklar. Dolayısıyla bu MTA süper döngüsünden",
+   "ne": "Ortalama %4 büyüme, 200 milyar dolar rezerv"
+  },
+  {
+   "sn": 3375.1,
+   "tur": "veri",
+   "sure_sn": 10.7,
+   "cumle": "diye bir kalkınma projesi var. Bu biraz batacak. Bu PAK kalkınma projesi de şu",
+   "ne": "PAC: 600 milyar reallik yatırım"
+  },
+  {
+   "sn": 3397.0,
+   "tur": "veri",
+   "sure_sn": 8.1,
+   "cumle": "Fakat bu yatırımların önemli bir kısmı yapılamıyor. Bu proje tam olarak tutmuyor.",
+   "ne": "Rafineri maliyeti 2 -> 20 milyar dolar"
+  },
+  {
+   "sn": 3419.1,
+   "tur": "fotograf",
+   "sure_sn": 4.6,
+   "cumle": "İleride Brezilya'daki bu yolsuzluk skandalını besleyen şey olacak. Lula 2010'da güzel bir şekilde iktidarı kendi halefi Dilma diye okunuyor.",
+   "ne": "49"
+  },
+  {
+   "sn": 3436.0,
+   "tur": "kavram",
+   "sure_sn": 12.0,
+   "cumle": "Şimdi bu Dilma, Lula'nın öne çıkarttığı bir adamdı. Hatta her eve elektrik kampanyası falan yapan kişi buydu ilk dönemde.",
+   "baslik": "Luz para Todos",
+   "aciklama": "'Herkese Elektrik': 2003'te Dilma Rousseff enerji bakanıyken başlatılan, kırsalda elektriği olmayan milyonlarca haneye elektrik götüren program"
+  },
+  {
+   "sn": 3468.3,
+   "tur": "veri",
+   "sure_sn": 12.3,
+   "cumle": "Fakirlerin durumu iyiye gitmiştir. Eşitsizlik, cini katsayısı",
+   "ne": "Gini katsayısı"
+  },
+  {
+   "sn": 3530.7,
+   "tur": "fotograf",
+   "sure_sn": 4.6,
+   "cumle": "Brezilya'da hikaye 2010'larda patlayacak. Dilma Rousseff varken büyük bir yolsuzluk skandalı ortaya çıkacak önce.",
+   "ne": "50"
+  },
+  {
+   "sn": 3599.4,
+   "tur": "haber",
+   "sure_sn": 3.8,
+   "cumle": "en çok beslenen şeylerden biri de şuydu. 2014'te",
+   "ne": "Petrobras ın eski yöneticisi yolsuzluk skandalı nedeniyle tutuklandı"
+  },
+  {
+   "sn": 3619.3,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "Bir takım pay alınıyor. O payda partiler arasında, siyasetçiler arasında bölüştürülüyor.",
+   "baslik": "Lava Jato",
+   "aciklama": "'Oto yıkama': 2014'te başlayan, Petrobras ihaleleri üzerinden müteahhitlerin siyasetçilere rüşvet ağını ortaya çıkaran dev yolsuzluk soruşturması"
+  },
+  {
+   "sn": 3698.1,
+   "tur": "veri",
+   "sure_sn": 8.0,
+   "cumle": "İşçi Partisi'nin adayı Ama bu iklimde",
+   "ne": "2015-2016 resesyonu %3"
+  },
+  {
+   "sn": 3708.7,
+   "tur": "haber",
+   "sure_sn": 4.1,
+   "cumle": "30'lardan beri ilk kez oluyor. Dilma'yı 2016'da",
+   "ne": "Ekran Resmi 2026 11 17 21.59.34"
+  },
+  {
+   "sn": 3816.9,
+   "tur": "kavram",
+   "sure_sn": 15.0,
+   "cumle": "2017'e geldiğimizde 2018'e geldiğimizde bir skandal laf hatta kıverecek",
+   "baslik": "Triplex davası",
+   "aciklama": "Lula'nın, OAS inşaat şirketinin Guarujá'da tadil ettiği üç katlı daireyi rüşvet olarak aldığı iddiasıyla yargılandığı dava"
+  },
+  {
+   "sn": 3843.6,
+   "tur": "veri",
+   "sure_sn": 8.9,
+   "cumle": "firmasından bu evi aldı parasını ödemedi toplamda",
+   "ne": "Triplex davası yolsuzluk tutarı"
+  },
+  {
+   "sn": 3869.2,
+   "tur": "haber",
+   "sure_sn": 6.7,
+   "cumle": "Yüksek Seçim Kurulu engelledi Ve sonra bu yargılamadan da",
+   "ne": "Ekran Resmi 2026 11 17 22.07.06"
+  },
+  {
+   "sn": 3883.2,
+   "tur": "veri",
+   "sure_sn": 6.1,
+   "cumle": "Evin tadilatı ve evin sahibi olmasından verdiler. Toplamdaki",
+   "ne": "Yolsuzluk miktarı 1 milyon doların altında"
+  },
+  {
+   "sn": 3895.7,
+   "tur": "haber",
+   "sure_sn": 9.8,
+   "cumle": "2 yıl hapiste kalacak. Lula'yı yargılayan hakim",
+   "ne": "Moro aceita convite para ser ministro da Justiça e Segurança Pública e promete agenda anticorrupção"
+  },
+  {
+   "sn": 3963.8,
+   "tur": "haber",
+   "sure_sn": 6.3,
+   "cumle": "seçimden önce şunu söyleyeyim. Yargılamadan önce, ceza verilmeden",
+   "ne": "Ekran Resmi 2026 11 17 22.12.13"
+  },
+  {
+   "sn": 4010.7,
+   "tur": "fotograf",
+   "sure_sn": 3.7,
+   "cumle": "değil. Bunları abartmayalım. Bu şartı da koyuyorum. Şimdi Bolsonaro iktidara",
+   "ne": "51"
+  },
+  {
+   "sn": 4053.9,
+   "tur": "haber",
+   "sure_sn": 6.8,
+   "cumle": "Önce şey ortaya çıkacak. Bu Moro, hakim Moro, soruşturma yapan savcılığı yönlendirmiş.",
+   "ne": "İnternet sitesine göre mesajlar Moro ve Dallagnol un Lava Jato da işbirliği yaptığını gösteriyor"
+  },
+  {
+   "sn": 4082.0,
+   "tur": "haber",
+   "sure_sn": 10.0,
+   "cumle": "Tamam bir mahkumiyet verilmiş ama hüküm kesin değil. Önce cezaevinden çıkıyor Lula.",
+   "ne": "Fachin anula condenações de Lula e petista fica apto a disputar eleição de 2022 08 03 2021 Poder Folha"
+  },
+  {
+   "sn": 4145.1,
+   "tur": "veri",
+   "sure_sn": 12.6,
+   "cumle": "Bolsonaro'ya karşı demokrasi cephesi diyelim bu geniş cepheyle",
+   "ne": "2022 seçimi: %1 / 2 milyon oy farkı"
+  },
+  {
+   "sn": 4292.1,
+   "tur": "fotograf",
+   "sure_sn": 4.2,
+   "cumle": "77 yaşında. 77 yaşında adam mezarından çıkıp neredeyse gelip Bolsonaro'yı yeniyor.",
+   "ne": "52"
+  },
+  {
+   "sn": 4324.2,
+   "tur": "haber",
+   "sure_sn": 6.2,
+   "cumle": "bu seçimlerde hile var demeye başlıyor. Daha seçim olmadan. Yani yazın seçim sisteminde sıkıntı var, hile oluyor, bu seçim sistemi hile olabilir falan demeye başlıyor.",
+   "ne": "Ekran Resmi 2026 11 17 22.20.13"
+  },
+  {
+   "sn": 4353.3,
+   "tur": "haber",
+   "sure_sn": 7.3,
+   "cumle": "sancılı bir süreç oldu. Hatırlıyor musun? Sancılı bir süreç. Seçim günü",
+   "ne": "Ekran Resmi 2026 11 17 22.20.55"
+  },
+  {
+   "sn": 4382.0,
+   "tur": "haber",
+   "sure_sn": 11.2,
+   "cumle": "Bakalım yine geldi. Yüksek yargı 2023'te önce Bolsonaro'yu başkanlık görevini kötüye kullanmaktan dolayı bu yabancı elçileri toplayıp seçim sistemi hakkında konuşmasa.",
+   "ne": "Yüksek Seçim Mahkemesi çoğunluk oyuyla Bolsonaro nun 8 yıl boyunca görev yapamayacağını ilan etti"
+  },
+  {
+   "sn": 4398.4,
+   "tur": "haber",
+   "sure_sn": 5.9,
+   "cumle": "Seçime giremiyor artık. Yetmeyecek 2025'de bir darbe",
+   "ne": "Ekran Resmi 2026 11 17 22.23.51"
+  },
+  {
+   "sn": 4450.6,
+   "tur": "fotograf",
+   "sure_sn": 9.9,
+   "cumle": "Biz karşı çıktık. Bolsonaro'un yaveri diyor ki biz şu şu planları yaptık.",
+   "ne": "53"
+  },
+  {
+   "sn": 4493.3,
+   "tur": "veri",
+   "sure_sn": 6.5,
+   "cumle": "Aynen. Bu arada da ne oldu? Bunlar 2025'de oluyor ya.",
+   "ne": "Trump tarifeleri %40 / %50"
+  },
+  {
+   "sn": 4538.8,
+   "tur": "haber",
+   "sure_sn": 8.9,
+   "cumle": "%40. Toplamdaki tarifler %50'ye çıkıyor. Üstüne Bolsonaro'yu yargılayan",
+   "ne": "EUA impõem sanções da Lei Magnitsky a Alexandre de Moraes"
+  },
+  {
+   "sn": 4556.2,
+   "tur": "kavram",
+   "sure_sn": 9.8,
+   "cumle": "yasası kapsamında yaptırım yapıyor. Yani Bolsonaro'nun",
+   "baslik": "Magnitsky Yasası",
+   "aciklama": "ABD'nin insan hakları ihlali ya da yolsuzlukla suçladığı yabancı kişilere mal varlığı dondurma ve vize yasağı gibi yaptırımlar uygulamasını sağlar"
+  },
+  {
+   "sn": 4571.2,
+   "tur": "haber",
+   "sure_sn": 10.2,
+   "cumle": "Ve Lula'nın aslında kendi iktidarı dönemindeki en büyük dış politika sınavlarından biri Trump'la mücadele etmek olacak. Bu olayı Trump'la doğrudan yüz yüze görüşerek çözüyor.",
+   "ne": "Lula ve Trump Malezya da bir anlaşmaya varılacağı ve gümrük vergisi krizinin yatıştırılacağı sözü verdi"
+  },
+  {
+   "sn": 4598.6,
+   "tur": "kavram",
+   "sure_sn": 7.9,
+   "cumle": "küresel güneyin temsilcileri kendi aralarında daha fazla iş birliği",
+   "baslik": "BRICS",
+   "aciklama": "Brezilya, Rusya, Hindistan, Çin ve Güney Afrika'nın kurduğu, sonradan yeni üyelerle genişleyen ekonomik ve siyasi işbirliği grubu"
+  },
+  {
+   "sn": 4619.5,
+   "tur": "haber",
+   "sure_sn": 5.8,
+   "cumle": "ülkelere karşı, batı hegemonosuna karşı güneyin yanında. Zaten",
+   "ne": "Ekran Resmi 2026 11 17 22.26.30"
+  },
+  {
+   "sn": 4626.6,
+   "tur": "haber",
+   "sure_sn": 6.2,
+   "cumle": "mersi denemezsin. O konuda Rusçu. Gazze olduğu zaman ne oluyor?",
+   "ne": "Brazil’s Lula compares Israel’s war on Gaza with the Holocaust Israel Palestine conflict News Al Jazeera"
+  },
+  {
+   "sn": 4658.5,
+   "tur": "veri",
+   "sure_sn": 4.3,
+   "cumle": "Günün sonunda Lula'nın 3. dönemine baktığımızda ne görüyoruz? İnanılmaz bir kalkıma var mı? Yok. Artık ekonomik büyümeler %3'lere düşmüş.",
+   "ne": "Büyüme %3'lere düştü"
+  },
+  {
+   "sn": 4671.0,
+   "tur": "fotograf",
+   "sure_sn": 6.1,
+   "cumle": "Son 3. dönemde. Bu Bolsa Familia programının Bolsonaro'da devam ettiriyor.",
+   "ne": "Bolsonaro Renda Brasil programını yasakladı ve Bolsa Familia nın 2022 ye kadar devam edeceğini söyledi"
+  },
+  {
+   "sn": 4685.8,
+   "tur": "veri",
+   "sure_sn": 8.5,
+   "cumle": "garibanın yüzünü güneş. Garibanın işine yarıyor. Evet. Bak 190",
+   "ne": "Ortalama destek 190 -> 600-650 real"
+  },
+  {
+   "sn": 4747.9,
+   "tur": "fotograf",
+   "sure_sn": 10.0,
+   "cumle": "demokratik cephenin bir adayı olarak geliyor aslında. Bu seçimde de aynısı oldu.",
+   "ne": "54"
+  },
+  {
+   "sn": 4776.9,
+   "tur": "haber",
+   "sure_sn": 7.2,
+   "cumle": "başkan olamayınca kaçmak zorunda kaldı. Bu nasıl ülke kardeşim? Seçimi kaybeder kaybetmez",
+   "ne": "Ekran Resmi 2026 11 17 22.29.14"
+  },
+  {
+   "sn": 4795.2,
+   "tur": "haber",
+   "sure_sn": 4.0,
+   "cumle": "anda hapse giriyorsanız o ülke Lula'nın lafıyla söyleyeyim",
+   "ne": "Lula Trump a meydan okuyor Brezilya bir muz cumhuriyeti değil BAE Business"
+  },
+  {
+   "sn": 4870.4,
+   "tur": "veri",
+   "sure_sn": 7.4,
+   "cumle": "olumlu bakmak, Çin'e olumlu bakmak bu soruları soruyorlar ya. Tarihsel olarak Brezilya'da",
+   "ne": "ABD'ye olumlu bakış %50 üstü, Çin altı"
+  },
+  {
+   "sn": 4972.6,
+   "tur": "haber",
+   "sure_sn": 4.7,
+   "cumle": "örgüt, Lula'nın örgütü parti örgütü ve Lula'yı desteklenen harika çalışmışlar.",
+   "ne": "Canal Exército do Lula bate 10 milhões de seguidores no WhatsApp"
+  },
+  {
+   "sn": 5322.9,
+   "tur": "veri",
+   "sure_sn": 15.0,
+   "cumle": "Makro ekonomik göstergelere bakarsanız da şu sorunla karşılaşırsınız. Brezilya 2002'den beri ne kadar büyümüş, Türkiye ne kadar büyümüş?",
+   "ne": "Türkiye ve Brezilya büyüme karşılaştırması"
+  },
+  {
+   "sn": 5359.0,
+   "tur": "veri",
+   "sure_sn": 8.3,
+   "cumle": "malları o kadar sanayi imalat",
+   "ne": "İmalat sanayinin payı %10"
+  },
+  {
+   "sn": 5481.0,
+   "tur": "veri",
+   "sure_sn": 9.5,
+   "cumle": "Arjantin gibi sürekli boom-bast cycle yok yani. Ciddi dış yatırım alıyorlar.",
+   "ne": "Yıllık 70 milyar dolar doğrudan yatırım, 200 milyon nüfus"
+  },
+  {
+   "sn": 5520.1,
+   "tur": "veri",
+   "sure_sn": 4.7,
+   "cumle": "oradan anlamış olmamadığını. Kongreyi zaten kontrol edemiyorsun. Yani herhangi bir",
+   "ne": "Hiçbir başkanın Kongrede %25'ten fazla sandalyesi olmadı"
+  },
+  {
+   "sn": 5591.3,
+   "tur": "kavram",
+   "sure_sn": 12.0,
+   "cumle": "Kolay değil daha doğrusu. O yüzden Lula'yı da son tahlilde ben Brezilya için Bon Pur Lorient diyorlar ya.",
+   "baslik": "Bon pour l'Orient",
+   "aciklama": "Fransızca 'Doğu için yeterince iyi': Batı'nın kendi ölçütlerine göre vasat saydığı bir şeyi 'oralar için' yeterli bulan oryantalist deyim"
+  }
+ ],
+ "kullanilmayan": [
+  {
+   "sn": 111.5,
+   "tur": "kisi",
+   "oneri": "Kişi: Luiz Inácio Lula da Silva",
+   "not": "Lula'nın güncel portresi (kampanya/zafer gecesi fotoğrafı).",
+   "cumle": "İlk kez seçimi kazanamadı... ve Lula dördüncü kez Brezilya'da başkanlık koltuğuna oturdu."
+  },
+  {
+   "sn": 139.0,
+   "tur": "kavram",
+   "oneri": "Kavram: Latin Amerika'da sağ dalga",
+   "not": "Latin Amerika'da sağ dalga: 2010'ların ortasından itibaren bölgede sağ ve sağ popülist liderlerin (Bolsonaro, Milei vb.) art arda iktidara gelmesi.",
+   "cumle": "Aynen, boyun eğmememenin de bir sembolü oldu. Lula'nın zaferi yalnızca Latin Amerika'da yükselen sağ dalgaya karşı bir tepki değil,"
+  },
+  {
+   "sn": 348.5,
+   "tur": "kavram",
+   "oneri": "Kavram: Favela",
+   "not": "Favela: Brezilya büyük şehirlerinde, çoğunlukla tepe yamaçlarında kendiliğinden kurulmuş, altyapısı yetersiz gecekondu mahalleleri. Görsel öneri: korunaklı site ile favelanın yan yana durduğu ünlü São Paulo (Morumbi–Paraisópolis) fotoğrafı.",
+   "cumle": "vardır. Brezilya'da görmüşsünüzdür işte bir yerde korunaklı siteler, öbür tarafta"
+  },
+  {
+   "sn": 405.2,
+   "tur": "kisi",
+   "oneri": "Kişi: Jair Bolsonaro",
+   "not": "Jair Bolsonaro portresi.",
+   "cumle": "Bolsonaro 9 parmak diye dalga geçmeye çalışmıştı."
+  },
+  {
+   "sn": 443.6,
+   "tur": "kisi",
+   "oneri": "Kişi: Vladimir Lenin",
+   "not": "Lenin portresi.",
+   "cumle": "Bir iyi eğitimli ailesi orta sınıftan gelen liderler"
+  },
+  {
+   "sn": 444.3,
+   "tur": "kisi",
+   "oneri": "Kişi: Che Guevara",
+   "not": "Che Guevara portresi (ünlü 'Guerrillero Heroico' fotoğrafı).",
+   "cumle": "orta sınıftan gelen liderler Lenin böyledir, Çegevera böyledir."
+  },
+  {
+   "sn": 488.7,
+   "tur": "kisi",
+   "oneri": "Kişi: Napolyon Bonapart",
+   "not": "Napolyon portresi.",
+   "cumle": "Bunun garipliği şurada. Brezilya, Napolyonik savaşlar olunca"
+  },
+  {
+   "sn": 509.7,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Brezilya'nın bağımsızlığı (1822)",
+   "not": "Dom Pedro I ve 'Ipiranga Çığlığı' (Independência ou Morte) tablosu.",
+   "cumle": "Rio'yu oğluna bırakacak. Tamam mı? Oğluna bırakıp dönecek. Oğl da diyecek ki"
+  },
+  {
+   "sn": 725.2,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Para basma ve enflasyon",
+   "not": "Para basma → enflasyon → büyümenin durması akışını gösteren basit animasyon; 1960'lar Brezilya enflasyonu grafiği.",
+   "cumle": "Sıkıntı olduğu için Devlet Latin Amerika'daki diğer örneklerde olduğu gibi"
+  },
+  {
+   "sn": 735.3,
+   "tur": "kavram",
+   "oneri": "Kavram: Stagflasyon",
+   "not": "Stagflasyon: yüksek enflasyon ile ekonomik durgunluğun (büyümenin durması, işsizlik) aynı anda yaşanması.",
+   "cumle": "1963'e geldiğimizde Artık Brezilya'da bir stakfilasyon oluyor"
+  },
+  {
+   "sn": 1318.5,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Kongredeki parti dağılımı",
+   "not": "Brezilya Temsilciler Meclisi'ndeki onlarca partiyi gösteren yarım daire sandalye grafiği; başkanın koalisyon ihtiyacını gösterir.",
+   "cumle": "Herkes için böyle bu arada. O kadar aslında garip bir sistem var ki."
+  },
+  {
+   "sn": 1626.7,
+   "tur": "kavram",
+   "oneri": "Kavram: Devalüasyon",
+   "not": "Devalüasyon: ulusal paranın değerinin resmî olarak düşürülmesi.",
+   "cumle": "94 krizi 94 krizi devalüasyon"
+  },
+  {
+   "sn": 1736.4,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: URV nasıl çalıştı",
+   "not": "Animasyonlu anlatım: ekmek 1 URV, kıyafet 5 URV; maaş URV cinsinden; sonunda URV → Real geçişi. Konuşmacının örnekleriyle birebir grafik.",
+   "cumle": "Bir tane sanal para birimi yapalım diyorlar. URV. URV 1 dolara eşit olsun diyorlar."
+  },
+  {
+   "sn": 2297.2,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: IMF logosu",
+   "not": "IMF (Uluslararası Para Fonu) logosu / binası.",
+   "cumle": "Yani bu enflasyonla mücadele programlarının yan etkisi yüksek real faiz ve değerli kur oluyor. Brezilya'yı da bu patlatacak ve IMF ile yeni bir anlaşma yapmak zorunda kalacaklar."
+  },
+  {
+   "sn": 2492.9,
+   "tur": "kavram",
+   "oneri": "Kavram: Neoliberalizm / Washington Uzlaşısı",
+   "not": "Neoliberalizm: serbest piyasa, özelleştirme, kuralsızlaştırma ve mali disiplini öne çıkaran ekonomi politikası. 1990'larda Latin Amerika'da 'Washington Uzlaşısı' adıyla uygulandı.",
+   "cumle": "Brezilya'da klasik bu neoliberalizm videomuzda vardı bizim. Neoliberal iç yetenin her yerde uygulandığı özellikle Latin Amerika'da uygulandığı bir dönemdir."
+  },
+  {
+   "sn": 2537.7,
+   "tur": "kavram",
+   "oneri": "Kavram: Temerrüt",
+   "not": "Temerrüt (default): bir devletin borç ödemelerini yapamayacağını ilan etmesi. Arjantin Aralık 2001'de yaklaşık 100 milyar dolarlık borçta temerrüde düştü.",
+   "cumle": "Hatırlıyorsunuz. Arjantin borsanı ben ödeyemiyorum dedi."
+  },
+  {
+   "sn": 2547.6,
+   "tur": "kavram",
+   "oneri": "Kavram: Risk primi",
+   "not": "Risk primi (CDS / EMBI+ spread): bir ülkenin borçlanırken ödemesi gereken ek faiz; yatırımcıların o ülkenin batma riskini nasıl gördüğünü gösterir. Brezilya'nınki 2002'de 2000 baz puanı aştı.",
+   "cumle": "Arjantin iflas edince 2002 seçimleri öncesi Brezilya'da Brezilya'nın risk primi zirveyi iyi buluyor."
+  },
+  {
+   "sn": 2579.7,
+   "tur": "kavram",
+   "oneri": "Kavram: Konjonktür",
+   "not": "Konjonktür: ekonominin içinde bulunduğu genel durum ve dış koşullar (küresel faiz, emtia fiyatları, sermaye akımları).",
+   "cumle": "izleyiz de siz de anladınız. Konjonktür, konjonktür, konjonktür."
+  },
+  {
+   "sn": 2663.4,
+   "tur": "kavram",
+   "oneri": "Kavram: Carta ao Povo Brasileiro",
+   "not": "Carta ao Povo Brasileiro: Lula'nın 2002 seçim kampanyasında piyasaları rahatlatmak için yayımladığı; sözleşmelere, borç yükümlülüklerine ve IMF programına uyacağını taahhüt eden açık mektup.",
+   "cumle": "Bak bu benim başkan yardımcım diyecek. 2002 yılında Brezilya halkına mektup diye bir mektup yazıyor."
+  },
+  {
+   "sn": 3056.5,
+   "tur": "kavram",
+   "oneri": "Kavram: Beşeri sermaye",
+   "not": "Beşeri sermaye: bir toplumun eğitim, sağlık ve beceri birikimi; ekonomik verimliliğin temel belirleyicilerinden.",
+   "cumle": "hem de okullaşma oranını arttırıyorsun. Beşeri sermaye arttırıyorsun."
+  },
+  {
+   "sn": 3302.4,
+   "tur": "kavram",
+   "oneri": "Kavram: Pré-sal rezervleri",
+   "not": "Pré-sal: 2006-2007'de Brezilya açıklarında, okyanus tabanındaki tuz tabakasının altında keşfedilen dev petrol rezervleri.",
+   "cumle": "İşte demir cevheri satıyorlar. Brezilya 2006'da"
+  },
+  {
+   "sn": 3334.4,
+   "tur": "kavram",
+   "oneri": "Kavram: Konjonktür karşıtı politika",
+   "not": "Konjonktür karşıtı (counter-cyclical) politika: kriz dönemlerinde kamu harcamasını artırıp faizi düşürerek ekonomiyi destekleme.",
+   "cumle": "Dolayısıyla devlet tarihinde ilk kez bir krize"
+  },
+  {
+   "sn": 3451.6,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Favela görüntüleri",
+   "not": "2016 dönemi favela görüntüleri (konuşmacının kendi çekimleri varsa onlar).",
+   "cumle": "Ki ben gittiğimde de 2016'ydı. Tam bu Dilma'nın olduğu dönemdi."
+  },
+  {
+   "sn": 3667.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Kartel",
+   "not": "Kartel: aynı sektördeki şirketlerin rekabet yerine fiyat ve ihale paylaşımı için gizlice anlaşması.",
+   "cumle": "Ya da Petrobras'ın direktörlüklerini veriyor. Her direktörlük birine peşkeş çekilmiş. Bu direktörlükler de ihalelerin fiyatlarını şişiriyorlar ve ihalelerin hangi şirketlere gideceğini karar veriyorlar. Şirketler de kendi içinde kartel oluşturmuş, ihaleleri kendi aralarında paslaşıyorlar. Herkes için içinde."
+  },
+  {
+   "sn": 3700.6,
+   "tur": "kavram",
+   "oneri": "Kavram: Resesyon",
+   "not": "Resesyon: ekonominin art arda iki çeyrek ya da bir yıl boyunca küçülmesi.",
+   "cumle": "Ama bu iklimde Ekonomide resesyona girince"
+  },
+  {
+   "sn": 3717.5,
+   "tur": "kavram",
+   "oneri": "Kavram: Impeachment (azil)",
+   "not": "Impeachment (azil): devlet başkanının meclis kararıyla görevden alınması. Dilma, bütçe kurallarını ihlal ettiği ('pedaladas fiscais') gerekçesiyle 2016'da azledildi.",
+   "cumle": "azledecek senato. Kongre Dilma'yı azledecek."
+  },
+  {
+   "sn": 3725.4,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: 2016 sokak protestoları",
+   "not": "2016 Brezilya protestolarının görüntüleri (konuşmacının o dönem çektiği görüntüler varsa onlar).",
+   "cumle": "Çok karışıktı siyasi. Azledilmiş miydi sen oradayken? Ben oradayken azledilmiştim. Sokaklarda"
+  },
+  {
+   "sn": 3901.3,
+   "tur": "kisi",
+   "oneri": "Kişi: Sergio Moro",
+   "not": "Sergio Moro: Lava Jato davalarına bakan federal yargıç; sonra Bolsonaro'nun Adalet Bakanı oldu.",
+   "cumle": "Moro. Mahkumiyeti veren hakim Sergio Moro."
+  },
+  {
+   "sn": 3933.0,
+   "tur": "kavram",
+   "oneri": "Kavram: Müesses nizam",
+   "not": "Müesses nizam (establishment): bir ülkede yerleşik düzeni temsil eden güç odakları: yargı, ordu, büyük sermaye, merkez partiler.",
+   "cumle": "Dilma'yı yargı ve şey aslında sadece yargı değil. Müesses Nizam"
+  },
+  {
+   "sn": 3967.3,
+   "tur": "kisi",
+   "oneri": "Kişi: Gen. Eduardo Villas Bôas",
+   "not": "Eduardo Villas Bôas: dönemin Kara Kuvvetleri Komutanı (transkriptte adı geçmiyor).",
+   "cumle": "Yargılamadan önce, ceza verilmeden önceki gün kara kuvvetleri"
+  },
+  {
+   "sn": 4233.0,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: İki adayın seçmen tabanı",
+   "not": "Bolsonaro tabanı (evanjelikler, beyazlar, varlıklılar) ile Lula tabanı (yoksullar, Kuzeydoğu, sol görüşlüler) karşılaştırma grafiği; 2022 eyalet bazlı seçim haritası.",
+   "cumle": "İşte bu Lula, dinsiz, komünist, kiliseleri kapatacak. Gerçekten böyle."
+  },
+  {
+   "sn": 4238.3,
+   "tur": "kavram",
+   "oneri": "Kavram: Evanjelikler",
+   "not": "Evanjelikler: Brezilya'da hızla büyüyen Protestan/Pentekostal topluluklar; Bolsonaro'nun en güçlü seçmen tabanlarından.",
+   "cumle": "İşte Bolsonaro'nun zaten oy kitlesine bakarsanız şunu görürsünüz. Bolsonaro'nun oy kitlesi beyaz, evangelikler çok var."
+  },
+  {
+   "sn": 4431.1,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Darbe planı",
+   "not": "Darbe planının aşamalarını (kuvvet komutanlarıyla toplantı, Lula ve Moraes'e suikast planı) gösteren zaman çizelgesi.",
+   "cumle": "itiraflar çok sağlam. Bence bu dava güçlü bir dava. Çünkü"
+  },
+  {
+   "sn": 4493.4,
+   "tur": "kisi",
+   "oneri": "Kişi: Donald Trump",
+   "not": "Donald Trump portresi.",
+   "cumle": "ne oldu? Bunlar 2025'de oluyor ya. Donald Trump da Bolsonaro'cu olduğu için"
+  },
+  {
+   "sn": 4594.7,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: BRICS haritası",
+   "not": "BRICS ülkelerini işaretleyen dünya haritası.",
+   "cumle": "işte güney güney ilişkilerinin arttırılması. Güney güney dediğim şu"
+  },
+  {
+   "sn": 4621.6,
+   "tur": "kisi",
+   "oneri": "Kişi: Volodimir Zelenski",
+   "not": "Volodimir Zelenski portresi.",
+   "cumle": "güneyin yanında. Zaten Ukrayna krizi olduğu zaman da Zelenski'ye"
+  },
+  {
+   "sn": 4798.3,
+   "tur": "kavram",
+   "oneri": "Kavram: Muz cumhuriyeti",
+   "not": "Muz cumhuriyeti: dış güçlere bağımlı, kurumları zayıf, siyasi istikrarsız ülkeleri anlatan aşağılayıcı deyim.",
+   "cumle": "Lula'nın lafıyla söyleyeyim Lula ABD yaptırma olduğu zaman böyle diyordu"
+  },
+  {
+   "sn": 4869.8,
+   "tur": "haber",
+   "oneri": "Haber/veri: ABD ve Çin algısı anketi",
+   "not": "Brezilyalıların ABD'ye ve Çin'e bakışını gösteren anket grafiği (ör. Pew Research).",
+   "cumle": "Brezilya'da Amerika'ya olumlu bakmak, Çin'e olumlu bakmak bu soruları soruyorlar ya."
+  },
+  {
+   "sn": 5245.5,
+   "tur": "kavram",
+   "oneri": "Kavram: Cari açık / ticaret fazlası",
+   "not": "Ticaret fazlası: mal ihracatının ithalattan fazla olması. Cari açık: mal, hizmet ve gelir akımlarının toplamında ülkeye giren dövizin çıkandan az olması. Brezilya mal ticaretinde fazla verse de hizmet ve kâr transferleri yüzünden cari açık veriyor.",
+   "cumle": "vermeye devam ediyorlar. Bak dış ticaret fazlası veriyorlar ama cari açık veriyorlar."
+  },
+  {
+   "sn": 5261.7,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Favelada yaşam",
+   "not": "Favelada yaşayan çocuklar, eğitim sorunları — konuşmacının çekimleri varsa onlar.",
+   "cumle": "eğitim sorunu var. Şimdi ben oraya gittim gözlemledim. Yani favelalık"
+  },
+  {
+   "sn": 5300.5,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Araba gaspı anekdotu",
+   "not": "Silahlı araba gaspı anekdotu için illüstrasyon / canlandırma.",
+   "cumle": "Yani orada yaşamanızı engelleyemiş. Evet. Şöyle anlatayım."
+  },
+  {
+   "sn": 5380.9,
+   "tur": "kavram",
+   "oneri": "Kavram: PISA",
+   "not": "PISA: OECD'nin 15 yaş öğrencilerin okuma, matematik ve fen becerilerini ölçtüğü uluslararası sınav. Brezilya sıralamanın alt kısmında yer alıyor. Transkriptte 'Pizza' diye geçiyor.",
+   "cumle": "İnsan sermayen sorumlu. Eğitim kaliten sorumlu."
+  },
+  {
+   "sn": 5478.1,
+   "tur": "kavram",
+   "oneri": "Kavram: Boom-bust cycle",
+   "not": "Boom-bust cycle: ekonominin hızlı büyüme (boom) ile sert çöküş (bust) dönemleri arasında sürekli gidip gelmesi.",
+   "cumle": "Tabii makro ekonomik stabil de de Arjantin'e bin basar. Arjantin gibi sürekli boom-bast cycle yok yani."
+  },
+  {
+   "sn": 5554.2,
+   "tur": "kisi",
+   "oneri": "Kişi: Javier Milei",
+   "not": "Javier Milei: Arjantin devlet başkanı.",
+   "cumle": "Biraz böyle okumak lazım. Ben mesela Milley'in videosunda da bunu demiştim."
+  },
+  {
+   "sn": 5784.4,
+   "tur": "kisi",
+   "oneri": "Kişi: Tony Blair",
+   "not": "Tony Blair: 1997-2007 İngiltere başbakanı, 'Üçüncü Yol' merkez sol politikalarıyla bilinir.",
+   "cumle": "tam merkez sol bu şey gibi de değil yani Tony Blair gibi de değil"
+  },
+  {
+   "sn": 5784.4,
+   "tur": "kavram",
+   "oneri": "Kavram: Üçüncü Yol",
+   "not": "Üçüncü Yol (Third Way): sosyal demokrasiyi serbest piyasa politikalarıyla birleştiren, 1990'larda Blair ve Clinton'la öne çıkan merkez sol çizgi.",
+   "cumle": "tam merkez sol bu şey gibi de değil yani Tony Blair gibi de değil"
+  },
+  {
+   "sn": 5868.1,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: 'Kalan parmağını' göndermesi",
+   "not": "Başta anlatılan kayıp parmak hikâyesine geri dönüş: eksik parmaklı el görüntüsü (açılıştaki pres makinesi görseliyle eşleşebilir).",
+   "cumle": "Yani Rula şöyle deyip zaten hiçbir şey yapamaz. Biz bu düzeninizi yıkacağız."
+  },
+  {
+   "sn": 5952.4,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Kapanış — 'Yaşlı kurt'",
+   "not": "Kapanışta Lula'nın güncel, güçlü bir portresi / zafer kutlaması görüntüsü.",
+   "cumle": "Yorumlarda istediğiniz lideri bir sonraki videoda da yazabilirsiniz. Ya da Lula hakkında siz ne düşünüyorsunuz?"
+  }
+ ],
+ "kullanilan_oneriler": [
+  {
+   "sn": 92.4,
+   "tur": "haber",
+   "oneri": "Haber: Lula dördüncü kez başkan",
+   "not": "Açılıştaki seçim haberine dair ekran görüntüsü: Lula'nın 4. kez Brezilya başkanı seçilmesi (ilk turu önde bitiren adayın kaybetmesi). Haber sitesi manşeti / ajans görüntüsü.",
+   "cumle": "Bence al ya. Geçtiğimiz ay Brezilya tarihinde bir ilk yaşandı."
+  },
+  {
+   "sn": 251.2,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Pernambuco haritası",
+   "not": "Brezilya haritasında Pernambuco (Kuzeydoğu) ve São Paulo; ailenin göç rotası animasyonla çizilebilir.",
+   "cumle": "Tarihte geriye gidiyoruz ve liderimizi doğurtuyoruz. Liderimiz 1945 yılında 27 Ekim'de doğmuş."
+  },
+  {
+   "sn": 288.4,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Babanın göçü",
+   "not": "Kuzeydoğu'dan São Paulo'ya iş için göç eden işçiler — dönemin arşiv fotoğrafları (kamyon kasasında göç, 'pau-de-arara').",
+   "cumle": "Şimdi Lula'nın doğduğu aile fakir bir aile tabi 8 kardeşten 7.si olarak dünyaya geliyor ve babası Lula doğmadan önce Sao Paulo'ya göçmüş."
+  },
+  {
+   "sn": 340.1,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Tek göz odada hayat",
+   "not": "Tek odalı yoksul ev / 1950'ler São Paulo işçi mahallesi arşiv fotoğrafı.",
+   "cumle": "Adamı terk ediyor kadın. Sao Paulo'da çocuklarını alıyor. Bir göz odada"
+  },
+  {
+   "sn": 369.4,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Sokak satıcısı çocuk",
+   "not": "Çocuk Lula'nın sokakta satıcılık yaptığı döneme dair illüstrasyon ya da arşiv fotoğrafı.",
+   "cumle": "14 yaşında eğitimini bırakmak zorunda kalacak. Bu süreçte zaten sokaklarda"
+  },
+  {
+   "sn": 394.8,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Pres makinesi / kayıp parmak",
+   "not": "Fabrikada pres makinesi görüntüsü; Lula'nın sol elindeki eksik serçe parmağını gösteren yakın plan fotoğraf.",
+   "cumle": "öne çıktığını söyle. 19 yaşındayken Lula işçiyken"
+  },
+  {
+   "sn": 406.0,
+   "tur": "haber",
+   "oneri": "Haber: Bolsonaro '9 parmak' alayı",
+   "not": "Bolsonaro'nun Lula'yı 'dokuz parmak' diye alaya aldığı açıklamaya dair haber ekran görüntüsü.",
+   "cumle": "9 parmak diye dalga geçmeye çalışmıştı. Bolsonaro hatta bunu da 9 parmak diye dalga geçmeye çalışmıştı."
+  },
+  {
+   "sn": 454.4,
+   "tur": "kisi",
+   "oneri": "Kişi: Josip Broz Tito",
+   "not": "Tito portresi.",
+   "cumle": "çalışan işçilikten gelen liderler vardır. En son yaptığımız Tito'da böyleydir."
+  },
+  {
+   "sn": 489.6,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Portekiz sarayının Rio'ya taşınması",
+   "not": "1807-08'de Portekiz kraliyet ailesinin Lizbon'dan Rio de Janeiro'ya kaçışını gösteren dönem tablosu / harita animasyonu.",
+   "cumle": "Bunun garipliği şurada. Brezilya, Napolyonik savaşlar olunca"
+  },
+  {
+   "sn": 537.1,
+   "tur": "kisi",
+   "oneri": "Kişi: Simón Bolívar",
+   "not": "Simón Bolívar portresi.",
+   "cumle": "Latinamerika'daki İspanyol Latinamerikası bölgesi"
+  },
+  {
+   "sn": 577.3,
+   "tur": "kavram",
+   "oneri": "Kavram: Popülist Cumhuriyet (1945-1964)",
+   "not": "Popülist Cumhuriyet (República Populista): Brezilya'da 1945'te Vargas'ın Estado Novo'sunun bitişinden 1964 darbesine kadar süren, seçimlerin yapıldığı ama oy hakkının okuryazarlarla sınırlı olduğu dönem.",
+   "cumle": "1964 darbesinde sonlanan bu rejime de kaynaklarda popülist cumhuriyet"
+  },
+  {
+   "sn": 641.2,
+   "tur": "kavram",
+   "oneri": "Kavram: İthal ikameci sanayileşme",
+   "not": "İthal ikameci sanayileşme (Import Substitution Industrialization): ithal edilen sanayi ürünlerini yüksek gümrük duvarları ve devlet teşvikiyle yurt içinde üretmeyi hedefleyen kalkınma modeli.",
+   "cumle": "Bu dönemde bilirsiniz yani 1945 sonrası özellikle. Her gelişmekte olan ülke 3 aşağı 5 yukarı ithalikameci sanayi politikalarını izlemek zorunda kalmıştır."
+  },
+  {
+   "sn": 693.4,
+   "tur": "kavram",
+   "oneri": "Kavram: Döviz darboğazı",
+   "not": "Döviz darboğazı: sanayi için gereken makine/ara malı ithalatını karşılayacak dövizin yetmemesi; ithal ikameci modellerin tipik sorunu.",
+   "cumle": "Türkiye'de de oluyor. Nedir? İlki döviz darboğazıdır."
+  },
+  {
+   "sn": 741.0,
+   "tur": "haber",
+   "oneri": "Haber: 1964 askeri darbesi",
+   "not": "1964 Brezilya darbesine dair dönem gazete manşeti (ör. 31 Mart / 1 Nisan 1964 manşetleri).",
+   "cumle": "İşte tam bu noktada darbe oluyor 1964'de darbe olduktan sonra"
+  },
+  {
+   "sn": 763.1,
+   "tur": "kisi",
+   "oneri": "Kişi: Frei Chico (Lula'nın ağabeyi)",
+   "not": "Frei Chico (José Ferreira da Silva), Lula'yı sendikaya tanıştıran komünist ağabeyi. Transkriptte 'Schicko' diye geçiyor.",
+   "cumle": "Sendikal faaliyetlerine başlaması da şöyle olacak. Bunun abisi Frey Schicko diye bir adam."
+  },
+  {
+   "sn": 787.2,
+   "tur": "kavram",
+   "oneri": "Kavram: ABC bölgesi (ABC Paulista)",
+   "not": "ABC Paulista: São Paulo'nun sanayi banliyöleri Santo André (A), São Bernardo do Campo (B) ve São Caetano do Sul (C). Brezilya otomotiv sanayinin ve metal işçileri sendikasının merkezi.",
+   "cumle": "Her bölgenin, belediyenin mesela Sao Paulo'da ABC bölgesi var."
+  },
+  {
+   "sn": 832.2,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: ABC'deki otomobil fabrikaları",
+   "not": "1960-70'ler Volkswagen, Mercedes, Toyota fabrikalarının ABC bölgesindeki arşiv fotoğrafları.",
+   "cumle": "sendikasında başkan oluyor aslında Lula'da. Tamam mı? Ford gelmiş buraya."
+  },
+  {
+   "sn": 845.5,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: 1978-80 ABC grevleri",
+   "not": "Lula'nın Vila Euclides stadyumunda on binlerce greve çıkan işçiye konuştuğu ünlü arşiv fotoğrafları/görüntüleri.",
+   "cumle": "Aslında Türkiye'ye kıyaslarsanız Brezilya'da otomotif sanayinin kurulması, bu fabrikaların kurulması ve bu büyük şirketlerin gelmesi Türkiye'den daha erken olacak. Şimdi Lula için en kritik nokta aslında Lula'nın siyaset sahnesine atılmaya başlaması 1978'deki bu ABC bölgesindeki metal işçilerinin grevleriyle olacak."
+  },
+  {
+   "sn": 935.0,
+   "tur": "kavram",
+   "oneri": "Kavram: ARENA ve MDB",
+   "not": "ARENA (Aliança Renovadora Nacional): askeri rejimin desteklediği parti. MDB (Movimento Democrático Brasileiro): rejimin izin verdiği tek resmî muhalefet partisi.",
+   "cumle": "İki tane rejimin kendi partisi var. Bir parti muhalefet partisi, bir parti de rejimin desteklediği parti. Rejimin desteklediği parti arena, muhalefet partisi de MDB diye bir parti."
+  },
+  {
+   "sn": 986.4,
+   "tur": "kavram",
+   "oneri": "Kavram: PT (Partido dos Trabalhadores)",
+   "not": "PT – Partido dos Trabalhadores (İşçi Partisi): Lula ve arkadaşlarının 1980'de kurduğu sol parti. Logo: kırmızı yıldız.",
+   "cumle": "Ve 1980'e geldiğimizde daha fazla partinin kurulmasına izin verecekler. Daha fazla partinin kurulmasına izin verdikleri noktada da Lula kendi partisini kuracak."
+  },
+  {
+   "sn": 993.7,
+   "tur": "kavram",
+   "oneri": "Kavram: Petismo",
+   "not": "Petismo: PT'ye ve Lula'ya bağlılık/destek. Karşıtı 'antipetismo': PT karşıtlığı, Brezilya siyasetindeki ana kutuplaşma eksenlerinden biri.",
+   "cumle": "Yani PT'nin açılımında aslında işçi partisi. İşçi partisi bu sonra ileride şey diye geçecek."
+  },
+  {
+   "sn": 1037.5,
+   "tur": "haber",
+   "oneri": "Haber: 1986 milletvekilliği",
+   "not": "Lula'nın 1986'da São Paulo'dan rekor oyla federal milletvekili seçilmesine dair dönem gazete haberi.",
+   "cumle": "Sistemde o zaman merkez solda yer alan daha güçlü bir parti de var. Fakat parti kurulduktan sonra adım adım güçlenecek."
+  },
+  {
+   "sn": 1115.0,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: 1989 münazara görüntüsü",
+   "not": "1989 Lula–Collor televizyon münazarasından arşiv görüntüsü.",
+   "cumle": "Lula münazaraya, bu geçen turda da, geçen seçimde de gördük biz. Brezilya'da başkanlık seçimlerinde münazaralar yapılıyor."
+  },
+  {
+   "sn": 1117.6,
+   "tur": "kisi",
+   "oneri": "Kişi: Fernando Collor de Mello",
+   "not": "1989 seçiminde Lula'yı yenen rakip aday Fernando Collor de Mello (transkriptte adı düşmüş).",
+   "cumle": "Brezilya'da başkanlık seçimlerinde münazaralar yapılıyor. Başkan adayları münazaraya çıkıyor ve tartışıyorlar."
+  },
+  {
+   "sn": 1131.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Rede Globo",
+   "not": "Rede Globo: Brezilya'nın en büyük televizyon ağı; Latin Amerika'nın en büyük medya grubu.",
+   "cumle": "Lula'ya zayıf bir performans göstermiş. Fakat o dönemin büyük televizyon maritası Globo var."
+  },
+  {
+   "sn": 1131.8,
+   "tur": "haber",
+   "oneri": "Haber: Globo'nun 1989 münazara kurgusu",
+   "not": "TV Globo'nun Jornal Nacional'de 1989 Lula–Collor münazarasını Collor lehine kurguladığı haberi ve Globo'nun yıllar sonra bunu kabul ettiği açıklama.",
+   "cumle": "Lula'ya zayıf bir performans göstermiş. Fakat o dönemin büyük televizyon maritası Globo var."
+  },
+  {
+   "sn": 1275.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Açık liste nispi temsil",
+   "not": "Açık liste nispi temsil: Seçmen partiye değil doğrudan adaya oy verir; partinin aldığı sandalyeler en çok oy alan adaylarına dağıtılır. Bu yüzden adaylar partiden güçlü olabilir. Görsel: kapalı liste / açık liste karşılaştırma grafiği.",
+   "cumle": "Brezilya'da seçim sisteminden de kaynaklı biraz bunu. Seçim sistemi Brezilya'da açık liste nispi temsil."
+  },
+  {
+   "sn": 1324.1,
+   "tur": "kavram",
+   "oneri": "Kavram: Nispi temsil (proportional representation)",
+   "not": "Proportional representation: Partilerin meclisteki sandalye oranının aldıkları oy oranına yakın olduğu seçim sistemi.",
+   "cumle": "Mesela Brezilya'da çok fazla parti de var meclise giren. Nispi temsil dedim ya, proportional sistem aslında."
+  },
+  {
+   "sn": 1336.5,
+   "tur": "kavram",
+   "oneri": "Kavram: Centrão",
+   "not": "Centrão ('büyük merkez'): Brezilya Kongresi'nde belirli bir ideolojisi olmayan, kim başkan olursa bakanlık ve kaynak karşılığında hükümete destek veren merkez partiler bloğu.",
+   "cumle": "20 partiden merkez partiler var. Merkez partiler sentral"
+  },
+  {
+   "sn": 1422.8,
+   "tur": "kisi",
+   "oneri": "Kişi: André Singer",
+   "not": "André Singer, Brezilyalı siyaset bilimci; 'lulismo' kavramını geliştiren ve Lula'nın seçmen tabanını inceleyen akademisyen (Lula'nın eski basın sözcüsü).",
+   "cumle": "en fakirler için şöyle bir durum var. Burada Andres Singer diye bir"
+  },
+  {
+   "sn": 1422.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Lulismo",
+   "not": "Lulismo (André Singer): Lula'nın, PT'nin geleneksel tabanı yerine en yoksul ve muhafazakâr kesimleri sosyal politikalar ve istikrarla kendine bağladığı siyasi yeniden hizalanma.",
+   "cumle": "en fakirler için şöyle bir durum var. Burada Andres Singer diye bir"
+  },
+  {
+   "sn": 1444.2,
+   "tur": "kisi",
+   "oneri": "Kişi: Jean-Luc Mélenchon",
+   "not": "Fransız radikal sol lider Jean-Luc Mélenchon portresi.",
+   "cumle": "literatürde tartışılan bir şeydir. Klasik anlamda mesela Melenchon gibi"
+  },
+  {
+   "sn": 1449.7,
+   "tur": "kavram",
+   "oneri": "Kavram: Demokratik sosyalizm",
+   "not": "Demokratik sosyalizm: sosyalist hedefleri çok partili demokrasi ve seçimler içinde savunan akım; Sovyet tipi tek parti modelini reddeder.",
+   "cumle": "bile o kadar değil. İlk kurulduğu anda bile mesela biz demokratik sosyalist bir hareketiz diyor."
+  },
+  {
+   "sn": 1558.5,
+   "tur": "kisi",
+   "oneri": "Kişi: Fernando Henrique Cardoso",
+   "not": "Fernando Henrique Cardoso (FHC), sosyolog, 1995-2002 Brezilya devlet başkanı.",
+   "cumle": "yarışmak da zarar veriyor. Mesela 1994'te seçimi Fernando"
+  },
+  {
+   "sn": 1644.6,
+   "tur": "kavram",
+   "oneri": "Kavram: Hiperenflasyon",
+   "not": "Hiperenflasyon: fiyatların çok hızlı ve kontrolsüz yükselmesi; genelde aylık %50'nin üzerindeki enflasyon için kullanılır. Brezilya'da 1993'te yıllık enflasyon %2000'i aştı.",
+   "cumle": "yüksek enflasyon bu sefer artık hiperenflasyona dönüyor 90'larda"
+  },
+  {
+   "sn": 1657.3,
+   "tur": "kavram",
+   "oneri": "Kavram: Real Planı",
+   "not": "Plano Real (1994): Maliye Bakanı Fernando Henrique Cardoso döneminde uygulanan, URV geçiş birimi ve yeni para birimi Real ile hiperenflasyonu bitiren istikrar programı.",
+   "cumle": "Plano Real diye bir plan yapıyorlar. Real planı."
+  },
+  {
+   "sn": 1734.0,
+   "tur": "kavram",
+   "oneri": "Kavram: URV (Unidade Real de Valor)",
+   "not": "URV (Unidade Real de Valor): 1994'te fiyatların ve ücretlerin geçici olarak ifade edildiği, 1 dolara sabitlenmiş sanal hesap birimi. Halkın fiyat beklentileri buna göre sabitlendikten sonra 1 URV = 1 Real olarak yeni paraya geçildi.",
+   "cumle": "Bir tane sanal para birimi yapalım diyorlar. URV. URV 1 dolara eşit olsun diyorlar."
+  },
+  {
+   "sn": 2277.4,
+   "tur": "kavram",
+   "oneri": "Kavram: 1998 Rusya krizi",
+   "not": "1998 Rusya krizi: Rusya'nın borçlarında temerrüde düşüp rubleyi devalüe etmesi; gelişmekte olan piyasalardan sermaye kaçışına ve Brezilya'nın 1999 kur krizine yol açtı.",
+   "cumle": "98'de seçimine Cardozo kazanıyor. Fakat 98'de Rusya krize girince bu sistem de patlayacak."
+  },
+  {
+   "sn": 2299.1,
+   "tur": "kavram",
+   "oneri": "Kavram: Makroekonomik üçlü (birincil fazla, enflasyon hedeflemesi, dalgalı kur)",
+   "not": "IMF programının üç ayağı (Brezilya'da 'tripé macroeconômico'): 1) Birincil fazla: faiz ödemeleri hariç bütçenin fazla vermesi, 2) Enflasyon hedeflemesi: merkez bankasının açık bir enflasyon hedefi koyması, 3) Dalgalı kur: döviz kurunun piyasada belirlenmesi.",
+   "cumle": "Yani bu enflasyonla mücadele programlarının yan etkisi yüksek real faiz ve değerli kur oluyor. Brezilya'yı da bu patlatacak ve IMF ile yeni bir anlaşma yapmak zorunda kalacaklar."
+  },
+  {
+   "sn": 2531.2,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Domino etkisi",
+   "not": "Arjantin 2001 temerrüdü ve Rusya 1998 krizinin Brezilya'ya sıçramasını gösteren domino / harita animasyonu.",
+   "cumle": "Şimdi 2001'de ne oldu? Arjantin'de ne oldu?"
+  },
+  {
+   "sn": 2607.2,
+   "tur": "haber",
+   "oneri": "Haber: Brezilya borsası rekor düştü",
+   "not": "Lula'nın son seçimi kazanmasının ardından Brezilya borsasının (Ibovespa) sert düşüşüne dair haber ekran görüntüsü.",
+   "cumle": "geçen seçim kazandı. Herhalde Lula geçen seçim kazandı. Brezilya borsası"
+  },
+  {
+   "sn": 2650.1,
+   "tur": "kisi",
+   "oneri": "Kişi: José Alencar",
+   "not": "José Alencar: Lula'nın 2002'de başkan yardımcısı olarak seçtiği sanayici, Liberal Parti (PL) üyesi (transkriptte adı geçmiyor).",
+   "cumle": "Başkan yardımcılarını tabanını genişletmek için kullanacak bunlar. Ve kendisine başkan yardımcısı olarak liberal partiden birini seçecek."
+  },
+  {
+   "sn": 2667.4,
+   "tur": "haber",
+   "oneri": "Haber: Brezilya Halkına Mektup (2002)",
+   "not": "'Carta ao Povo Brasileiro' (Brezilya Halkına Mektup, Haziran 2002) belgesinin ve dönemin gazete haberlerinin ekran görüntüsü.",
+   "cumle": "Ve bu işçiler patronlar el ele işte. Evet aynen."
+  },
+  {
+   "sn": 2819.2,
+   "tur": "haber",
+   "oneri": "Haber: 2003 emeklilik reformu",
+   "not": "Lula hükümetinin 2003'teki kamu çalışanları emeklilik reformuna ve PT'den ihraç edilen milletvekillerine dair haber.",
+   "cumle": "Hatta bu programlar öyle bir noktaya getirilecek ki Lula kendi tabanının ayağına sıkacak. Lula'nın yaptığı ilk reformlardan biri ne olacak?"
+  },
+  {
+   "sn": 2847.8,
+   "tur": "kavram",
+   "oneri": "Kavram: PSOL",
+   "not": "PSOL (Partido Socialismo e Liberdade): 2003 emeklilik reformuna karşı oy verdikleri için PT'den ihraç edilen milletvekillerinin 2004'te kurduğu sol parti.",
+   "cumle": "partiden ihraç edecekler. Bunlar sonra gidip ayrı parti kuracak. Gerçek sol parti diye."
+  },
+  {
+   "sn": 2901.3,
+   "tur": "kavram",
+   "oneri": "Kavram: 'Venezuelalaşmak'",
+   "not": "Venezuelalaşmak: Chávez–Maduro dönemi Venezuela'sı gibi piyasalarla çatışıp ekonomik çöküş ve otoriterleşmeye sürüklenmeyi anlatan deyim.",
+   "cumle": "sen şunu diyemezsin. Ben piyasalara kapatacağım. Diyebilirsin. Dersen ne olur?"
+  },
+  {
+   "sn": 2919.5,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Asgari ücret / gıda sepeti",
+   "not": "Asgari ücretin temel gıda sepetine oranının 1,4'ten 1,9'a çıkışını gösteren sepet görseli (animasyon 05 ile birlikte düşünülebilir).",
+   "cumle": "Lula'nın yaptığı ilk büyük şey aslında ilk 2 yıl bunu yapmayacak. Asgari ücretteki iyileşme."
+  },
+  {
+   "sn": 2977.5,
+   "tur": "kavram",
+   "oneri": "Kavram: Kayıt dışı istihdam",
+   "not": "Kayıt dışı istihdam: sosyal güvenlik kaydı olmadan çalışma. Brezilya'da 'carteira assinada' (imzalı iş karnesi) olmadan çalışmak.",
+   "cumle": "istihdamın önüne geçiyor. İşçiler bir anda"
+  },
+  {
+   "sn": 2989.1,
+   "tur": "kavram",
+   "oneri": "Kavram: Bolsa Família",
+   "not": "Bolsa Família: 2003'te başlatılan şartlı nakit transferi programı. Yoksul ailelere, genelde anne adına açılan kartla aylık para verilir; karşılığında çocukların okula gitmesi ve aşılarının yaptırılması şart koşulur.",
+   "cumle": "büyük bir artı sağlıyor. En büyük başarılarından biri Bolsa Familia"
+  },
+  {
+   "sn": 3029.3,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Bolsa Família nasıl işler",
+   "not": "Anneye kart → aylık para → şartlar (okul, aşı) akışını gösteren infografik; programın kartının fotoğrafı.",
+   "cumle": "birleştirip genişletiyor. Ama ciddi bir iş yapıyor. Bolsa familia şu,"
+  },
+  {
+   "sn": 3139.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Mensalão",
+   "not": "Mensalão ('büyük aylık'): PT hükümetinin 2003-2005'te Kongre'de destek karşılığında müttefik partilerin milletvekillerine düzenli para ödediği ortaya çıkan yolsuzluk skandalı.",
+   "cumle": "bir skandal olacak. Büyük bir skandal. Mensalau skandalı. Mensalau skandalı da şu abi. Şimdi ben dedim ya başkanların koalisyonlar kurması lazım. Kongrede destek alabilmesi için. Yani meclisten yasa geçirmen de gerekir neticede. Onun için de mecliste ortakların olması lazım. Bunlar işçi partisi şöyle bir şey yapmış. Aylığa bağlamış küçük partileri. Bizi desteklesinler diye milletvekillerine aylık para veriyorlar."
+  },
+  {
+   "sn": 3139.8,
+   "tur": "haber",
+   "oneri": "Haber: Mensalão skandalı (2005)",
+   "not": "Mensalão skandalına dair 2005 gazete manşetleri; Roberto Jefferson'ın Folha de S.Paulo röportajı.",
+   "cumle": "bir skandal olacak. Büyük bir skandal. Mensalau skandalı. Mensalau skandalı da şu abi. Şimdi ben dedim ya başkanların koalisyonlar kurması lazım. Kongrede destek alabilmesi için. Yani meclisten yasa geçirmen de gerekir neticede. Onun için de mecliste ortakların olması lazım. Bunlar işçi partisi şöyle bir şey yapmış. Aylığa bağlamış küçük partileri. Bizi desteklesinler diye milletvekillerine aylık para veriyorlar."
+  },
+  {
+   "sn": 3157.4,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: 'Aylık' para zarfları",
+   "not": "Milletvekillerine aylık zarfla para dağıtımını anlatan illüstrasyon.",
+   "cumle": "bir skandal olacak. Büyük bir skandal. Mensalau skandalı. Mensalau skandalı da şu abi. Şimdi ben dedim ya başkanların koalisyonlar kurması lazım. Kongrede destek alabilmesi için. Yani meclisten yasa geçirmen de gerekir neticede. Onun için de mecliste ortakların olması lazım. Bunlar işçi partisi şöyle bir şey yapmış. Aylığa bağlamış küçük partileri. Bizi desteklesinler diye milletvekillerine aylık para veriyorlar."
+  },
+  {
+   "sn": 3177.4,
+   "tur": "kisi",
+   "oneri": "Kişi: Roberto Jefferson",
+   "not": "Roberto Jefferson: PTB başkanı; 2005'te gazeteye verdiği röportajla Mensalão'yu ifşa eden milletvekili (transkriptte adı geçmiyor).",
+   "cumle": "2005'te ortaya çıkıyor. Nasıl ortaya çıkıyor?"
+  },
+  {
+   "sn": 3183.9,
+   "tur": "kisi",
+   "oneri": "Kişi: José Dirceu",
+   "not": "José Dirceu: Lula'nın kabine şefi (Casa Civil bakanı), 1995-2002 PT genel başkanı; Mensalão nedeniyle görevden ayrıldı ve sonra mahkûm edildi (transkriptte adı geçmiyor).",
+   "cumle": "Bunlar oy satın alıyorlar diye. Bu kriz patlak verince Lula'nın bakanı yargılanıyor."
+  },
+  {
+   "sn": 3249.4,
+   "tur": "kavram",
+   "oneri": "Kavram: Antipetismo",
+   "not": "Antipetismo: PT ve Lula karşıtlığı; Mensalão ve Lava Jato skandallarıyla güçlenen, Bolsonaro'nun yükselişini besleyen siyasi kimlik.",
+   "cumle": "PT, Peçizmo işçi partisiz destekleyenler. Bir de"
+  },
+  {
+   "sn": 3288.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Emtia süper döngüsü",
+   "not": "Emtia süper döngüsü (commodity supercycle): 2000'lerde Çin'in hızlı büyümesiyle demir cevheri, soya, petrol gibi hammaddelerin fiyatlarının uzun süre yüksek seyretmesi. Transkriptte 'MTA' diye geçiyor.",
+   "cumle": "ekonomik bümelerine. 2002-2008 arası uçuş."
+  },
+  {
+   "sn": 3298.4,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Brezilya'nın ihraç ürünleri",
+   "not": "Kahve, demir cevheri, soya ve petrol görselleri; emtia fiyat grafiği.",
+   "cumle": "bunların ekonomileri uçuyor. MTA döngüsüne bunlar temelde işte kahve satıyorlar."
+  },
+  {
+   "sn": 3305.5,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Petrobras logosu",
+   "not": "Petrobras: Brezilya'nın devlet kontrolündeki petrol şirketi — logo / genel merkez binası.",
+   "cumle": "yeni rezervler keşfedecek. Brezilya'da Petrobras var. Brezilya'nın"
+  },
+  {
+   "sn": 3372.0,
+   "tur": "kavram",
+   "oneri": "Kavram: PAC",
+   "not": "PAC (Programa de Aceleração do Crescimento – Büyümeyi Hızlandırma Programı): 2007'de başlatılan, yol, enerji, rafineri, konut gibi altyapı yatırımlarını kapsayan büyük kamu yatırım programı.",
+   "cumle": "bitti. İkinci dönem sonuna geldik. Bu dönemde tabii bir tane şey uygulaması var. PAK"
+  },
+  {
+   "sn": 3398.9,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Abreu e Lima rafinerisi",
+   "not": "Maliyeti 2 milyar dolardan 20 milyar dolara çıkan rafineri (Pernambuco'daki Abreu e Lima rafinerisi olduğu düşünülüyor — doğrulayın) fotoğrafı; animasyon 12 ile birlikte.",
+   "cumle": "Bu proje tam olarak tutmuyor. Mesela burada bir şey hikayesi vardır."
+  },
+  {
+   "sn": 3429.0,
+   "tur": "kisi",
+   "oneri": "Kişi: Dilma Rousseff",
+   "not": "Dilma Rousseff: 2011-2016 Brezilya devlet başkanı, Lula'nın halefi.",
+   "cumle": "Dilma diye okunuyor. Dilma Rousseff'e bırakacak."
+  },
+  {
+   "sn": 3435.9,
+   "tur": "kavram",
+   "oneri": "Kavram: Luz para Todos",
+   "not": "Luz para Todos ('Herkese Elektrik'): 2003'te Dilma Rousseff enerji bakanıyken başlatılan, kırsalda elektriği olmayan milyonlarca haneye elektrik götüren program.",
+   "cumle": "Şimdi bu Dilma, Lula'nın öne çıkarttığı bir adamdı. Hatta her eve elektrik kampanyası falan yapan kişi buydu ilk dönemde."
+  },
+  {
+   "sn": 3469.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Gini katsayısı",
+   "not": "Gini katsayısı: gelir eşitsizliğinin ölçüsü; 0 tam eşitlik, 1 tam eşitsizlik. Brezilya'nınki 2000'lerin başındaki ~0,59'dan Lula döneminin sonunda ~0,53'e indi.",
+   "cumle": "Fakirlerin durumu iyiye gitmiştir. Eşitsizlik, cini katsayısı"
+  },
+  {
+   "sn": 3529.6,
+   "tur": "haber",
+   "oneri": "Haber: Petrobras yolsuzluk skandalı",
+   "not": "Petrobras yolsuzluk skandalına dair haber manşetleri.",
+   "cumle": "Fakat yine de başarılı bir dönem. Brezilya'da hikaye 2010'larda patlayacak."
+  },
+  {
+   "sn": 3623.0,
+   "tur": "kavram",
+   "oneri": "Kavram: Lava Jato",
+   "not": "Lava Jato ('oto yıkama'): 2014'te başlayan, Petrobras ihaleleri üzerinden müteahhit kartelinin siyasetçilere rüşvet ağını ortaya çıkaran dev yolsuzluk soruşturması. Adını, ilk izlerin bulunduğu bir oto yıkamacı/benzinlikten alır.",
+   "cumle": "Bir takım pay alınıyor. O payda partiler arasında, siyasetçiler arasında bölüştürülüyor."
+  },
+  {
+   "sn": 3637.1,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Lava Jato rüşvet şeması",
+   "not": "Akış diyagramı: Petrobras direktörlükleri → şişirilmiş ihaleler → müteahhit karteli → %1-3 pay → partiler ve siyasetçiler.",
+   "cumle": "Bizdeki operasyonlara benziyor. Lavajato operasyonuyla şunu buluyorlar."
+  },
+  {
+   "sn": 3707.4,
+   "tur": "haber",
+   "oneri": "Haber: Dilma Rousseff'in azli (2016)",
+   "not": "Dilma Rousseff'in 2016'da Senato'da azledildiği güne dair haber ekran görüntüsü.",
+   "cumle": "bu Brezilya tarihinde arda arda bunun olması 30'lardan beri ilk kez oluyor."
+  },
+  {
+   "sn": 3821.0,
+   "tur": "kavram",
+   "oneri": "Kavram: Triplex davası",
+   "not": "Triplex davası: Lula'nın, bir inşaat şirketinin (OAS) Guarujá sahil kasabasında tadil ettiği üç katlı daireyi rüşvet olarak aldığı iddiasıyla yargılandığı dava.",
+   "cumle": "Artık iş Lula'ya dokunacak triplex davası dedikleri bir dava var"
+  },
+  {
+   "sn": 3821.0,
+   "tur": "haber",
+   "oneri": "Haber: Triplex davası",
+   "not": "Guarujá'daki triplex daire davasına ve Lula'nın mahkûmiyetine dair haber ekran görüntüleri.",
+   "cumle": "Artık iş Lula'ya dokunacak triplex davası dedikleri bir dava var"
+  },
+  {
+   "sn": 3823.2,
+   "tur": "yaratici",
+   "oneri": "Yaratıcı: Guarujá'daki triplex daire",
+   "not": "Guarujá'daki triplex dairenin / binanın fotoğrafı.",
+   "cumle": "triplex davası dedikleri bir dava var bir tane sahil kasabasında"
+  },
+  {
+   "sn": 3890.2,
+   "tur": "haber",
+   "oneri": "Haber: Lula'nın 2018'de hapse girmesi",
+   "not": "Lula'nın Nisan 2018'de Curitiba'da teslim olup hapse girdiği güne dair haber görüntüleri.",
+   "cumle": "Bak böyle bir davayla Lula'yı hapsatladı adamlar. 2018'de."
+  },
+  {
+   "sn": 3901.5,
+   "tur": "haber",
+   "oneri": "Haber: Moro'nun Adalet Bakanı olması",
+   "not": "Sergio Moro'nun Bolsonaro hükümetinde Adalet Bakanı olarak atandığına dair haber.",
+   "cumle": "Moro. Mahkumiyeti veren hakim Sergio Moro."
+  },
+  {
+   "sn": 3963.9,
+   "tur": "haber",
+   "oneri": "Haber: Kara Kuvvetleri Komutanı'nın tweeti",
+   "not": "Kara Kuvvetleri Komutanı Gen. Eduardo Villas Bôas'ın Nisan 2018'deki, yüksek mahkeme kararından önce attığı tweetin ekran görüntüsü.",
+   "cumle": "seçimden önce şunu söyleyeyim. Yargılamadan önce, ceza verilmeden"
+  },
+  {
+   "sn": 4063.8,
+   "tur": "haber",
+   "oneri": "Haber: Moro'nun mesajlarının sızması",
+   "not": "The Intercept Brasil'in 2019'da yayımladığı, Moro'nun savcıları yönlendirdiğini gösteren mesajlar ('Vaza Jato') haberinin ekran görüntüsü.",
+   "cumle": "Yani savcılık makamı ayrı, hakim ayrı. Hakim yönlendirmiş bunları."
+  },
+  {
+   "sn": 4081.8,
+   "tur": "haber",
+   "oneri": "Haber: Mahkûmiyetin bozulması (2021)",
+   "not": "Brezilya Yüksek Mahkemesi'nin (STF) 2021'de Lula'nın mahkûmiyetlerini bozduğu karara dair haber.",
+   "cumle": "Tamam bir mahkumiyet verilmiş ama hüküm kesin değil. Önce cezaevinden çıkıyor Lula."
+  },
+  {
+   "sn": 4090.2,
+   "tur": "kavram",
+   "oneri": "Kavram: Curitiba Federal Mahkemesi",
+   "not": "Curitiba 13. Federal Mahkemesi: Lava Jato davalarının görüldüğü, Moro'nun yargıç olduğu mahkeme. STF, Lula davalarının bu mahkemenin yetkisinde olmadığına hükmetti.",
+   "cumle": "Yüksek mahkeme diyor ki yetkisizlik var. Kuritiba Federal Mahkemesi'nin yetkisinde değil bu olay."
+  },
+  {
+   "sn": 4141.3,
+   "tur": "haber",
+   "oneri": "Haber: 2022 seçim sonucu",
+   "not": "2022 ikinci tur sonucu: Lula %50,9 – Bolsonaro %49,1; seçim gecesi haber ekran görüntüsü.",
+   "cumle": "2022'de Lula Bolsonaro'ya karşı demokrasinin adayı olacak. geniş bir cephe kuracak"
+  },
+  {
+   "sn": 4329.4,
+   "tur": "haber",
+   "oneri": "Haber: Bolsonaro'nun büyükelçilerle toplantısı",
+   "not": "Bolsonaro'nun Temmuz 2022'de yabancı büyükelçileri saraya toplayıp elektronik oy sistemini sorguladığı toplantıya dair haber.",
+   "cumle": "bu seçimlerde hile var demeye başlıyor. Daha seçim olmadan. Yani yazın seçim sisteminde sıkıntı var, hile oluyor, bu seçim sistemi hile olabilir falan demeye başlıyor."
+  },
+  {
+   "sn": 4352.9,
+   "tur": "haber",
+   "oneri": "Haber: Seçim günü yol kontrolleri",
+   "not": "Seçim günü Federal Karayolu Polisi'nin (PRF) özellikle Kuzeydoğu'da seçmen otobüslerini durdurduğu habere dair ekran görüntüsü.",
+   "cumle": "sancılı bir süreç oldu. Hatırlıyor musun? Sancılı bir süreç. Seçim günü"
+  },
+  {
+   "sn": 4381.3,
+   "tur": "haber",
+   "oneri": "Haber: Bolsonaro'ya seçim yasağı (2023)",
+   "not": "Yüksek Seçim Mahkemesi'nin (TSE) 2023'te Bolsonaro'yu 8 yıl seçilemez ilan ettiği karara dair haber.",
+   "cumle": "Yüksek yargı yine hikayeye girdi. Bakalım yine geldi."
+  },
+  {
+   "sn": 4398.6,
+   "tur": "haber",
+   "oneri": "Haber: 2025 darbe davası",
+   "not": "Bolsonaro'nun darbe girişimi davasına ve 27 yıl hapis cezasına dair haber ekran görüntüleri.",
+   "cumle": "Seçime giremiyor artık. Yetmeyecek 2025'de bir darbe"
+  },
+  {
+   "sn": 4457.9,
+   "tur": "kisi",
+   "oneri": "Kişi: Alexandre de Moraes",
+   "not": "Alexandre de Moraes: Brezilya Yüksek Mahkemesi (STF) yargıcı; Bolsonaro davalarının raportörü.",
+   "cumle": "Biz Lula'yı öldürecektik yakalayıp. Yüksek yargıç var."
+  },
+  {
+   "sn": 4493.6,
+   "tur": "haber",
+   "oneri": "Haber: Trump'ın Brezilya'ya ek tarifeleri",
+   "not": "Trump'ın 2025'te Brezilya ürünlerine %40 ek gümrük vergisi koyduğu (toplam %50) haber ekran görüntüsü.",
+   "cumle": "ne oldu? Bunlar 2025'de oluyor ya. Donald Trump da Bolsonaro'cu olduğu için"
+  },
+  {
+   "sn": 4538.4,
+   "tur": "haber",
+   "oneri": "Haber: Moraes'e ABD yaptırımı",
+   "not": "ABD'nin Yargıç Alexandre de Moraes'e Magnitsky Yasası kapsamında yaptırım uyguladığı haber.",
+   "cumle": "hop ek tarife koyuyor Brezilya'ya. %40. Toplamdaki tarifler %50'ye"
+  },
+  {
+   "sn": 4547.5,
+   "tur": "kavram",
+   "oneri": "Kavram: Magnitsky Yasası",
+   "not": "Global Magnitsky Yasası: ABD'nin insan hakları ihlali veya yolsuzlukla suçladığı yabancı kişilere mal varlığı dondurma ve vize yasağı gibi yaptırımlar uygulamasına imkân veren yasa.",
+   "cumle": "Bu Amerikalılar spesifik isimlere figürlere yaptırım olduğunu biliyor ya."
+  },
+  {
+   "sn": 4571.3,
+   "tur": "haber",
+   "oneri": "Haber: Lula–Trump görüşmesi",
+   "not": "Lula ile Trump'ın yüz yüze görüşüp tarifelerin kaldırıldığı habere dair ekran görüntüsü.",
+   "cumle": "Ve Lula'nın aslında kendi iktidarı dönemindeki en büyük dış politika sınavlarından biri Trump'la mücadele etmek olacak. Bu olayı Trump'la doğrudan yüz yüze görüşerek çözüyor."
+  },
+  {
+   "sn": 4594.7,
+   "tur": "kavram",
+   "oneri": "Kavram: Küresel Güney / Güney-Güney işbirliği",
+   "not": "Küresel Güney: Latin Amerika, Afrika ve Asya'daki gelişmekte olan ülkeler. Güney-Güney işbirliği: bu ülkelerin Batı'ya bağımlı olmadan kendi aralarındaki ekonomik ve siyasi işbirliği.",
+   "cumle": "işte güney güney ilişkilerinin arttırılması. Güney güney dediğim şu"
+  },
+  {
+   "sn": 4603.1,
+   "tur": "kavram",
+   "oneri": "Kavram: BRICS",
+   "not": "BRICS: Brezilya, Rusya, Hindistan, Çin ve Güney Afrika'nın (sonradan genişleyen) ekonomik-siyasi işbirliği grubu.",
+   "cumle": "yapsın. Adamın en büyük dış politika olayı bu. Yani BRICS dediğimiz şey"
+  },
+  {
+   "sn": 4619.0,
+   "tur": "haber",
+   "oneri": "Haber: Lula'nın Ukrayna açıklaması",
+   "not": "Lula'nın Zelenski'nin de savaştan sorumlu olduğu yönündeki açıklamasına dair haber.",
+   "cumle": "ülkelere karşı, batı hegemonosuna karşı güneyin yanında. Zaten"
+  },
+  {
+   "sn": 4630.2,
+   "tur": "haber",
+   "oneri": "Haber: Lula'nın Gazze açıklaması",
+   "not": "Lula'nın Gazze'de yaşananları soykırım olarak nitelendirdiği açıklamaya dair haber ekran görüntüsü.",
+   "cumle": "Gazze olduğu zaman ne oluyor? İsrail'i en çok suçlayanlardan."
+  },
+  {
+   "sn": 4671.3,
+   "tur": "haber",
+   "oneri": "Haber: Bolsa Família'nın yeniden başlatılması",
+   "not": "Lula'nın 2023'te Bolsa Família'yı yeniden başlatıp yardımları artırdığı habere dair ekran görüntüsü.",
+   "cumle": "Son 3. dönemde. Bu Bolsa Familia programının Bolsonaro'da devam ettiriyor."
+  },
+  {
+   "sn": 4748.1,
+   "tur": "kisi",
+   "oneri": "Kişi: Flávio Bolsonaro",
+   "not": "Flávio Bolsonaro: Jair Bolsonaro'nun oğlu, senatör; son seçimde Lula'nın rakibi.",
+   "cumle": "demokratik cephenin bir adayı olarak geliyor aslında. Bu seçimde de aynısı oldu."
+  },
+  {
+   "sn": 4776.1,
+   "tur": "haber",
+   "oneri": "Haber: Flávio Bolsonaro'nun ABD'ye gitmesi",
+   "not": "Seçimi kaybettikten sonra ABD'ye gitmesine dair haber (doğrulayın).",
+   "cumle": "Babayı da kurtaracaktı. Kendini de kurtaracaktı. Adam başkan olamayınca kaçmak zorunda kaldı. Bu nasıl ülke kardeşim?"
+  },
+  {
+   "sn": 4790.7,
+   "tur": "haber",
+   "oneri": "Haber: Lula'nın 'muz cumhuriyeti değiliz' sözü",
+   "not": "Lula'nın ABD yaptırımlarına 'biz muz cumhuriyeti değiliz' diye yanıt verdiği açıklamaya dair haber.",
+   "cumle": "Evet bu da biraz şey yani. Böyle bir ülke olmaz. bir ülkede iktidarı kaybettiğiniz"
+  },
+  {
+   "sn": 4972.6,
+   "tur": "haber",
+   "oneri": "Haber: WhatsApp grupları",
+   "not": "Lula kampanyasının WhatsApp gruplarıyla yürüttüğü seferberliğe dair haber/ekran görüntüsü.",
+   "cumle": "örgüt, Lula'nın örgütü parti örgütü ve Lula'yı desteklenen harika çalışmışlar."
+  },
+  {
+   "sn": 5364.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Sanayisizleşme",
+   "not": "Sanayisizleşme (deindustrialization): imalat sanayinin ekonomideki payının, ülke henüz zenginleşmeden kalıcı biçimde düşmesi.",
+   "cumle": "şahsardaki payı. Brezilya'da %10'larda. E sanayisizleşme"
+  },
+  {
+   "sn": 5485.8,
+   "tur": "kavram",
+   "oneri": "Kavram: Foreign Direct Investment (FDI)",
+   "not": "Foreign Direct Investment – Doğrudan yabancı yatırım: yabancı şirketlerin bir ülkede fabrika kurma, şirket satın alma gibi kalıcı yatırımları.",
+   "cumle": "Yıllık böyle 70 küsür milyar dolarlarda. Foreign Direct Investment."
+  }
+ ]
+}

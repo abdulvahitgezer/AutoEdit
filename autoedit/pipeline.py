@@ -7,7 +7,7 @@ Sonrası her iki durumda aynı:
   analyze  — timeline'daki konuşma kanallarının karışımı → Whisper + sessizlik/ııı analizi
   roughcut — güven puanlı kesim adayları → (onay ekranı) → yeni kaba kurgu timeline'ı
   mics     — her mikrofonda sahibinin konuşmadığı yerler bölünüp kapatılır (timeline kopyasında)
-  concepts — açıklanabilecek kavramlar → mor marker + kavramlar.md
+  concepts — görsel plan: kişi / haber / kavram / veri / yaratıcı görsel yerleri → renkli marker + gorsel_plan.md/.csv
   publish  — başlık, açıklama, bölümler, etiket, hashtag, thumbnail adayları → yayin_paketi.md
   color    — pozlama / beyaz dengesi / cilt tonu CDL
 """
@@ -29,7 +29,7 @@ STEP_LABELS = {
     "analyze": "4 · Transkript ve sessizlik analizi",
     "roughcut": "5 · Kaba kurgu (onaylı)",
     "mics": "6 · Konuşan mikrofon",
-    "concepts": "7 · Kavram tespiti",
+    "concepts": "7 · Görsel plan",
     "publish": "8 · Yayın paketi",
     "color": "9 · Renk düzeltme",
 }
@@ -655,6 +655,10 @@ class Pipeline:
     def apply_cut(self, cands, src_tl, fps, total_frames, name=None):
         cuts = cmod.cut_frames(cands, fps, total_frames)
         keeps = cmod.keep_frames(cuts, total_frames)
+        keeps, n_pad = cmod.pad_sentence_ends(keeps, self._analysis()["words"], fps,
+                                              self.cfg["speech"].get("sentence_end_pads") or {})
+        if n_pad:
+            self.log(f"  {n_pad} cümle sonunda kesim son harfe göre geciktirildi (speech.sentence_end_pads)")
         items = self.r.read_timeline(src_tl)
         snap = int(self.cfg["speech"].get("snap_edit_frames", 3))
         if snap > 0:  # kaynakta önceki kesimler varsa sınırları onlara yapıştır: tek karelik kırpıntı kalmasın
@@ -840,24 +844,35 @@ class Pipeline:
             last = t
         return tl, segs, dur
 
-    # ------------------------------------------------------------------ 7 kavramlar
+    # ------------------------------------------------------------------ 7 görsel plan
+    VISUAL_MARKS = {"kisi": ("Green", "Kişi"), "haber": ("Yellow", "Haber"), "kavram": ("Purple", "Kavram"),
+                    "veri": ("Blue", "Veri"), "yaratici": ("Pink", "Yaratıcı")}
+
     def step_concepts(self):
+        """Görsel plan (eski adı kavram tespiti): Claude kurgunun metninde kişi fotoğrafı, haber ekran görüntüsü,
+        kavram kutusu, veri animasyonu ve yaratıcı görsel yerlerini bulur; renkli marker + liste (md, csv)."""
         if not self.cfg["concepts"].get("enabled", True):
-            self.log("  Kavram tespiti ayarlarda kapalı")
+            self.log("  Görsel plan ayarlarda kapalı")
             return
         tl, segs, _dur = self._target_segments()
-        self._sub(0.05, 0.9, "Claude kavramları arıyor")
-        res = run_worker(self.cfg, "concepts", {"segments": segs, "title": self.name}, self.log)
-        md = self.state.file("kavramlar.md")
+        self._sub(0.05, 0.9, "Claude görsel yerlerini arıyor")
+        res = run_worker(self.cfg, "visuals", {"segments": segs, "title": self.name}, self.log)
+        md = self.state.file("gorsel_plan.md")
         with open(md, "w", encoding="utf-8") as f:
             f.write(res["markdown"])
-        with open(self.state.file("kavramlar.json"), "w", encoding="utf-8") as f:
-            json.dump(res["concepts"], f, ensure_ascii=False, indent=2)
+        with open(self.state.file("gorsel_plan.csv"), "w", encoding="utf-8") as f:
+            f.write(res["csv"])
+        with open(self.state.file("gorsel_plan.json"), "w", encoding="utf-8") as f:
+            json.dump(res["items"], f, ensure_ascii=False, indent=2)
         fps = self.r.timeline_fps(tl)
-        for c in res["concepts"]:
-            self.r.add_marker(tl, round(c["start_sec"] * fps), "Purple", f"Kavram: {c['term']}",
-                              f"{c['explanation']}\nGörsel: {c['visual']}", round(4 * fps))
-        self.log(f"  {len(res['concepts'])} kavram → '{tl.GetName()}' üzerinde mor marker + {md}")
+        for c in res["items"]:
+            color, label = self.VISUAL_MARKS[c["tur"]]
+            dur = (c["end_sec"] - c["start_sec"]) if c.get("end_sec") else 4.0
+            note = "\n".join(x for x in (c["aciklama"], f"Görsel: {c['gorsel']}" if c["gorsel"] else "") if x)
+            self.r.add_marker(tl, round(c["start_sec"] * fps), color, f"{label}: {c['baslik']}", note,
+                              max(1, round(dur * fps)))
+        self.log(f"  {len(res['items'])} görsel yeri → '{tl.GetName()}' üzerinde renkli marker "
+                 f"(yeşil kişi, sarı haber, mor kavram, mavi veri, pembe yaratıcı) + {md} ve gorsel_plan.csv (Excel)")
 
     # ------------------------------------------------------------------ 8 yayın paketi
     def step_publish(self):

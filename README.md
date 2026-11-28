@@ -7,7 +7,7 @@
 Caesar ham çekim klasörünüzü ya da Resolve'da açık olan kendi montajınızı alır. Kameraları ve
 mikrofonları senkronlar ve Whisper ile transkript çıkarır. Sessizlik ve "ııı"
 kısımlarını güven puanıyla işaretler, siz onayladıktan sonra yeni bir kaba kurgu timeline'ı kurar.
-Açıklanabilecek kavramları ve yayın paketini (başlık, açıklama, bölümler, etiketler, thumbnail)
+Görsel planı (kişi fotoğrafı, haber, kavram kutusu, veri animasyonu yerleri) ve yayın paketini (başlık, açıklama, bölümler, etiketler, thumbnail)
 hazırlar, ayrıca renk düzeltmesi yapar.
 
 **Gereksinimler:** macOS (Apple Silicon önerilir), DaVinci Resolve **Studio** 19 ya da üstü (Resolve 21 ile kullanılıyor), Homebrew.
@@ -99,7 +99,7 @@ Kelime başını ya da sonunu yediğini görürseniz koruma paylarını artırı
 | 4 · Analiz | Timeline'daki konuşma kanallarını birleştirip Whisper ile kelime zamanlı transkript çıkarır. Müzik kanalları otomatik olarak dışarıda tutulur. |
 | 5 · Kaba kurgu | Güven puanlı adaylar ve onay ekranı: sessizlik, kısa duraklama (kelime arası nefes, enerjiden), ııı, tekrar ve yeniden başlanan cümle (sesten), yeniden çekilen cümle (metinden), tek başına onay kelimeleri ("Aynen.", "Tamam.") ve "Dedim" işaretleri. Claude'a bağlanılabiliyorsa (API anahtarı ya da Claude hesabı) 5 sn+ **içerik blokları** da önerilir (çekim arası konuşma, uzun yeniden çekim, editoryal kısaltma; `content_cut` ayarı). Bunlar varsayılan olarak otomatik kesilmez, onay ekranında "İçerik bloğu" olarak kontrol edilir; Claude'a bağlanılamazsa atlanır. Varsayılan ayarlar elle yapılmış bir kaba kurguyla (israil seçim) karşılaştırılarak seçildi. Tüm kanallar senkronu bozulmadan kesilir; altyazı da kurguya göre kaydırılır. |
 | 6 · Konuşan mikrofon | Kaba kurgunun kopyasında her mikrofon kanalını, sahibinin konuştuğu yerlerden (5 kare payla) böler; konuşma olmayan parçaları silmeden kapatır. Böylece sadece konuşanın mikrofonu açık kalır. |
-| 7 · Kavramlar | Açıklanabilecek terimleri bulur, timeline'a mor marker olarak koyar ve `kavramlar.md` dosyasına yazar. |
+| 7 · Görsel plan | Kurgunun metninde görsel gereken yerleri renkli marker'la işaretler: kişi fotoğrafı (yeşil, adın ilk geçtiği yer), haber ekran görüntüsü (sarı), kavram kutusu (mor, info kutusu başlığı + açıklaması), veri animasyonu (mavi, sayının verildiği bölümün başı-sonu) ve yaratıcı görsel (pembe). Liste `gorsel_plan.md` ve Excel'de açılan `gorsel_plan.csv` dosyalarına yazılır. Örnekler liderler-lula kurgusunda gerçekten kullanılan ve kullanılmayan önerilerden (`worker/visual_examples.json`, `tests/gorsel_ornekleri.py` üretir). |
 | 8 · Yayın paketi | 5 başlık, açıklama, YouTube bölümleri (timeline'da yeşil marker), etiketler, hashtag'ler ve 3 thumbnail fikri hazırlar. Her thumbnail fikri için o andaki kamera karesini JPG olarak kaydeder. |
 | 9 · Renk | Pozlama, beyaz dengesi ve cilt tonunu (skin line) ayarlar, sonucu ilk node'a ASC CDL olarak yazar. |
 
@@ -109,7 +109,7 @@ Kelime başını ya da sonunu yediğini görürseniz koruma paylarını artırı
 analiz/                analiz karışımı + kelime zamanları (JSON)
 transkript/            .txt, montaj .srt, kaba kurgu .srt
 kesim_adaylari.json    tüm adaylar, puanları ve kararlarınız
-kavramlar.md/.json
+gorsel_plan.md/.csv/.json
 yayin/                 yayin_paketi.md (kopyala-yapıştır), thumbnail_aday_*.jpg
 renk_cdl.json, autoedit.log, state.json
 ```
@@ -242,4 +242,6 @@ python3 tests/test_content.py                    # içerik bloğu (sahte Claude 
 <venv>/bin/python tests/eval_elle_kurgu.py       # elle kaba kurgularla karşılaştırma (+ içerik bloğu sonuçları)
 <venv>/bin/python tests/eval_elle_kurgu.py --claude    # içerik bloklarını Claude'a çapraz doğrulamayla yeniden sor
 <venv>/bin/python tests/eval_elle_kurgu.py --ornekler  # worker/content_examples.json'u elle kurgulardan üret
+<venv>/bin/python tests/eval_kenar.py              # cümle sonu payını (speech.sentence_end_pads) elle kurgularda sına
+python3 tests/gorsel_ornekleri.py                # worker/visual_examples.json'u elle kurgulardaki görsellerden üret
 ```

@@ -1,7 +1,7 @@
 """AutoEdit worker — ağır işlemleri ayrı bir Python ortamında (venv) yürütür.
 
 Kullanım:  python worker.py <komut> <girdi.json> <çıktı.json>
-Komutlar:  probe | sync | mixdown | mics | repeats | pauses | speech | concepts | content | publish | faces | stills | color | creative
+Komutlar:  probe | sync | mixdown | mics | repeats | pauses | speech | concepts | visuals | content | publish | faces | stills | color | creative
 Girdi JSON'u {"cfg": {...}, ...komuta özel alanlar} içerir.
 Loglar stdout'a satır satır yazılır; sonuç çıktı dosyasına JSON olarak yazılır.
 """
@@ -73,6 +73,10 @@ def main():
             from concepts import find, to_markdown
             items = find(req["segments"], cfg, log)
             res = {"concepts": items, "markdown": to_markdown(items, req.get("title", ""))}
+        elif cmd == "visuals":
+            from visuals import find, to_csv, to_markdown
+            items = find(req["segments"], cfg, log)
+            res = {"items": items, "markdown": to_markdown(items, req.get("title", "")), "csv": to_csv(items)}
         elif cmd == "content":
             from content import find, settings
             res = {"content_blocks": find(req["segments"], cfg, log, req.get("examples")),

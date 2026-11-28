@@ -4,7 +4,7 @@ Her veri seti tests/data/<ad>/ altında:
   analiz.json      — kesilmemiş kaydın AutoEdit analizi (Whisper + duraklama + tekrar), 25 fps kare ekseni
   elle_kesim.json  — elle kurgunun korunan / atılan kare aralıkları (aynı eksen); "kaynak" alanı nereden alındığını yazar
   icerik_bloklari.json — (isteğe bağlı) Claude'un içerik bloğu önerileri; --claude ile üretilir
-Şu anki setler: israil_secim_elle, ates_olcer_ideoloji_elle, fransa_protesto_elle. Yeni bir elle kurgu eklemek için aynı biçimde klasör açın.
+Şu anki setler: israil_secim_elle, ates_olcer_ideoloji_elle, fransa_protesto_elle, liderler_lula_elle. Yeni bir elle kurgu eklemek için aynı biçimde klasör açın.
 Çalıştırma:  <venv>/bin/python tests/eval_elle_kurgu.py
              <venv>/bin/python tests/eval_elle_kurgu.py --claude      (API anahtarı gerekir) içerik bloklarını
                  çapraz doğrulamayla yeniden sorar: her proje için örnekler yalnızca DİĞER projelerin elle kurgusundan
@@ -100,7 +100,7 @@ def _sets():
     return sorted(n for n in os.listdir(DATA) if os.path.exists(os.path.join(DATA, n, "elle_kesim.json")))
 
 
-def make_examples(path=os.path.join(ROOT, "worker", "content_examples.json"), per_set=8):
+def make_examples(path=os.path.join(ROOT, "worker", "content_examples.json"), per_set=6):
     ex = [e for n in _sets() for e in content_examples(n, per_set)]
     with open(path, "w", encoding="utf-8") as f:
         json.dump(ex, f, ensure_ascii=False, indent=1)
@@ -181,9 +181,11 @@ def evaluate(name, cfg):
         if b - a >= BIG_FRAMES:  # 5 sn+ içerik kesimleri: ses/metin kurallarıyla bulunamaz, ayrı raporlanır
             BIG[a:b] = True
     cands = cmod.build(an, cfg, FPS)
-    A = np.zeros(tot, bool)
-    for a, b in cmod.cut_frames(cands, FPS, tot):
-        A[a:b] = True
+    keeps = cmod.keep_frames(cmod.cut_frames(cands, FPS, tot), tot)
+    keeps, _ = cmod.pad_sentence_ends(keeps, an["words"], FPS, cfg["speech"].get("sentence_end_pads") or {})
+    A = np.ones(tot, bool)
+    for a, b in keeps:
+        A[a:b] = False
     small = ~BIG
     rec = (A & H & small).sum() / max(1, (H & small).sum())
     prec = (A & H).sum() / max(1, A.sum())

@@ -77,8 +77,11 @@ STEP_DESC = {
             "sahibinin konuştuğu yerlerden böler. Konuşma olmayan parçalar silinmez, kapatılır (disabled); böylece "
             "her an sadece konuşanın mikrofonu açık kalır. Diğer mikrofona sızan ses konuşma sayılmaz. "
             "Orijinal timeline'a dokunulmaz.",
-    "concepts": "Claude, transkriptteki açıklanması gereken kavramları bulur ve timeline'a marker olarak "
-                "ekler. Claude API anahtarı gerekir.",
+    "concepts": "Claude kurgunun metnini okuyup görsel gereken yerleri işaretler: önemli bir kişinin adının ilk "
+                "geçtiği yer (yeşil, fotoğraf), haber/olay (sarı, ekran görüntüsü), yabancı kavram (mor, info kutusu "
+                "metniyle), sayı ve istatistik verilen bölüm (mavi, veri animasyonu, başı-sonu) ve yaratıcı görsel "
+                "(pembe). Örnekleri liderler-lula kurgunuzdan: orada gerçekten kullandığınız ve kullanmadığınız "
+                "öneriler. Liste Excel'de açılan gorsel_plan.csv'ye de yazılır. Claude hesabı ya da API anahtarı gerekir.",
     "publish": "Claude ile başlık, açıklama, bölüm zaman damgaları ve thumbnail adayları üretir. "
                "Claude API anahtarı gerekir.",
     "color": "Her klipten örnek kareler alıp yüz ve ten rengine göre pozlama / beyaz dengesi hesaplar ve "
@@ -102,9 +105,8 @@ FIELDS = {
     "mics": [("MicPad", "int", "mics", "pad_frames", "Konuşma öncesi/sonrası pay (kare)", None),
              ("MicDom", "float", "mics", "dominance_db", "Üst üste konuşma toleransı (dB)", None),
              ("MicBridge", "int", "mics", "bridge_ms", "Konuşma içi duraklama (ms)", None)],
-    "concepts": [("ConEn", "check", "concepts", "enabled", "Kavram tespitini çalıştır", None),
-                 ("Audience", "text", "concepts", "audience", "Hedef kitle", None),
-                 ("MaxCon", "int", "concepts", "max_concepts", "En fazla kavram", None)],
+    "concepts": [("ConEn", "check", "concepts", "enabled", "Görsel planı çalıştır", None),
+                 ("Audience", "text", "concepts", "audience", "Hedef kitle", None)],
     "publish": [("PubEn", "check", "publish", "enabled", "Yayın paketini çalıştır", None),
                 ("Platform", "text", "publish", "platform", "Platform", None),
                 ("Channel", "text", "publish", "channel", "Kanal / marka", None),
@@ -267,9 +269,9 @@ def step_outputs(step, root, cfg):
             lines.append(f"✔ Mikrofon timeline'ı: <b>{mics['timeline']}</b> (kaynak: {mics.get('base', '')})")
         target = d
     elif step == "concepts":
-        f("kavramlar.md", "Kavram listesi")
-        f("kavramlar.json", "Kavram verisi")
-        target = os.path.join(d, "kavramlar.md")
+        f("gorsel_plan.md", "Görsel plan")
+        f("gorsel_plan.csv", "Görsel plan (Excel)")
+        target = os.path.join(d, "gorsel_plan.md")
     elif step == "publish":
         pub = os.path.join(d, "yayin")
         n = len(os.listdir(pub)) if os.path.isdir(pub) else 0

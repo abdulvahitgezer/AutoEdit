@@ -1,0 +1,247 @@
+[
+ {
+  "tur": "kisi",
+  "kullanildi": true,
+  "baslik": "Josip Broz Tito",
+  "aciklama": "Tito portresi.",
+  "cumle": "çalışan işçilikten gelen liderler vardır. En son yaptığımız Tito'da böyleydir."
+ },
+ {
+  "tur": "kisi",
+  "kullanildi": true,
+  "baslik": "Fernando Collor de Mello",
+  "aciklama": "1989 seçiminde Lula'yı yenen rakip aday Fernando Collor de Mello (transkriptte adı düşmüş).",
+  "cumle": "Brezilya'da başkanlık seçimlerinde münazaralar yapılıyor. Başkan adayları münazaraya çıkıyor ve tartışıyorlar."
+ },
+ {
+  "tur": "kisi",
+  "kullanildi": true,
+  "baslik": "Fernando Henrique Cardoso",
+  "aciklama": "Fernando Henrique Cardoso (FHC), sosyolog, 1995-2002 Brezilya devlet başkanı.",
+  "cumle": "yarışmak da zarar veriyor. Mesela 1994'te seçimi Fernando"
+ },
+ {
+  "tur": "kisi",
+  "kullanildi": true,
+  "baslik": "José Dirceu",
+  "aciklama": "José Dirceu: Lula'nın kabine şefi (Casa Civil bakanı), 1995-2002 PT genel başkanı; Mensalão nedeniyle görevden ayrıldı ve sonra mahkûm edildi (transkriptte adı geçmiyor).",
+  "cumle": "Bunlar oy satın alıyorlar diye. Bu kriz patlak verince Lula'nın bakanı yargılanıyor."
+ },
+ {
+  "tur": "kisi",
+  "kullanildi": false,
+  "baslik": "Luiz Inácio Lula da Silva",
+  "aciklama": "Lula'nın güncel portresi (kampanya/zafer gecesi fotoğrafı).",
+  "cumle": "İlk kez seçimi kazanamadı... ve Lula dördüncü kez Brezilya'da başkanlık koltuğuna oturdu."
+ },
+ {
+  "tur": "kisi",
+  "kullanildi": false,
+  "baslik": "Che Guevara",
+  "aciklama": "Che Guevara portresi (ünlü 'Guerrillero Heroico' fotoğrafı).",
+  "cumle": "orta sınıftan gelen liderler Lenin böyledir, Çegevera böyledir."
+ },
+ {
+  "tur": "kisi",
+  "kullanildi": false,
+  "baslik": "Donald Trump",
+  "aciklama": "Donald Trump portresi.",
+  "cumle": "ne oldu? Bunlar 2025'de oluyor ya. Donald Trump da Bolsonaro'cu olduğu için"
+ },
+ {
+  "tur": "haber",
+  "kullanildi": true,
+  "baslik": "Lula dördüncü kez başkan",
+  "aciklama": "Açılıştaki seçim haberine dair ekran görüntüsü: Lula'nın 4. kez Brezilya başkanı seçilmesi (ilk turu önde bitiren adayın kaybetmesi). Haber sitesi manşeti / ajans görüntüsü.",
+  "cumle": "Bence al ya. Geçtiğimiz ay Brezilya tarihinde bir ilk yaşandı."
+ },
+ {
+  "tur": "haber",
+  "kullanildi": true,
+  "baslik": "Brezilya Halkına Mektup (2002)",
+  "aciklama": "'Carta ao Povo Brasileiro' (Brezilya Halkına Mektup, Haziran 2002) belgesinin ve dönemin gazete haberlerinin ekran görüntüsü.",
+  "cumle": "Ve bu işçiler patronlar el ele işte. Evet aynen."
+ },
+ {
+  "tur": "haber",
+  "kullanildi": true,
+  "baslik": "Lula'nın 2018'de hapse girmesi",
+  "aciklama": "Lula'nın Nisan 2018'de Curitiba'da teslim olup hapse girdiği güne dair haber görüntüleri.",
+  "cumle": "Bak böyle bir davayla Lula'yı hapsatladı adamlar. 2018'de."
+ },
+ {
+  "tur": "haber",
+  "kullanildi": true,
+  "baslik": "Bolsonaro'nun büyükelçilerle toplantısı",
+  "aciklama": "Bolsonaro'nun Temmuz 2022'de yabancı büyükelçileri saraya toplayıp elektronik oy sistemini sorguladığı toplantıya dair haber.",
+  "cumle": "bu seçimlerde hile var demeye başlıyor. Daha seçim olmadan. Yani yazın seçim sisteminde sıkıntı var, hile oluyor, bu seçim sistemi hile olabilir falan demeye başlıyor."
+ },
+ {
+  "tur": "haber",
+  "kullanildi": true,
+  "baslik": "Lula–Trump görüşmesi",
+  "aciklama": "Lula ile Trump'ın yüz yüze görüşüp tarifelerin kaldırıldığı habere dair ekran görüntüsü.",
+  "cumle": "Ve Lula'nın aslında kendi iktidarı dönemindeki en büyük dış politika sınavlarından biri Trump'la mücadele etmek olacak. Bu olayı Trump'la doğrudan yüz yüze görüşerek çözüyor."
+ },
+ {
+  "tur": "haber",
+  "kullanildi": false,
+  "baslik": "Haber/veri: ABD ve Çin algısı anketi",
+  "aciklama": "Brezilyalıların ABD'ye ve Çin'e bakışını gösteren anket grafiği (ör. Pew Research).",
+  "cumle": "Brezilya'da Amerika'ya olumlu bakmak, Çin'e olumlu bakmak bu soruları soruyorlar ya."
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": true,
+  "baslik": "Popülist Cumhuriyet",
+  "aciklama": "1945'te Vargas'ın Estado Novo'sunun bitişinden 1964 darbesine kadar süren dönem; seçim var ama oy hakkı yalnızca okuryazarlara tanınıyor",
+  "cumle": "1945'te kurulup 1964 darbesinde sonlanan bu rejime de"
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": true,
+  "baslik": "ARENA ve MDB",
+  "aciklama": "Askeri rejim döneminin iki yasal partisi: ARENA rejimin partisi, MDB ise rejimin izin verdiği tek resmî muhalefet partisi",
+  "cumle": "Kısmi seçimden kastım şu, zaten hangi partilerin yaraşacağına da rejim karar veriyor. İki tane rejimin kendi partisi var. Bir parti muhalefet partisi, bir parti de rejimin desteklediği parti."
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": true,
+  "baslik": "Açık liste",
+  "aciklama": "Seçmen partiye değil doğrudan adaya oy verir. Partinin kazandığı sandalyeler en çok oy alan adaylarına dağıtılır; aday partiden güçlü olabilir",
+  "cumle": "de var çünkü. Brizia da öyle değil. Brezilya'da seçim sisteminden de kaynaklı biraz bunu."
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": true,
+  "baslik": "URV",
+  "aciklama": "Unidade Real de Valor: 1994'te fiyat ve ücretlerin ifade edildiği, 1 dolara sabit sanal hesap birimi. Sonra 1 URV = 1 Real olarak yeni paraya geçildi",
+  "cumle": "Adamların para birimini değiştirmesi, paradan bilmem kaç sıfır atması, hiçbir şey bir işe yaramıyor. Sonra adamlar şöyle bir şeye geçiyorlar."
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": true,
+  "baslik": "Bolsa Família",
+  "aciklama": "2003'te başlatılan şartlı nakit yardımı: yoksul ailelere genelde anne adına kartla aylık para verilir; karşılığında çocukların okula gitmesi ve aşıları şart koşulur",
+  "cumle": "ne oluyor? Daha fazla hakkı oluyor aslında. Sosyal güvenceleri oluyor. Buradan da çok"
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": true,
+  "baslik": "Lava Jato",
+  "aciklama": "'Oto yıkama': 2014'te başlayan, Petrobras ihaleleri üzerinden müteahhitlerin siyasetçilere rüşvet ağını ortaya çıkaran dev yolsuzluk soruşturması",
+  "cumle": "Bir takım pay alınıyor. O payda partiler arasında, siyasetçiler arasında bölüştürülüyor."
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": false,
+  "baslik": "Latin Amerika'da sağ dalga",
+  "aciklama": "Latin Amerika'da sağ dalga: 2010'ların ortasından itibaren bölgede sağ ve sağ popülist liderlerin (Bolsonaro, Milei vb.) art arda iktidara gelmesi.",
+  "cumle": "Aynen, boyun eğmememenin de bir sembolü oldu. Lula'nın zaferi yalnızca Latin Amerika'da yükselen sağ dalgaya karşı bir tepki değil,"
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": false,
+  "baslik": "Temerrüt",
+  "aciklama": "Temerrüt (default): bir devletin borç ödemelerini yapamayacağını ilan etmesi. Arjantin Aralık 2001'de yaklaşık 100 milyar dolarlık borçta temerrüde düştü.",
+  "cumle": "Hatırlıyorsunuz. Arjantin borsanı ben ödeyemiyorum dedi."
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": false,
+  "baslik": "Konjonktür karşıtı politika",
+  "aciklama": "Konjonktür karşıtı (counter-cyclical) politika: kriz dönemlerinde kamu harcamasını artırıp faizi düşürerek ekonomiyi destekleme.",
+  "cumle": "Dolayısıyla devlet tarihinde ilk kez bir krize"
+ },
+ {
+  "tur": "kavram",
+  "kullanildi": false,
+  "baslik": "Evanjelikler",
+  "aciklama": "Evanjelikler: Brezilya'da hızla büyüyen Protestan/Pentekostal topluluklar; Bolsonaro'nun en güçlü seçmen tabanlarından.",
+  "cumle": "İşte Bolsonaro'nun zaten oy kitlesine bakarsanız şunu görürsünüz. Bolsonaro'nun oy kitlesi beyaz, evangelikler çok var."
+ },
+ {
+  "tur": "veri",
+  "kullanildi": true,
+  "baslik": "Kentleşme ve okuryazarlık (1940-1960)",
+  "aciklama": "24 sn veri animasyonu",
+  "cumle": "1940'da 1940'da nüfusun"
+ },
+ {
+  "tur": "veri",
+  "kullanildi": true,
+  "baslik": "Asgari ücret: %25 reel artış, gıda sepeti oranı",
+  "aciklama": "2 sn veri animasyonu",
+  "cumle": "%1'lerde artacak. Fakat 4 yılın sonunda 2006'ya geldiğimizde totalde %25 real artış olacak."
+ },
+ {
+  "tur": "veri",
+  "kullanildi": true,
+  "baslik": "Lula 2006'da %60, onay %80",
+  "aciklama": "2 sn veri animasyonu",
+  "cumle": "%60 olarak gelecek. İkinci dönemi ustalık eseri. Ustalık dönemi."
+ },
+ {
+  "tur": "veri",
+  "kullanildi": true,
+  "baslik": "2015-2016 resesyonu %3",
+  "aciklama": "8 sn veri animasyonu",
+  "cumle": "İşçi Partisi'nin adayı Ama bu iklimde"
+ },
+ {
+  "tur": "veri",
+  "kullanildi": true,
+  "baslik": "Ortalama destek 190 -> 600-650 real",
+  "aciklama": "8 sn veri animasyonu",
+  "cumle": "garibanın yüzünü güneş. Garibanın işine yarıyor. Evet. Bak 190"
+ },
+ {
+  "tur": "yaratici",
+  "kullanildi": true,
+  "baslik": "Pernambuco haritası",
+  "aciklama": "Brezilya haritasında Pernambuco (Kuzeydoğu) ve São Paulo; ailenin göç rotası animasyonla çizilebilir.",
+  "cumle": "Tarihte geriye gidiyoruz ve liderimizi doğurtuyoruz. Liderimiz 1945 yılında 27 Ekim'de doğmuş."
+ },
+ {
+  "tur": "yaratici",
+  "kullanildi": true,
+  "baslik": "ABC'deki otomobil fabrikaları",
+  "aciklama": "1960-70'ler Volkswagen, Mercedes, Toyota fabrikalarının ABC bölgesindeki arşiv fotoğrafları.",
+  "cumle": "sendikasında başkan oluyor aslında Lula'da. Tamam mı? Ford gelmiş buraya."
+ },
+ {
+  "tur": "yaratici",
+  "kullanildi": true,
+  "baslik": "'Aylık' para zarfları",
+  "aciklama": "Milletvekillerine aylık zarfla para dağıtımını anlatan illüstrasyon.",
+  "cumle": "bir skandal olacak. Büyük bir skandal. Mensalau skandalı. Mensalau skandalı da şu abi. Şimdi ben dedim ya başkanların koalisyonlar kurması lazım. Kongrede destek alabilmesi için. Yani meclisten yasa geçirmen de gerekir neticede. Onun için de mecliste ortakların olması lazım. Bunlar işçi partisi şöyle bir şey yapmış. Aylığa bağlamış küçük partileri. Bizi desteklesinler diye milletvekillerine aylık para veriyorlar."
+ },
+ {
+  "tur": "yaratici",
+  "kullanildi": false,
+  "baslik": "Brezilya'nın bağımsızlığı (1822)",
+  "aciklama": "Dom Pedro I ve 'Ipiranga Çığlığı' (Independência ou Morte) tablosu.",
+  "cumle": "Rio'yu oğluna bırakacak. Tamam mı? Oğluna bırakıp dönecek. Oğl da diyecek ki"
+ },
+ {
+  "tur": "yaratici",
+  "kullanildi": false,
+  "baslik": "URV nasıl çalıştı",
+  "aciklama": "Animasyonlu anlatım: ekmek 1 URV, kıyafet 5 URV; maaş URV cinsinden; sonunda URV → Real geçişi. Konuşmacının örnekleriyle birebir grafik.",
+  "cumle": "Bir tane sanal para birimi yapalım diyorlar. URV. URV 1 dolara eşit olsun diyorlar."
+ },
+ {
+  "tur": "yaratici",
+  "kullanildi": false,
+  "baslik": "İki adayın seçmen tabanı",
+  "aciklama": "Bolsonaro tabanı (evanjelikler, beyazlar, varlıklılar) ile Lula tabanı (yoksullar, Kuzeydoğu, sol görüşlüler) karşılaştırma grafiği; 2022 eyalet bazlı seçim haritası.",
+  "cumle": "İşte bu Lula, dinsiz, komünist, kiliseleri kapatacak. Gerçekten böyle."
+ },
+ {
+  "tur": "yaratici",
+  "kullanildi": false,
+  "baslik": "Favelada yaşam",
+  "aciklama": "Favelada yaşayan çocuklar, eğitim sorunları — konuşmacının çekimleri varsa onlar.",
+  "cumle": "eğitim sorunu var. Şimdi ben oraya gittim gözlemledim. Yani favelalık"
+ }
+]

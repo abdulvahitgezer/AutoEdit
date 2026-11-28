@@ -264,6 +264,13 @@ def fake_run_worker(cfg, cmd, payload, log):
     if cmd == "concepts":
         return {"ok": True, "concepts": [{"term": "LUFS", "start_sec": 3.0, "explanation": "Ses yüksekliği",
                                           "visual": "kart", "importance": 3}], "markdown": "# test"}
+    if cmd == "visuals":  # Claude yerine: her türden bir görsel yeri (biçimlendirme gerçek modülden)
+        sys.path.insert(0, os.path.join(ROOT, "worker"))
+        import visuals
+        items = [{"tur": t, "start_sec": 2.0 + 3 * i, "end_sec": 9.0 if t == "veri" else None, "baslik": f"{t} başlık",
+                  "aciklama": "kısa açıklama", "gorsel": "aranacak görsel", "oncelik": 2, "cumle": "cümle"}
+                 for i, t in enumerate(visuals.TYPES)]
+        return {"ok": True, "items": items, "markdown": visuals.to_markdown(items, "test"), "csv": visuals.to_csv(items)}
     if cmd == "content":  # Claude yerine: 2-9 sn arası bir çekim arası konuşma bloğu
         return {"ok": True, "content_blocks": [{"first": 0, "last": 0, "start": 2.0, "end": 9.0, "type": "cekim_arasi",
                                                 "confidence": 95, "reason": "test bloğu"}],
@@ -430,6 +437,10 @@ def run_scenario(work, n_cams, n_spk, offscreen=False, review=False, with_layout
         assert prec >= 0.85 and rec >= 0.9, (ti_idx, prec, rec)
     assert n_off > 0, "hiç kapalı ses parçası yok"
 
+    # --- görsel plan: türüne göre renkli marker ve Excel listesi ---
+    colors = {m[0] for m in mic_tl.markers.values()}
+    assert os.path.exists(os.path.join(work, "_AutoEdit", "gorsel_plan.csv")), "görsel plan listesi yazılmadı"
+    assert {"Green", "Yellow", "Purple", "Blue", "Pink"} <= colors, f"görsel plan marker'ları eksik: {colors}"
     cands = json.load(open(os.path.join(work, "_AutoEdit", "kesim_adaylari.json")))
     joined = [c for c in cands if c["kind"] == "filler" and not c["safe"]]
     clean_f = [c for c in cands if c["kind"] == "filler" and c["safe"]]
