@@ -1,0 +1,7128 @@
+{
+ "word_cuts": [
+  {
+   "i": 17,
+   "word": "Eee...",
+   "confidence": 60.0
+  },
+  {
+   "i": 20,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 37,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 38,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 39,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 44,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 45,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 174,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 194,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 202,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 204,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 221,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 226,
+   "word": "İşte",
+   "confidence": 75.0
+  },
+  {
+   "i": 232,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 235,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 238,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 239,
+   "word": "şey",
+   "confidence": 80.0
+  },
+  {
+   "i": 240,
+   "word": "yani.",
+   "confidence": 80.0
+  },
+  {
+   "i": 261,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 278,
+   "word": "hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 285,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 582,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 583,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 586,
+   "word": "Şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 593,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 594,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 601,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 609,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 613,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 663,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 666,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 669,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 677,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 684,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 907,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 908,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 921,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 1034,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 1117,
+   "word": "Şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 1902,
+   "word": "aslında,",
+   "confidence": 60.0
+  },
+  {
+   "i": 2278,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 2292,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 2322,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 2347,
+   "word": "Aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 2378,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 2395,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 2403,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 2419,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 2427,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 2444,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 2458,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 2488,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 2490,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 2529,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 2624,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 2626,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 2661,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 2664,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 2675,
+   "word": "Aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 2696,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 2704,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 2709,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 2737,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 2740,
+   "word": "Aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 2750,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 2759,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 2765,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 2783,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 2787,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 2794,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 2814,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 2899,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 2922,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 2935,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 2949,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 2977,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 2997,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 3047,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3063,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3069,
+   "word": "Aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 3133,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 3135,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 3139,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 3142,
+   "word": "aslında",
+   "confidence": 70.0
+  },
+  {
+   "i": 3185,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3188,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3211,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3346,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3352,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3364,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 3382,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3389,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3406,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3407,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 3442,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3454,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 3457,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 3463,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 3468,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3492,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3493,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 3495,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3506,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3524,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3540,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3551,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3565,
+   "word": "Aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 3574,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3588,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3591,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3592,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 3597,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 3601,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 3607,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3610,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 3651,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 3659,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3660,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 3700,
+   "word": "şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 3722,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 3736,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3740,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3752,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 3764,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 3774,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 3780,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 3782,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 3799,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 3812,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 3814,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3830,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 3849,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 3854,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 3857,
+   "word": "şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 3886,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3896,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 3915,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 3929,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 3941,
+   "word": "Aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 4029,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4035,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4036,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4037,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4084,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 4100,
+   "word": "İşte",
+   "confidence": 70.0
+  },
+  {
+   "i": 4109,
+   "word": "mesela.",
+   "confidence": 65.0
+  },
+  {
+   "i": 4111,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4122,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4254,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 4259,
+   "word": "falan",
+   "confidence": 55.0
+  },
+  {
+   "i": 4264,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 4265,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 4270,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4273,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4276,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 4310,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4316,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4340,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 4423,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 4442,
+   "word": "Yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 4446,
+   "word": "İşte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4456,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 4464,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4469,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4482,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 4487,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 4497,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4518,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 4560,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4561,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 4591,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 4592,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4607,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 4637,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4648,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 4657,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 4662,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4665,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 4675,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4688,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4703,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 4704,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 4715,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4717,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 4730,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 4745,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4752,
+   "word": "Ya",
+   "confidence": 60.0
+  },
+  {
+   "i": 4756,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 4776,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4780,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4785,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 4788,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 4790,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 4811,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4814,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4818,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 4842,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 4843,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 4859,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 4862,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 4872,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 4879,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 4887,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 4938,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 4971,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 4980,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 4993,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 5000,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 5009,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 5011,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 5012,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 5020,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 5021,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 5029,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 5050,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 5066,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 5073,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 5080,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 5084,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 5098,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 5104,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 5110,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 5114,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 5138,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 5159,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 5168,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 5174,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 5187,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 5189,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 5213,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 5270,
+   "word": "Aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 5286,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 5307,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 5311,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 5325,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 5350,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 5363,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 5373,
+   "word": "Yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 5375,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 5377,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 5385,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 5390,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 5391,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 5392,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 5397,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 5403,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 5406,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 5423,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 5428,
+   "word": "aslında",
+   "confidence": 70.0
+  },
+  {
+   "i": 5429,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 5433,
+   "word": "Yani",
+   "confidence": 80.0
+  },
+  {
+   "i": 5439,
+   "word": "hani.",
+   "confidence": 70.0
+  },
+  {
+   "i": 5449,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 5452,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 5464,
+   "word": "Böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 5482,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 5484,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 5497,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 5501,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 5508,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 5513,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 5525,
+   "word": "Şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 5534,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 5547,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 5549,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 5556,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 5557,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 5576,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 5585,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 5589,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 5590,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 5595,
+   "word": "Ya",
+   "confidence": 55.0
+  },
+  {
+   "i": 5600,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 5605,
+   "word": "Ya",
+   "confidence": 55.0
+  },
+  {
+   "i": 5607,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 5611,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 5612,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 5624,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 5640,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 5643,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 5646,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 5741,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 5746,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 5756,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 5760,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 5765,
+   "word": "falan",
+   "confidence": 50.0
+  },
+  {
+   "i": 5769,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 5789,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 5791,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 5797,
+   "word": "Yani",
+   "confidence": 80.0
+  },
+  {
+   "i": 5799,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 5872,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 5877,
+   "word": "mesela",
+   "confidence": 80.0
+  },
+  {
+   "i": 5882,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 5902,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 5911,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 5912,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 5921,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 5939,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 5940,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 6006,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 6014,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6034,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6046,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6087,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6121,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 6175,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 6190,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6206,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6240,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6253,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6293,
+   "word": "Yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6300,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6307,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6314,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 6338,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 6351,
+   "word": "...hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6359,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6377,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6394,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 6404,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 6408,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 6416,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6418,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6449,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6459,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6471,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6475,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6476,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 6485,
+   "word": "Aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 6488,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6498,
+   "word": "Böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 6499,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6524,
+   "word": "Mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 6526,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 6527,
+   "word": "zaten",
+   "confidence": 70.0
+  },
+  {
+   "i": 6539,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 6551,
+   "word": "mesela.",
+   "confidence": 60.0
+  },
+  {
+   "i": 6571,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 6597,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6600,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6608,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6664,
+   "word": "Aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 6682,
+   "word": "Yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6716,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 6732,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 6742,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6762,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6774,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 6819,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6851,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 6870,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6875,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6944,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 6975,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 6979,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 6982,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7001,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7003,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7011,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7036,
+   "word": "İşte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7046,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 7088,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 7090,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 7094,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7095,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 7105,
+   "word": "Hani",
+   "confidence": 55.0
+  },
+  {
+   "i": 7122,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 7138,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 7187,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7206,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 7230,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 7240,
+   "word": "yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 7255,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7263,
+   "word": "İşte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7278,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 7285,
+   "word": "zaten",
+   "confidence": 65.0
+  },
+  {
+   "i": 7287,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 7291,
+   "word": "mesela.",
+   "confidence": 55.0
+  },
+  {
+   "i": 7312,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7315,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 7317,
+   "word": "zaten",
+   "confidence": 65.0
+  },
+  {
+   "i": 7331,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7333,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7337,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 7377,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 7392,
+   "word": "aslında.",
+   "confidence": 55.0
+  },
+  {
+   "i": 7401,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 7402,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 7417,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 7427,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7435,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 7445,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 7458,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7479,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 7484,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 7490,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 7496,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 7512,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7525,
+   "word": "Böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 7550,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 7567,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7580,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 7667,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7688,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 7691,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 7693,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 7700,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 7736,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 7737,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 7760,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 7761,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 7763,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7775,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7787,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 7792,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7794,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 7805,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 7807,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 7813,
+   "word": "şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 7817,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 7837,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 7841,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 7844,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 7845,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 7846,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 7847,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 7868,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 7887,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 7898,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 7903,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 7905,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 7911,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7926,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7927,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 7931,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 7939,
+   "word": "mesela.",
+   "confidence": 50.0
+  },
+  {
+   "i": 7942,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 7952,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 7964,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 7970,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 7996,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 7999,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 8015,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 8017,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8024,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 8026,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8028,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 8039,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 8041,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8050,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 8054,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 8058,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 8074,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 8083,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 8099,
+   "word": "hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8106,
+   "word": "yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 8116,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 8145,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 8205,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 8219,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 8259,
+   "word": "Mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 8269,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 8278,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 8330,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 8359,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 8369,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 8371,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8378,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 8395,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 8410,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 8412,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 8418,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 8443,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 8486,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 8491,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8493,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 8518,
+   "word": "şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 8523,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8532,
+   "word": "Şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 8571,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 8572,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 8578,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 8588,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 8596,
+   "word": "Yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 8597,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 8601,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 8622,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 8627,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 8642,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 8708,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 8709,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 8714,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 8724,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 8737,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 8784,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 8802,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8806,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 8817,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 8824,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 8943,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 8995,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 8999,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 9008,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 9014,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9015,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 9032,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 9036,
+   "word": "yani.",
+   "confidence": 55.0
+  },
+  {
+   "i": 9052,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 9055,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 9060,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 9067,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 9068,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 9081,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9104,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 9105,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9110,
+   "word": "mesela",
+   "confidence": 80.0
+  },
+  {
+   "i": 9115,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9142,
+   "word": "yani.",
+   "confidence": 55.0
+  },
+  {
+   "i": 9165,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 9179,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 9187,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 9191,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 9197,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 9202,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 9251,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 9276,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9277,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 9280,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 9307,
+   "word": "İşte",
+   "confidence": 70.0
+  },
+  {
+   "i": 9352,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 9355,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9357,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9382,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 9406,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9428,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 9433,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 9443,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 9466,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 9478,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 9493,
+   "word": "Şimdi",
+   "confidence": 55.0
+  },
+  {
+   "i": 9501,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 9519,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 9543,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9544,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9562,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 9597,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 9607,
+   "word": "Mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 9614,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 9632,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 9638,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 9640,
+   "word": "Mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9670,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 9678,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9688,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 9699,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 9711,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 9718,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 9738,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9751,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 9755,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9772,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 9779,
+   "word": "mesela.",
+   "confidence": 55.0
+  },
+  {
+   "i": 9780,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9781,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 9796,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 9805,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9809,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 9820,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 9828,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9834,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 9845,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 9859,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 9864,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 9882,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 9890,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 9901,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 9906,
+   "word": "Ya",
+   "confidence": 50.0
+  },
+  {
+   "i": 9912,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 10045,
+   "word": "Şimdi",
+   "confidence": 55.0
+  },
+  {
+   "i": 10082,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 10089,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10091,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 10096,
+   "word": "İşte",
+   "confidence": 65.0
+  },
+  {
+   "i": 10100,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10183,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 10191,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10196,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10202,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 10221,
+   "word": "Şimdi",
+   "confidence": 55.0
+  },
+  {
+   "i": 10225,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 10238,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10251,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 10265,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 10282,
+   "word": "Ya",
+   "confidence": 55.0
+  },
+  {
+   "i": 10283,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 10292,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 10330,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 10350,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10351,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 10363,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10364,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 10370,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10381,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10386,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10401,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10402,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 10432,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 10442,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 10445,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10446,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 10477,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 10484,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 10485,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 10523,
+   "word": "Şimdi",
+   "confidence": 55.0
+  },
+  {
+   "i": 10539,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10546,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 10552,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 10554,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 10556,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 10559,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 10566,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10574,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10592,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10597,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 10599,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 10607,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 10614,
+   "word": "Şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 10618,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10637,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 10639,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 10647,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10651,
+   "word": "şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 10654,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 10661,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 10667,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 10668,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10673,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 10681,
+   "word": "ya",
+   "confidence": 60.0
+  },
+  {
+   "i": 10682,
+   "word": "hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 10697,
+   "word": "hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 10724,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 10753,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 10786,
+   "word": "ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 10787,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 10809,
+   "word": "mesela.",
+   "confidence": 55.0
+  },
+  {
+   "i": 10822,
+   "word": "şey.",
+   "confidence": 80.0
+  },
+  {
+   "i": 10823,
+   "word": "Yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 10824,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 10826,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 10829,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 10844,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 10845,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 10847,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 10854,
+   "word": "Yani",
+   "confidence": 80.0
+  },
+  {
+   "i": 10855,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 10858,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 10866,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 10877,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 10897,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 10940,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 10951,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 10960,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 10968,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 10989,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 10995,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 11004,
+   "word": "Aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 11055,
+   "word": "ya.",
+   "confidence": 55.0
+  },
+  {
+   "i": 11058,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 11078,
+   "word": "Ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 11088,
+   "word": "ya.",
+   "confidence": 55.0
+  },
+  {
+   "i": 11095,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 11097,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 11105,
+   "word": "Ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 11113,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 11116,
+   "word": "ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 11117,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 11122,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 11127,
+   "word": "Ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 11131,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 11141,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 11144,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 11150,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 11151,
+   "word": "böyle.",
+   "confidence": 80.0
+  },
+  {
+   "i": 11184,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 11202,
+   "word": "Şimdi",
+   "confidence": 75.0
+  },
+  {
+   "i": 11211,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 11222,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 11234,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 11245,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 11258,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 11277,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 11279,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 11317,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 11336,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 11344,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 11351,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 11371,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 11382,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 11390,
+   "word": "işte",
+   "confidence": 60.0
+  },
+  {
+   "i": 11445,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 11459,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 11468,
+   "word": "Şimdi",
+   "confidence": 75.0
+  },
+  {
+   "i": 11470,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 11474,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 11497,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 11513,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 11514,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 11521,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 11580,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 11589,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 11592,
+   "word": "ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 11594,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 11607,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 11608,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 11609,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 11630,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 11640,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 11659,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 11674,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 11677,
+   "word": "böyle.",
+   "confidence": 75.0
+  },
+  {
+   "i": 11679,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 11685,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 11692,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 11696,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 11699,
+   "word": "işte.",
+   "confidence": 75.0
+  },
+  {
+   "i": 11719,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 11758,
+   "word": "aslında",
+   "confidence": 70.0
+  },
+  {
+   "i": 11759,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 11761,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 11777,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 11802,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 11854,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 11872,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 11879,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 11976,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 12001,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12004,
+   "word": "şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 12008,
+   "word": "böyle",
+   "confidence": 50.0
+  },
+  {
+   "i": 12010,
+   "word": "falan",
+   "confidence": 50.0
+  },
+  {
+   "i": 12011,
+   "word": "filan",
+   "confidence": 60.0
+  },
+  {
+   "i": 12020,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12023,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 12025,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12033,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12036,
+   "word": "şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 12060,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 12061,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 12066,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12068,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 12069,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 12081,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12083,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12110,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 12123,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 12138,
+   "word": "ya.",
+   "confidence": 55.0
+  },
+  {
+   "i": 12152,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 12161,
+   "word": "yani.",
+   "confidence": 55.0
+  },
+  {
+   "i": 12174,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 12176,
+   "word": "Ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 12188,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 12192,
+   "word": "mesela.",
+   "confidence": 60.0
+  },
+  {
+   "i": 12200,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12201,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 12203,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12206,
+   "word": "Şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 12274,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 12284,
+   "word": "Yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 12313,
+   "word": "şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 12324,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 12350,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12369,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12375,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 12381,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12386,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 12392,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 12394,
+   "word": "şimdi",
+   "confidence": 75.0
+  },
+  {
+   "i": 12409,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12414,
+   "word": "yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 12421,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 12447,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 12466,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 12473,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12483,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 12489,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12504,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 12510,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 12512,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 12517,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 12522,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12524,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 12528,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 12534,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 12541,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12552,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12564,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 12569,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 12584,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 12607,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 12629,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 12650,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 12665,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12672,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 12682,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 12689,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 12698,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 12706,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 12710,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 12749,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 12759,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 12776,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 12797,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 12836,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 12890,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 13003,
+   "word": "aslında.",
+   "confidence": 50.0
+  },
+  {
+   "i": 13006,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 13028,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 13037,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 13042,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 13053,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 13057,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 13065,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13077,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13102,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 13127,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 13151,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 13187,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13195,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 13198,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 13243,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 13290,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 13319,
+   "word": "İşte",
+   "confidence": 65.0
+  },
+  {
+   "i": 13346,
+   "word": "şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 13376,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 13390,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 13417,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 13420,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 13421,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 13436,
+   "word": "falan",
+   "confidence": 50.0
+  },
+  {
+   "i": 13459,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 13461,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13476,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 13479,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 13480,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 13485,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 13486,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 13510,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 13512,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 13518,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 13521,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 13526,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13556,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 13558,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 13580,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 13581,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13583,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 13604,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 13607,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 13610,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 13621,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 13625,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13649,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 13694,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 13712,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13713,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 13721,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 13734,
+   "word": "İşte",
+   "confidence": 65.0
+  },
+  {
+   "i": 13760,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13777,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13784,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13805,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13831,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13832,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 13836,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 13839,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 13844,
+   "word": "yani.",
+   "confidence": 55.0
+  },
+  {
+   "i": 13867,
+   "word": "şimdi",
+   "confidence": 55.0
+  },
+  {
+   "i": 13876,
+   "word": "şey.",
+   "confidence": 75.0
+  },
+  {
+   "i": 13882,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 13884,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 13899,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 14023,
+   "word": "zaten",
+   "confidence": 55.0
+  },
+  {
+   "i": 14030,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 14032,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14051,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 14055,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 14062,
+   "word": "Zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 14135,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 14157,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14161,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14164,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 14181,
+   "word": "Şey,",
+   "confidence": 80.0
+  },
+  {
+   "i": 14183,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 14202,
+   "word": "aslında.",
+   "confidence": 55.0
+  },
+  {
+   "i": 14222,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14228,
+   "word": "şey.",
+   "confidence": 60.0
+  },
+  {
+   "i": 14236,
+   "word": "zaten...",
+   "confidence": 50.0
+  },
+  {
+   "i": 14244,
+   "word": "zaten",
+   "confidence": 55.0
+  },
+  {
+   "i": 14245,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14249,
+   "word": "ya,",
+   "confidence": 60.0
+  },
+  {
+   "i": 14250,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14265,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14267,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 14337,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14341,
+   "word": "Zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 14344,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14347,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14367,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 14371,
+   "word": "Ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 14377,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14394,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14396,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 14400,
+   "word": "şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 14418,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14436,
+   "word": "İşte",
+   "confidence": 75.0
+  },
+  {
+   "i": 14437,
+   "word": "şey,",
+   "confidence": 75.0
+  },
+  {
+   "i": 14446,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14450,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14457,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14470,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14491,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14502,
+   "word": "yani.",
+   "confidence": 55.0
+  },
+  {
+   "i": 14511,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 14513,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 14521,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14524,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 14529,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14560,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 14567,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 14597,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14603,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 14622,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14633,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 14635,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 14637,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14640,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14642,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14664,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 14677,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 14682,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14690,
+   "word": "Zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 14696,
+   "word": "İşte",
+   "confidence": 65.0
+  },
+  {
+   "i": 14700,
+   "word": "hani,",
+   "confidence": 75.0
+  },
+  {
+   "i": 14708,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 14713,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 14720,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 14753,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 14759,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 14770,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 14776,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14785,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14797,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14799,
+   "word": "hani?",
+   "confidence": 60.0
+  },
+  {
+   "i": 14800,
+   "word": "Ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 14803,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14817,
+   "word": "ya.",
+   "confidence": 60.0
+  },
+  {
+   "i": 14823,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 14825,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14844,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 14853,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 14865,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 14866,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 14890,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14940,
+   "word": "ya",
+   "confidence": 55.0
+  },
+  {
+   "i": 14950,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 14952,
+   "word": "ya.",
+   "confidence": 60.0
+  },
+  {
+   "i": 14958,
+   "word": "Hani",
+   "confidence": 65.0
+  },
+  {
+   "i": 14976,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 14979,
+   "word": "Ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 14986,
+   "word": "ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 14987,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 14988,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 15001,
+   "word": "Zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 15006,
+   "word": "zaten.",
+   "confidence": 55.0
+  },
+  {
+   "i": 15016,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 15040,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 15045,
+   "word": "Yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 15050,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 15054,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 15071,
+   "word": "Zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 15083,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 15127,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 15132,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 15162,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15164,
+   "word": "ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 15171,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 15186,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 15192,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 15220,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 15223,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 15224,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15263,
+   "word": "zaten",
+   "confidence": 50.0
+  },
+  {
+   "i": 15270,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 15271,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 15275,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 15297,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 15327,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 15367,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 15384,
+   "word": "ya.",
+   "confidence": 60.0
+  },
+  {
+   "i": 15386,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 15390,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 15392,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 15395,
+   "word": "aslında",
+   "confidence": 65.0
+  },
+  {
+   "i": 15403,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 15405,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 15406,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 15408,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 15415,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 15416,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 15424,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 15425,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 15426,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 15432,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15438,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 15439,
+   "word": "açıkçası",
+   "confidence": 60.0
+  },
+  {
+   "i": 15440,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 15452,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15453,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 15455,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 15457,
+   "word": "zaten.",
+   "confidence": 60.0
+  },
+  {
+   "i": 15458,
+   "word": "Mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 15467,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15478,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 15485,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 15489,
+   "word": "şey.",
+   "confidence": 70.0
+  },
+  {
+   "i": 15508,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15515,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 15516,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 15528,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 15537,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 15553,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 15554,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 15573,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 15580,
+   "word": "işte",
+   "confidence": 75.0
+  },
+  {
+   "i": 15704,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 15723,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15742,
+   "word": "hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15760,
+   "word": "şey?",
+   "confidence": 65.0
+  },
+  {
+   "i": 15761,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 15807,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 15823,
+   "word": "şey.",
+   "confidence": 60.0
+  },
+  {
+   "i": 15830,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 15832,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 15835,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 15839,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 15840,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 15841,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 15852,
+   "word": "yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 15877,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 15892,
+   "word": "Mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 15893,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 15946,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 15947,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 15948,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 15950,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 15974,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 15988,
+   "word": "işte",
+   "confidence": 70.0
+  },
+  {
+   "i": 16037,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16042,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 16062,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 16081,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 16090,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16101,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16128,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 16131,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 16138,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 16146,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 16157,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 16164,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 16173,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 16190,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 16210,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 16293,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 16319,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 16321,
+   "word": "zaten",
+   "confidence": 55.0
+  },
+  {
+   "i": 16376,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 16417,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 16420,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 16433,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 16457,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 16458,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 16463,
+   "word": "şey",
+   "confidence": 80.0
+  },
+  {
+   "i": 16468,
+   "word": "falan",
+   "confidence": 65.0
+  },
+  {
+   "i": 16488,
+   "word": "şey",
+   "confidence": 85.0
+  },
+  {
+   "i": 16489,
+   "word": "yani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16511,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16545,
+   "word": "şey",
+   "confidence": 80.0
+  },
+  {
+   "i": 16548,
+   "word": "yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 16555,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 16570,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 16598,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 16656,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 16667,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16670,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 16681,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 16694,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 16709,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16713,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16715,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 16725,
+   "word": "aslında.",
+   "confidence": 55.0
+  },
+  {
+   "i": 16726,
+   "word": "Yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 16773,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 16786,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 16788,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 16872,
+   "word": "hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 16885,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 16892,
+   "word": "şey",
+   "confidence": 75.0
+  },
+  {
+   "i": 16938,
+   "word": "Şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 16950,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16968,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 16981,
+   "word": "...hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 16991,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 17011,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17034,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 17058,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17061,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17063,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 17066,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 17080,
+   "word": "Mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 17081,
+   "word": "böyle",
+   "confidence": 65.0
+  },
+  {
+   "i": 17106,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 17113,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 17135,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 17143,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 17155,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 17160,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 17175,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 17199,
+   "word": "Zaten",
+   "confidence": 55.0
+  },
+  {
+   "i": 17201,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 17202,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 17212,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 17220,
+   "word": "Hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 17222,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 17226,
+   "word": "şey",
+   "confidence": 50.0
+  },
+  {
+   "i": 17234,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17246,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17256,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17262,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 17276,
+   "word": "mesela.",
+   "confidence": 50.0
+  },
+  {
+   "i": 17293,
+   "word": "yani.",
+   "confidence": 55.0
+  },
+  {
+   "i": 17298,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 17315,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 17341,
+   "word": "falan.",
+   "confidence": 60.0
+  },
+  {
+   "i": 17350,
+   "word": "Şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 17393,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 17421,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 17423,
+   "word": "zaten",
+   "confidence": 55.0
+  },
+  {
+   "i": 17427,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17459,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17464,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17489,
+   "word": "Aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17506,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 17536,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 17554,
+   "word": "Aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17557,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 17560,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 17562,
+   "word": "ya",
+   "confidence": 50.0
+  },
+  {
+   "i": 17602,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17607,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 17619,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 17620,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 17632,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 17634,
+   "word": "mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 17651,
+   "word": "Şimdi",
+   "confidence": 55.0
+  },
+  {
+   "i": 17672,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 17703,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17704,
+   "word": "aslında",
+   "confidence": 70.0
+  },
+  {
+   "i": 17713,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17734,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 17739,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 17742,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 17749,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 17766,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 17779,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 17780,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 17796,
+   "word": "falan",
+   "confidence": 60.0
+  },
+  {
+   "i": 17802,
+   "word": "Hani",
+   "confidence": 70.0
+  },
+  {
+   "i": 17805,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 17814,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 17816,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 17832,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 17836,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 17840,
+   "word": "yani.",
+   "confidence": 60.0
+  },
+  {
+   "i": 17847,
+   "word": "hani...",
+   "confidence": 85.0
+  },
+  {
+   "i": 17863,
+   "word": "hani...",
+   "confidence": 85.0
+  },
+  {
+   "i": 17866,
+   "word": "...şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 17875,
+   "word": "Hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 17880,
+   "word": "falan",
+   "confidence": 65.0
+  },
+  {
+   "i": 17891,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 17898,
+   "word": "falan",
+   "confidence": 65.0
+  },
+  {
+   "i": 17913,
+   "word": "...işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 17969,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 17974,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 17985,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 18036,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 18047,
+   "word": "Şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 18049,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 18059,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 18067,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 18068,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 18081,
+   "word": "mesela,",
+   "confidence": 65.0
+  },
+  {
+   "i": 18117,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 18121,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 18131,
+   "word": "İşte",
+   "confidence": 60.0
+  },
+  {
+   "i": 18146,
+   "word": "ya",
+   "confidence": 50.0
+  },
+  {
+   "i": 18147,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 18164,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 18172,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 18186,
+   "word": "yani.",
+   "confidence": 70.0
+  },
+  {
+   "i": 18206,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 18216,
+   "word": "Yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 18248,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 18276,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 18296,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 18314,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 18319,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 18332,
+   "word": "Hani",
+   "confidence": 75.0
+  },
+  {
+   "i": 18389,
+   "word": "...işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 18403,
+   "word": "...mesela",
+   "confidence": 70.0
+  },
+  {
+   "i": 18418,
+   "word": "Şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 18494,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 18577,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 18625,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 18654,
+   "word": "hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 18780,
+   "word": "Yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 18794,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 18809,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 18818,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 18856,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 18861,
+   "word": "falan",
+   "confidence": 65.0
+  },
+  {
+   "i": 18873,
+   "word": "yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 18896,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 18956,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 18966,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 18975,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 18988,
+   "word": "Şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 18992,
+   "word": "ya",
+   "confidence": 50.0
+  },
+  {
+   "i": 18993,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 18994,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 18995,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 19000,
+   "word": "Hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 19020,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 19030,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 19031,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 19057,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 19071,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 19077,
+   "word": "aslında...",
+   "confidence": 60.0
+  },
+  {
+   "i": 19102,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 19115,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 19137,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 19152,
+   "word": "ya",
+   "confidence": 70.0
+  },
+  {
+   "i": 19168,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 19194,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 19198,
+   "word": "Ya",
+   "confidence": 60.0
+  },
+  {
+   "i": 19200,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 19208,
+   "word": "Şöyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 19215,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 19240,
+   "word": "falan",
+   "confidence": 65.0
+  },
+  {
+   "i": 19246,
+   "word": "mesela.",
+   "confidence": 60.0
+  },
+  {
+   "i": 19263,
+   "word": "mesela.",
+   "confidence": 60.0
+  },
+  {
+   "i": 19282,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 19305,
+   "word": "Hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 19324,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 19335,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 19337,
+   "word": "mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 19352,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 19422,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 19423,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 19438,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 19448,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 19453,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 19497,
+   "word": "şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 19498,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 19507,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 19508,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 19548,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 19564,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 19567,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 19583,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 19595,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 19601,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 19605,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 19613,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 19617,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 19630,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 19632,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 19641,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 19650,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 19657,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 19693,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 19702,
+   "word": "Mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 19704,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 19711,
+   "word": "İşte",
+   "confidence": 75.0
+  },
+  {
+   "i": 19728,
+   "word": "şey",
+   "confidence": 80.0
+  },
+  {
+   "i": 19732,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 19741,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 19754,
+   "word": "İşte",
+   "confidence": 75.0
+  },
+  {
+   "i": 19768,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 19769,
+   "word": "böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 19778,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 19779,
+   "word": "aslında.",
+   "confidence": 70.0
+  },
+  {
+   "i": 19826,
+   "word": "aslında.",
+   "confidence": 60.0
+  },
+  {
+   "i": 19846,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 19873,
+   "word": "böyle",
+   "confidence": 70.0
+  },
+  {
+   "i": 19894,
+   "word": "aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 19904,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 19946,
+   "word": "Aslında",
+   "confidence": 60.0
+  },
+  {
+   "i": 19947,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 20009,
+   "word": "aslında.",
+   "confidence": 55.0
+  },
+  {
+   "i": 20103,
+   "word": "Hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 20131,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 20151,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 20162,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 20180,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 20190,
+   "word": "Aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 20197,
+   "word": "Yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 20198,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 20199,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 20201,
+   "word": "falan",
+   "confidence": 65.0
+  },
+  {
+   "i": 20204,
+   "word": "Böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 20207,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 20231,
+   "word": "Hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 20232,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 20236,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 20241,
+   "word": "mesela",
+   "confidence": 60.0
+  },
+  {
+   "i": 20244,
+   "word": "şey",
+   "confidence": 80.0
+  },
+  {
+   "i": 20245,
+   "word": "falan",
+   "confidence": 70.0
+  },
+  {
+   "i": 20247,
+   "word": "işte.",
+   "confidence": 85.0
+  },
+  {
+   "i": 20264,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 20272,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 20295,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 20314,
+   "word": "Yani",
+   "confidence": 65.0
+  },
+  {
+   "i": 20315,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 20319,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 20321,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 20326,
+   "word": "böyle",
+   "confidence": 75.0
+  },
+  {
+   "i": 20336,
+   "word": "falan",
+   "confidence": 70.0
+  },
+  {
+   "i": 20343,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 20355,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 20365,
+   "word": "falan",
+   "confidence": 70.0
+  },
+  {
+   "i": 20370,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 20378,
+   "word": "Mesela",
+   "confidence": 50.0
+  },
+  {
+   "i": 20397,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 20406,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 20435,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 20476,
+   "word": "ya",
+   "confidence": 50.0
+  },
+  {
+   "i": 20512,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 20524,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 20531,
+   "word": "mesela",
+   "confidence": 65.0
+  },
+  {
+   "i": 20533,
+   "word": "şey",
+   "confidence": 80.0
+  },
+  {
+   "i": 20558,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 20575,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 20592,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 20595,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 20606,
+   "word": "şey",
+   "confidence": 85.0
+  },
+  {
+   "i": 20607,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 20608,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 20611,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 20612,
+   "word": "yani",
+   "confidence": 80.0
+  },
+  {
+   "i": 20630,
+   "word": "Şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 20641,
+   "word": "ya",
+   "confidence": 60.0
+  },
+  {
+   "i": 20642,
+   "word": "mesela.",
+   "confidence": 65.0
+  },
+  {
+   "i": 20644,
+   "word": "böyle",
+   "confidence": 85.0
+  },
+  {
+   "i": 20645,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 20652,
+   "word": "mesela",
+   "confidence": 55.0
+  },
+  {
+   "i": 20653,
+   "word": "işte",
+   "confidence": 85.0
+  },
+  {
+   "i": 20656,
+   "word": "falan",
+   "confidence": 70.0
+  },
+  {
+   "i": 20659,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 20664,
+   "word": "İşte",
+   "confidence": 80.0
+  },
+  {
+   "i": 20670,
+   "word": "hani",
+   "confidence": 85.0
+  },
+  {
+   "i": 20694,
+   "word": "şimdi",
+   "confidence": 70.0
+  },
+  {
+   "i": 20710,
+   "word": "Hani",
+   "confidence": 80.0
+  },
+  {
+   "i": 20727,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 20753,
+   "word": "aslında",
+   "confidence": 55.0
+  },
+  {
+   "i": 20757,
+   "word": "İşte",
+   "confidence": 60.0
+  },
+  {
+   "i": 20762,
+   "word": "zaten",
+   "confidence": 60.0
+  },
+  {
+   "i": 20814,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 20831,
+   "word": "işte",
+   "confidence": 80.0
+  },
+  {
+   "i": 20880,
+   "word": "yani",
+   "confidence": 70.0
+  },
+  {
+   "i": 20907,
+   "word": "yani",
+   "confidence": 75.0
+  },
+  {
+   "i": 21049,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 21227,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 21234,
+   "word": "şimdi",
+   "confidence": 60.0
+  },
+  {
+   "i": 21243,
+   "word": "şey",
+   "confidence": 55.0
+  },
+  {
+   "i": 21252,
+   "word": "böyle",
+   "confidence": 80.0
+  },
+  {
+   "i": 21271,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 21274,
+   "word": "şey",
+   "confidence": 70.0
+  },
+  {
+   "i": 21286,
+   "word": "ya.",
+   "confidence": 50.0
+  },
+  {
+   "i": 21300,
+   "word": "böyle",
+   "confidence": 60.0
+  },
+  {
+   "i": 21320,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 21341,
+   "word": "işte",
+   "confidence": 72.0
+  },
+  {
+   "i": 21360,
+   "word": "Şimdi",
+   "confidence": 65.0
+  },
+  {
+   "i": 21396,
+   "word": "böyle",
+   "confidence": 50.0
+  },
+  {
+   "i": 21424,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 21439,
+   "word": "şey.",
+   "confidence": 65.0
+  },
+  {
+   "i": 21450,
+   "word": "şey.",
+   "confidence": 65.0
+  },
+  {
+   "i": 21451,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 21516,
+   "word": "Ya",
+   "confidence": 60.0
+  },
+  {
+   "i": 21519,
+   "word": "şey.",
+   "confidence": 65.0
+  },
+  {
+   "i": 21522,
+   "word": "ya.",
+   "confidence": 50.0
+  },
+  {
+   "i": 21535,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 21566,
+   "word": "Hani",
+   "confidence": 60.0
+  },
+  {
+   "i": 21582,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 21628,
+   "word": "Ya",
+   "confidence": 50.0
+  },
+  {
+   "i": 21641,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 21672,
+   "word": "yani.",
+   "confidence": 55.0
+  },
+  {
+   "i": 21740,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 21748,
+   "word": "Böyle",
+   "confidence": 55.0
+  },
+  {
+   "i": 21788,
+   "word": "Ya",
+   "confidence": 55.0
+  },
+  {
+   "i": 21789,
+   "word": "şey",
+   "confidence": 60.0
+  },
+  {
+   "i": 21871,
+   "word": "şey",
+   "confidence": 65.0
+  },
+  {
+   "i": 22009,
+   "word": "Yani",
+   "confidence": 60.0
+  },
+  {
+   "i": 22028,
+   "word": "aslında",
+   "confidence": 50.0
+  },
+  {
+   "i": 22033,
+   "word": "ya",
+   "confidence": 55.0
+  },
+  {
+   "i": 22105,
+   "word": "işte",
+   "confidence": 65.0
+  },
+  {
+   "i": 22166,
+   "word": "yani",
+   "confidence": 50.0
+  },
+  {
+   "i": 22182,
+   "word": "Yani",
+   "confidence": 55.0
+  },
+  {
+   "i": 22197,
+   "word": "Yani",
+   "confidence": 55.0
+  }
+ ],
+ "examples_from": [
+  "ates_olcer_ideoloji_elle",
+  "fransa_protesto_elle",
+  "israil_secim_elle",
+  "liderler_lula_elle"
+ ],
+ "settings": {
+  "model": "claude-sonnet-5-5",
+  "markers": [
+   "aslında",
+   "açıkçası",
+   "bayağı",
+   "böyle",
+   "dolayısıyla",
+   "ee",
+   "eee",
+   "falan",
+   "filan",
+   "hani",
+   "işde",
+   "işte",
+   "mesela",
+   "resmen",
+   "tabii",
+   "ya",
+   "yani",
+   "yanii",
+   "yine",
+   "zaten",
+   "şey",
+   "şimdi",
+   "şöyle"
+  ]
+ }
+}

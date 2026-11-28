@@ -41,7 +41,7 @@ MODELS = ["large-v3", "large-v3-turbo", "medium", "small"]
 CR_KINDS = [("image", "Görsel (PNG)"), ("animation", "Animasyon (MOV, şeffaf)")]
 KIND = {"silence": "Sessizlik", "filler": "Dolgu (ııı)", "unknown": "Yazısız ses", "text": "Metin kesimi", "repeat": "Tekrar",
         "pause": "Kısa duraklama", "retake": "Yeniden çekim", "cue": "Onay / işaret kelimesi",
-        "content": "İçerik bloğu"}
+        "content": "İçerik bloğu", "word": "Söz dolgusu"}
 # Roma teması: imparatorluk kırmızısı ve altın
 GOLD, CRIMSON = "#e8b84a", "#a3202e"
 LOGO = os.path.join(APP_HOME, "assets", "caesar_logo_64.png")

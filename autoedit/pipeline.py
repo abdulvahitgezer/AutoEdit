@@ -489,6 +489,30 @@ class Pipeline:
             json.dump(an, f, ensure_ascii=False)
         return an
 
+    def _ensure_words(self, an):
+        """Claude'dan söz dolgusu seçimini ("yani, işte, hani…" hangileri atılır) alıp analizde saklar.
+        Claude'a bağlanılamazsa adım sessizce atlanır."""
+        wc = self.cfg.get("word_cut", {})
+        if not wc.get("enabled", True) or not an.get("words"):
+            return an
+        want = {"model": wc.get("model") or self.cfg["concepts"]["model"]}
+        if "word_cuts" in an and (an.get("word_cut_cfg") or {}).get("model") == want["model"]:
+            return an
+        if not claude_available(self.cfg):
+            self.log("  Söz dolgusu seçimi atlandı: Claude'a bağlanılamıyor")
+            return an
+        try:
+            res = run_worker(self.cfg, "wordcut", {"words": an["words"], "segments": an["segments"]}, self.log)
+        except Cancelled:
+            raise
+        except Exception as exc:
+            self.log(f"  ⚠ Söz dolgusu seçimi atlandı: {exc}")
+            return an
+        an["word_cuts"], an["word_cut_cfg"] = res["word_cuts"], res.get("word_cut_cfg", want)
+        with open(self.state["analysis"], "w", encoding="utf-8") as f:
+            json.dump(an, f, ensure_ascii=False)
+        return an
+
     def _analysis(self):
         with open(self.state["analysis"], encoding="utf-8") as f:
             return json.load(f)
@@ -504,7 +528,9 @@ class Pipeline:
         an = self._ensure_repeats(an)
         self._sub(0.05, 0.12, "Claude içerik bloklarını arıyor")
         an = self._ensure_content(an)
-        self._report(0.12, "Kesim adayları puanlanıyor")
+        self._sub(0.12, 0.16, "Claude söz dolgularını seçiyor")
+        an = self._ensure_words(an)
+        self._report(0.16, "Kesim adayları puanlanıyor")
         cands = cmod.build(an, self.cfg, fps)
         cands = self._add_text_cuts(cands, an, fps)
         summ = cmod.summary(cands, fps, total_frames)
@@ -512,7 +538,7 @@ class Pipeline:
 
         if sc["mode"] == "mark":
             colors = {"silence": "Blue", "filler": "Red", "unknown": "Yellow", "text": "Pink", "repeat": "Cyan",
-                      "pause": "Sky", "retake": "Fuchsia", "cue": "Sand", "content": "Cocoa"}
+                      "pause": "Sky", "retake": "Fuchsia", "cue": "Sand", "content": "Cocoa", "word": "Lavender"}
             for c in cands:
                 self.r.add_marker(tl, round(c["start"] * fps), colors[c["kind"]],
                                   f"{'✓' if c['safe'] else '?'} {c['kind']} %{c['score']}", c["reason"],
@@ -523,7 +549,7 @@ class Pipeline:
 
         if sc.get("review", True) and self.reviewer:
             self.log("  Onay ekranı açıldı — kontrol edip 'Uygula'ya basın")
-            self._report(0.15, "Onay ekranında kararınız bekleniyor", waiting=True)
+            self._report(0.18, "Onay ekranında kararınız bekleniyor", waiting=True)
             reviewed = self.reviewer({"cands": cands, "fps": fps, "total_frames": total_frames,
                                       "jump": lambda frame: self.r.jump(tl, frame)})
             if reviewed is None:

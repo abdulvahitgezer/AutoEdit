@@ -117,13 +117,24 @@
     "_aciklama": "Tekrar tespiti (kaba kurgu adımı). Aynı ifade min_lag-max_lag sn arayla iki kez söylendiyse (yeniden başlama) ilk söyleyiş kesim adayı olur. similarity: sesin kendine benzerlik eşiği (0-1). Whisper'ın yazdığı arka arkaya tekrarlar da ('bu bu') aday olur"
   },
 
+  "word_cut": {
+    "enabled": true,
+    "model": "",
+    "auto_cut": false,
+    "safe_score": 70,
+    "max_examples": 60,
+    "chunk_chars": 40000,
+    "max_tokens": 8000,
+    "_aciklama": "Söz dolgusu (kaba kurgu adımı, Claude gerekir; bağlanılamazsa atlanır): 'yani, işte, hani, mesela, şey, dolayısıyla, aslında, böyle, şimdi…' kelimelerinden elle kurgularınızda atılan türden olanları Claude seçer. Örnekler worker/word_examples.json (tests/eval_kelime.py --ornekler). auto_cut false (varsayılan, kullanıcı isteği): hepsi onay ekranında, onaylanmadan kesilmez; true: güveni safe_score ve üstü olanlar otomatik kesilir. Ölçüm (tests/eval_kelime.py, çapraz doğrulama): ai yuvarlak masa'da ≥70 seçimlerin %51'i elle de atılmış, atılanların %45'i yakalanıyor, F1 0,642 → 0,663; ≥50'de %41 / %83, F1 0,681. Daha az yanlış kesim için safe_score'u yükseltin. model boşsa concepts.model. Sonuç analizde saklanır"
+  },
+
   "content_cut": {
     "enabled": true,
     "model": "",
     "min_sec": 5.0,
     "auto_cut": false,
     "safe_score": 90,
-    "max_examples": 24,
+    "max_examples": 30,
     "chunk_chars": 200000,
     "max_tokens": 8000,
     "_aciklama": "İçerik bloğu (kaba kurgu adımı, Claude API anahtarı ya da Claude hesabı gerekir; bağlanılamazsa atlanır). Claude transkriptte min_sec'ten uzun, atılacak blokları bulur: çekim arası konuşma, uzun yeniden çekim, editoryal kısaltma. Örnekler worker/content_examples.json'daki elle kurgulardan. model boşsa concepts.model kullanılır. auto_cut false: hepsi onay ekranında kontrol edilir; true: safe_score üstü otomatik kesilir. Sonuç analizde saklanır, model / min_sec değişince yeniden sorulur"

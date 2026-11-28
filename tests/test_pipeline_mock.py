@@ -271,6 +271,9 @@ def fake_run_worker(cfg, cmd, payload, log):
                   "aciklama": "kısa açıklama", "gorsel": "aranacak görsel", "oncelik": 2, "cumle": "cümle"}
                  for i, t in enumerate(visuals.TYPES)]
         return {"ok": True, "items": items, "markdown": visuals.to_markdown(items, "test"), "csv": visuals.to_csv(items)}
+    if cmd == "wordcut":  # Claude yerine: 3. kelime söz dolgusu (çok emin) ve 6. kelime (onayda)
+        return {"ok": True, "word_cuts": [{"i": 2, "word": "x", "confidence": 95}, {"i": 5, "word": "y", "confidence": 60}],
+                "word_cut_cfg": {"model": cfg["concepts"]["model"]}}
     if cmd == "content":  # Claude yerine: 2-9 sn arası bir çekim arası konuşma bloğu
         return {"ok": True, "content_blocks": [{"first": 0, "last": 0, "start": 2.0, "end": 9.0, "type": "cekim_arasi",
                                                 "confidence": 95, "reason": "test bloğu"}],
@@ -446,6 +449,9 @@ def run_scenario(work, n_cams, n_spk, offscreen=False, review=False, with_layout
     clean_f = [c for c in cands if c["kind"] == "filler" and c["safe"]]
     assert joined and clean_f, "yapışık ve temiz dolgu ayrımı yapılmadı"
     content = [c for c in cands if c["kind"] == "content"]
+    words_ = [c for c in cands if c["kind"] == "word"]
+    if review:  # söz dolgusu: varsayılan olarak hepsi onay ekranında, otomatik kesilmez
+        assert len(words_) == 2 and not any(c["safe"] for c in words_), words_
     if review:
         assert len(content) == 1 and not content[0]["safe"] and not content[0]["approved"], \
             f"içerik bloğu onay ekranında kontrol gerektirmeli: {content}"

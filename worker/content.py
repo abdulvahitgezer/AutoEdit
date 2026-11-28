@@ -124,7 +124,7 @@ def find(segments, cfg, log=print, examples=None):
     min_sec = float(cc.get("min_sec", 5.0))
     if examples is None:
         examples = load_examples()
-    examples = examples[:int(cc.get("max_examples", 24))]
+    examples = examples[:int(cc.get("max_examples", 30))]
     ex_txt = examples_text(examples)
     parts = _chunks(segments, int(cc.get("chunk_chars", 200000)))
     model = cc.get("model") or cfg["concepts"]["model"]

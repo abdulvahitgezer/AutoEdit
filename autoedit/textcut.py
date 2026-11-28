@@ -84,26 +84,10 @@ def candidates(an, text, cfg, fps):
     """Silinen kelime gruplarını kesim adayına çevirir (candidates.build ile aynı alanlar, id hariç).
     Silinen kısım ile ardından gelen duraklama kesilir; önceki kelimenin sonuna ve sonraki
     kelimenin başına koruma payı bırakılır."""
+    from .candidates import word_spans
     words = sorted_words(an)
-    deleted = sorted(deleted_indices(an, text))
-    sc = cfg["speech"]
-    head, tail = sc["head_guard_frames"] / fps, sc["tail_guard_frames"] / fps
-    dur = an["duration"]
-    runs = []
-    for i in deleted:
-        if runs and i == runs[-1][1] + 1:
-            runs[-1][1] = i
-        else:
-            runs.append([i, i])
     out = []
-    for i, j in runs:
-        prev = words[i - 1] if i > 0 else None
-        nxt = words[j + 1] if j + 1 < len(words) else None
-        a = max(words[i]["start"] - 0.02, prev["end"] + tail) if prev else 0.0
-        b = nxt["start"] - head if nxt else dur
-        b = max(b, min(words[j]["end"], nxt["start"] if nxt else dur))  # kelimenin kendisi mutlaka kesilsin
-        if b - a < 1.0 / fps:
-            continue
+    for i, j, a, b in word_spans(words, deleted_indices(an, text), cfg, fps, an["duration"]):
         said = " ".join(w["word"].strip() for w in words[i:j + 1])
         before = " ".join(w["word"].strip() for w in words[max(0, i - 3):i])
         after = " ".join(w["word"].strip() for w in words[j + 1:j + 4])

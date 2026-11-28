@@ -33,7 +33,9 @@ BIG_FRAMES = 125  # 5 sn+
 # en düşük uyum (AutoEdit kesiminin elle de kesilen oranı, elle küçük/orta kesimlerin eşleşen oranı).
 # fransa: elle kurgu kelimeye ~1 kare daha sıkı kesip her kesime 2 karelik ses geçişi koymuş; AutoEdit sert
 # kestiği için kenarı sessizlikte bırakıyor, kenar farkı kesinliği %83'e düşürüyor (bkz. README, kenar payı)
-MIN_UYUM = {"fransa_protesto_elle": (0.80, 0.8)}
+# ai yuvarlak masa: elle kurgu söz dolgularını (hani, işte, yani…) ve yarım cümle başlangıçlarını yoğun kesmiş;
+# küçük kesimlerin ancak %68'i eşleşiyor (söz dolgusu seçimiyle, eval_kelime.py)
+MIN_UYUM = {"fransa_protesto_elle": (0.80, 0.8), "ai_yuvarlak_masa_elle": (0.90, 0.6)}
 CONTENT_FILE = "icerik_bloklari.json"
 
 
@@ -173,6 +175,9 @@ def evaluate(name, cfg):
         res = json.load(open(cp, encoding="utf-8"))
         an["content_blocks"], an["_examples_from"] = res["content_blocks"], res.get("examples_from", [])
         an["_content_src"] = res.get("kaynak", "Claude API (--claude)")
+    wp = os.path.join(DATA, name, "kelime_kararlari.json")
+    if os.path.exists(wp):  # söz dolgusu seçimi (eval_kelime.py --claude, çapraz doğrulamalı)
+        an["word_cuts"] = json.load(open(wp, encoding="utf-8"))["word_cuts"]
     tot = int(round(an["duration"] * FPS))
     H = np.zeros(tot, bool)
     BIG = np.zeros(tot, bool)

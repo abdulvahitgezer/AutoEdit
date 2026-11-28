@@ -365,6 +365,7 @@ def build(an, cfg, fps):
     cands += _retake_cands(an, words, real, starts, cfg, fps)
     cands += _cue_cands(words, real, starts, cfg, fps)
     cands += _content_cands(an, words, real, starts, cfg, fps)
+    cands += word_cands(words, an.get("word_cuts") or [], cfg, fps, dur)
 
     cands.sort(key=lambda c: c["start"])
     for i, c in enumerate(cands):
@@ -373,6 +374,9 @@ def build(an, cfg, fps):
         thr = {"repeat": cfg.get("repeats", {}).get("safe_score", 70),
                "silence": sc.get("silence_safe_score", 40)}.get(c["kind"], safe_thr)
         c["safe"] = c["score"] >= thr
+        if c["kind"] == "word":  # söz dolgusu: Claude çok eminse otomatik, değilse onay ekranında
+            wc = cfg.get("word_cut", {})
+            c["safe"] = bool(wc.get("auto_cut", False)) and c["score"] >= wc.get("safe_score", 70)
         if c["kind"] == "content":  # Claude'un önerisi: ayarda açılmadıkça otomatik kesilmez
             cc = cfg.get("content_cut", {})
             c["safe"] = bool(cc.get("auto_cut", False)) and c["score"] >= cc.get("safe_score", 90)
@@ -383,6 +387,48 @@ def build(an, cfg, fps):
         else:
             c["approved"] = c["safe"]
     return cands
+
+
+def word_spans(words, idx, cfg, fps, dur):
+    """Silinecek kelime indekslerini (start'a göre sıralı listede) ardışık gruplara ayırıp kesim aralığına
+    çevirir: kelime(ler) ve ardındaki duraklama kesilir, önceki kelimenin sonuna ve sonrakinin başına koruma
+    payı kalır. Dönüş: [(i, j, kesim başı sn, kesim sonu sn)]. Metin kurgu ve söz dolgusu ortak kullanır."""
+    sc = cfg["speech"]
+    head, tail = sc["head_guard_frames"] / fps, sc["tail_guard_frames"] / fps
+    runs = []
+    for i in sorted(set(idx)):
+        if runs and i == runs[-1][1] + 1:
+            runs[-1][1] = i
+        else:
+            runs.append([i, i])
+    out = []
+    for i, j in runs:
+        prev = words[i - 1] if i > 0 else None
+        nxt = words[j + 1] if j + 1 < len(words) else None
+        a = max(words[i]["start"] - 0.02, prev["end"] + tail) if prev else 0.0
+        b = nxt["start"] - head if nxt else dur
+        b = max(b, min(words[j]["end"], nxt["start"] if nxt else dur))  # kelimenin kendisi mutlaka kesilsin
+        if b - a >= 1.0 / fps:
+            out.append((i, j, a, b))
+    return out
+
+
+def word_cands(words, picks, cfg, fps, dur):
+    """Claude'un seçtiği söz dolgularını (analizdeki "word_cuts": [{"i", "word", "confidence"}]) kesim adayına
+    çevirir. Yan yana seçilenler tek aday olur, güveni en düşüğünkü."""
+    if not picks or not cfg.get("word_cut", {}).get("enabled", True):
+        return []
+    conf = {int(p["i"]): float(p.get("confidence", 70)) for p in picks if 0 <= int(p["i"]) < len(words)}
+    out = []
+    for i, j, a, b in word_spans(words, conf, cfg, fps, dur):
+        said = " ".join(w["word"].strip() for w in words[i:j + 1])
+        before = " ".join(w["word"].strip() for w in words[max(0, i - 4):i])
+        after = " ".join(w["word"].strip() for w in words[j + 1:j + 5])
+        out.append({"kind": "word", "start": words[i]["start"], "end": words[j]["end"], "cut_start": a, "cut_end": b,
+                    "score": min(conf[k] for k in range(i, j + 1)),
+                    "reason": f"söz dolgusu: \"{said}\" (Claude, elle kurgu örnekleriyle)",
+                    "context": f"…{before} [{said}] {after}…"})
+    return out
 
 
 def cut_frames(cands, fps, total_frames):
