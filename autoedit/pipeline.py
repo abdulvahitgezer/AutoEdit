@@ -538,7 +538,7 @@ class Pipeline:
 
         if sc["mode"] == "mark":
             colors = {"silence": "Blue", "filler": "Red", "unknown": "Yellow", "text": "Pink", "repeat": "Cyan",
-                      "pause": "Sky", "retake": "Fuchsia", "cue": "Sand", "content": "Cocoa", "word": "Lavender"}
+                      "pause": "Sky", "retake": "Fuchsia", "cue": "Sand", "content": "Cocoa", "word": "Lavender", "language": "Rose"}
             for c in cands:
                 self.r.add_marker(tl, round(c["start"] * fps), colors[c["kind"]],
                                   f"{'✓' if c['safe'] else '?'} {c['kind']} %{c['score']}", c["reason"],

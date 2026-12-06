@@ -38,10 +38,12 @@ MODES = [("cut", "Kes — sessizlik ve ııı'ları sil"),
 DISK = [("move", "Diskte taşı (geri alınabilir)"), ("copy", "Diskte kopyala"),
         ("none", "Diske dokunma, sadece Resolve bin'leri")]
 MODELS = ["large-v3", "large-v3-turbo", "medium", "small"]
+LANGS = [("tr", "Türkçe"), ("en", "İngilizce"), ("de", "Almanca"), ("fr", "Fransızca"), ("es", "İspanyolca"),
+         ("ar", "Arapça"), ("ru", "Rusça"), ("auto", "Otomatik (Whisper kaydın başından bulsun)")]
 CR_KINDS = [("image", "Görsel (PNG)"), ("animation", "Animasyon (MOV, şeffaf)")]
 KIND = {"silence": "Sessizlik", "filler": "Dolgu (ııı)", "unknown": "Yazısız ses", "text": "Metin kesimi", "repeat": "Tekrar",
         "pause": "Kısa duraklama", "retake": "Yeniden çekim", "cue": "Onay / işaret kelimesi",
-        "content": "İçerik bloğu", "word": "Söz dolgusu"}
+        "content": "İçerik bloğu", "word": "Söz dolgusu", "language": "Başka dil"}
 # Roma teması: imparatorluk kırmızısı ve altın
 GOLD, CRIMSON = "#e8b84a", "#a3202e"
 LOGO = os.path.join(APP_HOME, "assets", "caesar_logo_64.png")
@@ -69,7 +71,9 @@ STEP_DESC = {
     "assemble": "Senkronlanan take'leri sırayla dizip montaj timeline'ını kurar. Çok kameralı çekimlerde "
                 "genel plan V1'e, diğer açılar üst kanallara (kapalı) konur.",
     "analyze": "Timeline'ın konuşma kanallarını karıştırıp Whisper ile kelime kelime transkript çıkarır, "
-               "sessizlikleri ve dolgu seslerini (ııı) ölçer. En uzun süren adımdır.",
+               "sessizlikleri ve dolgu seslerini (ııı) ölçer. Kaydın dilini aşağıdan seçin; her konuşma bölümünün "
+               "dili ayrıca tanınır ve başka dilde konuşulan yerler (ör. İngilizce çekimdeki Türkçe sohbet) kaba "
+               "kurguda 'Başka dil' olarak kesilir. En uzun süren adımdır.",
     "roughcut": "Sessizlik, dolgu ve tekrar (yeniden başlanan cümle) adaylarını puanlar, onay ekranında kararınızı alır ve kesimleri "
                 "uygulayarak yeni bir 'Kaba Kurgu' timeline'ı oluşturur. Claude API anahtarı varsa çekim arası konuşma ve "
                 "uzun yeniden çekim gibi 5 sn+ içerik bloklarını da önerir (onay ekranında kontrol edilir).",
@@ -93,7 +97,10 @@ FIELDS = {
     "organize": [("Disk", "combo", "organize", "disk_mode", "Klasörleme", DISK)],
     "sync": [("MinConf", "float", "sync", "min_confidence", "Min. eşleşme güveni", None)],
     "assemble": [],
-    "analyze": [("Model", "combo", "speech", "whisper_model", "Whisper modeli", [(m, m) for m in MODELS])],
+    "analyze": [("Lang", "combo", "speech", "language", "Kaydın dili", LANGS),
+                ("Model", "combo", "speech", "whisper_model", "Whisper modeli", [(m, m) for m in MODELS]),
+                ("CutLang", "check", "speech", "cut_other_language",
+                 "Başka dilde konuşulan yerleri kaba kurguda kes (ör. İngilizce çekimdeki Türkçe sohbet)", None)],
     "roughcut": [("Mode", "combo", "speech", "mode", "Tercih", MODES),
                  ("MinSil", "int", "speech", "min_silence_frames", "Min. sessizlik (kare)", None),
                  ("Head", "int", "speech", "head_guard_frames", "Baş koruma (kare)", None),

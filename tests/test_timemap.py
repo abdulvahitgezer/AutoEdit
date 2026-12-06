@@ -46,6 +46,35 @@ def test_candidates():
     assert not any(c["approved"] for c in mk)
 
 
+def test_language_cands():
+    """İngilizce kayıtta Türkçe konuşulan bölümler 'Başka dil' olarak kesilir; emin değilse onaya kalır."""
+    an = _an()
+    an["segments"] = [{"start": 1.0, "end": 1.7, "text": "a", "lang": "en", "lang_p": 0.97},
+                      {"start": 2.5, "end": 3.8, "text": "b", "lang": "tr", "lang_p": 0.93},
+                      {"start": 7.2, "end": 7.9, "text": "c", "lang": "tr", "lang_p": 0.7},
+                      {"start": 7.91, "end": 9.0, "text": "d", "lang": "en", "lang_p": 0.95}]
+    cfg = dict(CFG, speech=dict(CFG["speech"], mode="cut", language="en", cut_other_language=True))
+    lang = [c for c in cm.build(an, cfg, FPS) if c["kind"] == "language"]
+    assert len(lang) == 1, lang  # 2. ve 3. bölüm arasında İngilizce yok: tek aday, güveni süreyle ağırlıklı
+    c = lang[0]
+    # önceki İngilizce kelimeden son payla başlar; sonraki kelime bitişik olduğu için Türkçenin bittiği yerde biter
+    assert abs(c["cut_start"] - (1.7 + 2 / FPS)) < 1e-9 and abs(c["cut_end"] - 7.9) < 1e-9, c
+    assert c["score"] == 95 and c["safe"] and "Türkçe" in c["reason"]  # (1,3·0,93 + 0,7·0,7) / 2 = 0,85
+    an["segments"][1]["lang_p"] = 0.6  # ağırlıklı ortalama %80'in altı: onaya kalır
+    c = [c for c in cm.build(an, cfg, FPS) if c["kind"] == "language"]
+    assert not c or not c[0]["safe"], c
+    an["segments"][1]["lang_p"] = 0.93
+    an["segments"][2]["lang_p"] = 0.9
+    c = [c for c in cm.build(an, cfg, FPS) if c["kind"] == "language"][0]
+    assert c["safe"] and c["approved"]
+    for off in (dict(language="auto"), dict(cut_other_language=False), dict(language="tr")):
+        cfg2 = dict(cfg, speech=dict(cfg["speech"], **off))
+        kinds = {x["kind"] for x in cm.build(an, cfg2, FPS)}
+        assert "language" not in kinds or off == dict(language="tr"), off
+    tr = [x for x in cm.build(an, dict(cfg, speech=dict(cfg["speech"], language="tr")), FPS) if x["kind"] == "language"]
+    assert len(tr) == 2 and all("İngilizce" in x["reason"] for x in tr)  # Türkçe kayıtta İngilizce bölümler
+
+
 def test_sessions():
     # 1 kamera + 2 mikrofon; mic2 sadece mic1 üzerinden değil kamerayla da eşleşiyor
     pairs = [{"video": "cam.mp4", "audio": "m1.wav", "offset_sec": -2.0, "confidence": 3, "ok": True},
@@ -144,6 +173,7 @@ def test_find_project_root():
 
 if __name__ == "__main__":
     test_candidates()
+    test_language_cands()
     test_sessions()
     test_timemap_and_srt()
     test_classify()

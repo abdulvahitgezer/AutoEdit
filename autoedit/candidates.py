@@ -366,13 +366,15 @@ def build(an, cfg, fps):
     cands += _cue_cands(words, real, starts, cfg, fps)
     cands += _content_cands(an, words, real, starts, cfg, fps)
     cands += word_cands(words, an.get("word_cuts") or [], cfg, fps, dur)
+    cands += language_cands(an, words, cfg, fps)
 
     cands.sort(key=lambda c: c["start"])
     for i, c in enumerate(cands):
         c["id"] = i
         c["score"] = int(max(0, min(100, round(c["score"]))))
         thr = {"repeat": cfg.get("repeats", {}).get("safe_score", 70),
-               "silence": sc.get("silence_safe_score", 40)}.get(c["kind"], safe_thr)
+               "silence": sc.get("silence_safe_score", 40),
+               "language": 90}.get(c["kind"], safe_thr)  # dil tanıma %80+ eminse otomatik
         c["safe"] = c["score"] >= thr
         if c["kind"] == "word":  # söz dolgusu: Claude çok eminse otomatik, değilse onay ekranında
             wc = cfg.get("word_cut", {})
@@ -387,6 +389,56 @@ def build(an, cfg, fps):
         else:
             c["approved"] = c["safe"]
     return cands
+
+
+LANG_NAMES = {"tr": "Türkçe", "en": "İngilizce", "de": "Almanca", "fr": "Fransızca", "es": "İspanyolca",
+              "ar": "Arapça", "ru": "Rusça", "pt": "Portekizce", "it": "İtalyanca"}
+
+
+def language_cands(an, words, cfg, fps):
+    """Kaydın dili dışında konuşulan bölümler (analizdeki segment "lang" alanı, speech.detect_language).
+    Ardışık başka dildeki bölümler tek aday olur; kesim önceki kelimenin sonundan (son pay) sonraki
+    kelimenin başına (baş pay) kadar. Güven, bölümlerin süreyle ağırlıklı tanıma olasılığı: uzun bir sohbetteki
+    tek bir belirsiz kısa bölüm bütün sohbeti onaya düşürmesin. %80+ ise güvenli (otomatik kesilir)."""
+    sc = cfg["speech"]
+    target = (sc.get("language") or "auto").lower()
+    if target == "auto" or not sc.get("cut_other_language", True):
+        return []
+    segs = an.get("segments") or []
+    head, tail = sc["head_guard_frames"] / fps, sc["tail_guard_frames"] / fps
+    min_p = float(sc.get("other_language_min_prob", 0.6))
+    groups = []
+    for s in segs:
+        other = s.get("lang") not in (None, target) and s.get("lang_p", 0) >= min_p
+        d = max(0.05, s["end"] - s["start"])
+        if other and groups and groups[-1]["open"]:
+            g = groups[-1]
+            g["end"], g["n"], g["w"], g["pw"] = s["end"], g["n"] + 1, g["w"] + d, g["pw"] + d * s["lang_p"]
+            g["langs"].add(s["lang"])
+        elif other:
+            groups.append({"start": s["start"], "end": s["end"], "n": 1, "w": d, "pw": d * s["lang_p"],
+                           "langs": {s["lang"]}, "open": True})
+        elif groups:
+            groups[-1]["open"] = False
+    starts = [w["start"] for w in words]
+    dur = an["duration"]
+    out = []
+    for g in groups:
+        g["p"] = g["pw"] / g["w"]
+        i = bisect.bisect_left(starts, g["start"] - 0.05)            # bölümün ilk kelimesi
+        j = bisect.bisect_right(starts, g["end"] - 0.05)             # bölümden sonraki ilk kelime
+        prev, nxt = (words[i - 1] if i > 0 else None), (words[j] if j < len(words) else None)
+        a = min(g["start"], prev["end"] + tail) if prev else 0.0          # aradaki duraklama da gitsin
+        b = max(nxt["start"] - head, min(g["end"], nxt["start"])) if nxt else dur
+        if b - a < 1.0 / fps:
+            continue
+        names = ", ".join(LANG_NAMES.get(x, x) for x in sorted(g["langs"]))
+        out.append({"kind": "language", "start": g["start"], "end": g["end"], "cut_start": a, "cut_end": b,
+                    "score": 95 if g["p"] >= 0.8 else 75,
+                    "reason": f"{names} konuşma, kaydın dili {LANG_NAMES.get(target, target)} "
+                              f"({g['n']} bölüm, dil tanıma %{g['p'] * 100:.0f})",
+                    "context": _context(words, g["start"], g["end"], f"{names} konuşma {g['end'] - g['start']:.0f} sn")})
+    return out
 
 
 def word_spans(words, idx, cfg, fps, dur):

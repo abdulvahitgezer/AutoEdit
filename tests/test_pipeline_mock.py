@@ -258,6 +258,7 @@ def fake_run_worker(cfg, cmd, payload, log):
                   {"word": " kelime", "start": 27.36, "end": 27.6, "prob": 0.9}]
         words.sort(key=lambda w: w["start"])
         speech.transcribe = lambda p, c, l, **kw: (words, [{"start": 0.0, "end": en["duration"], "text": "test cümlesi"}])
+        speech.detect_languages = lambda p, segs, c, l=print: [s.update(lang="tr", lang_p=0.99) for s in segs]  # model yüklenmesin
         res = speech.analyze(payload["path"], cfg, log)
         res["ok"] = True
         return res

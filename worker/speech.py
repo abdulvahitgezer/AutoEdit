@@ -7,11 +7,13 @@ import numpy as np
 
 from common import frame_db, load_mono, progress
 
-# Whisper'ı dolgu seslerini de yazmaya teşvik eden başlangıç metni
-INITIAL_PROMPT = ("Iıı, eee, şimdi... hmm, bu videoda ıı size şunu anlatacağım. "
-                  "Eee yani, ımm, aslında konu şu.")
+# Whisper'ı dolgu seslerini de yazmaya teşvik eden başlangıç metni (kaydın diline göre)
+PROMPTS = {"tr": "Iıı, eee, şimdi... hmm, bu videoda ıı size şunu anlatacağım. Eee yani, ımm, aslında konu şu.",
+           "en": "Um, uh, so... hmm, in this video I'm, uh, going to tell you about this. Er, I mean, um, basically."}
+LANG_NAMES = {"tr": "Türkçe", "en": "İngilizce", "de": "Almanca", "fr": "Fransızca", "es": "İspanyolca",
+              "ar": "Arapça", "ru": "Rusça", "pt": "Portekizce", "it": "İtalyanca"}
 
-FILLER_RE = re.compile(r"^(ı+|ee+h?|eh|h+[ıiu]?m+|mm+|aa+h?|ı+m+|ı+h+ı+|öh+|ee+m+)$")
+FILLER_RE = re.compile(r"^(ı+|ee+h?|eh|h+[ıiu]?m+|mm+|aa+h?|ı+m+|ı+h+ı+|öh+|ee+m+|u+m+|u+h+|e+r+m+)$")
 
 
 def _norm_word(w):
@@ -48,17 +50,32 @@ class _Bar:
         return False
 
 
-def _transcribe_mlx(path, sc, report=None):
-    import mlx_whisper
-    import mlx_whisper.transcribe as mt
-    if report:  # gerçek ilerleme: kütüphanenin kare sayacını yakala (modül içi tqdm'i değiştir)
-        mt.tqdm = types.SimpleNamespace(tqdm=lambda **kw: _Bar(report, **kw))
-    repo = {"large-v3": "mlx-community/whisper-large-v3-mlx",
+def _lang(sc):
+    """Whisper'a verilecek dil (None = Whisper kaydın başından kendisi bulur)."""
+    lang = (sc.get("language") or "auto").strip().lower()
+    return None if lang == "auto" else lang
+
+
+def _repo(sc):
+    return {"large-v3": "mlx-community/whisper-large-v3-mlx",
             "large-v3-turbo": "mlx-community/whisper-large-v3-turbo",
             "medium": "mlx-community/whisper-medium-mlx",
             "small": "mlx-community/whisper-small-mlx"}.get(sc["whisper_model"], sc["whisper_model"])
-    res = mlx_whisper.transcribe(path, path_or_hf_repo=repo, language=sc["language"],
-                                 word_timestamps=True, initial_prompt=INITIAL_PROMPT,
+
+
+def _mt():
+    """mlx_whisper.transcribe modülü (paket aynı adlı fonksiyonu dışa verdiği için `import ... as` fonksiyonu getirir)."""
+    import importlib
+    return importlib.import_module("mlx_whisper.transcribe")
+
+
+def _transcribe_mlx(path, sc, report=None):
+    import mlx_whisper
+    mt = _mt()
+    if report:  # gerçek ilerleme: kütüphanenin kare sayacını yakala (modül içi tqdm'i değiştir)
+        mt.tqdm = types.SimpleNamespace(tqdm=lambda **kw: _Bar(report, **kw))
+    res = mlx_whisper.transcribe(path, path_or_hf_repo=_repo(sc), language=_lang(sc),
+                                 word_timestamps=True, initial_prompt=PROMPTS.get(_lang(sc)),
                                  condition_on_previous_text=False, verbose=False if report else None)
     words, segs = [], []
     for s in res["segments"]:
@@ -72,8 +89,8 @@ def _transcribe_mlx(path, sc, report=None):
 def _transcribe_faster(path, sc, duration=None, report=None):
     from faster_whisper import WhisperModel
     model = WhisperModel(sc["whisper_model"], device="auto", compute_type="int8")
-    it, _info = model.transcribe(path, language=sc["language"], word_timestamps=True,
-                                 initial_prompt=INITIAL_PROMPT, condition_on_previous_text=False,
+    it, _info = model.transcribe(path, language=_lang(sc), word_timestamps=True,
+                                 initial_prompt=PROMPTS.get(_lang(sc)), condition_on_previous_text=False,
                                  vad_filter=False)
     words, segs = [], []
     for s in it:
@@ -158,12 +175,53 @@ def _region_db(en, a, b, q):
     return float(np.percentile(seg, q)) if len(seg) else -120.0
 
 
+def detect_languages(path, segs, cfg, log=print):
+    """Her Whisper bölümünün dilini ayrıca tanır (Whisper dili kaydın tamamı için sabitler; aradaki başka dilde
+    konuşmayı da o dile çevirerek yazar). seg["lang"] = en olası dil, seg["lang_p"] = olasılığı. Kısa bölümler
+    (< 1,5 sn) güvenilmez: komşu bölümler aynı dildeyse onların dilini alır. Yalnız mlx-whisper."""
+    try:
+        import mlx.core as mx
+        from mlx_whisper.audio import N_FRAMES, log_mel_spectrogram, pad_or_trim
+        mt = _mt()
+    except ImportError:
+        log("  Dil tanıma atlandı (mlx-whisper yok)")
+        return
+    sc = cfg["speech"]
+    model = mt.ModelHolder.get_model(_repo(sc), mx.float16)
+    sr = 16000
+    x = load_mono(path, sr, cfg)
+    mels = []
+    for s in segs:
+        a, b = s["start"], s["end"]
+        if b - a < 2.0:  # çok kısa bölümü ortasından 2 sn'ye aç
+            c = (a + b) / 2
+            a, b = max(0.0, c - 1.0), c + 1.0
+        seg = x[int(a * sr):int(min(b, a + 30) * sr)]
+        mel = log_mel_spectrogram(seg.astype(np.float32), n_mels=model.dims.n_mels)
+        mels.append(pad_or_trim(mel, N_FRAMES, axis=-2).astype(mx.float16))
+    for i in range(0, len(mels), 16):
+        _tok, probs = model.detect_language(mx.stack(mels[i:i + 16]))
+        for s, p in zip(segs[i:i + 16], probs):
+            lang = max(p, key=p.get)
+            s["lang"], s["lang_p"] = lang, round(float(p[lang]), 3)
+    for i, s in enumerate(segs):
+        if s["end"] - s["start"] < 1.5 and 0 < i < len(segs) - 1 and segs[i - 1].get("lang") == segs[i + 1].get("lang"):
+            s["lang"] = segs[i - 1]["lang"]
+    counts = {}
+    for s in segs:
+        counts[s.get("lang")] = counts.get(s.get("lang"), 0) + s["end"] - s["start"]
+    log("  Dil tanıma: " + ", ".join(f"{LANG_NAMES.get(k, k)} {v / 60:.1f} dk" for k, v in
+                                     sorted(counts.items(), key=lambda kv: -kv[1]) if k))
+
+
 def analyze(path, cfg, log=print):
     log("Enerji analizi (sessizlik)...")
     progress(0.0)
     en = energy_analysis(path, cfg)
     progress(0.08)
     words, segs = transcribe(path, cfg, log, duration=en["duration"], report=lambda f: progress(0.08 + 0.9 * f))
+    if cfg["speech"].get("detect_language", True) and segs:
+        detect_languages(path, segs, cfg, log)
     progress(0.98)
 
     fillers = []

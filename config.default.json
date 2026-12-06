@@ -53,6 +53,11 @@
 
   "speech": {
     "language": "tr",
+    "_language_aciklama": "Kaydın dili: tr, en, de, fr, es… ya da auto (Whisper kaydın başından bulur). Panelde 4. adımda seçilir",
+    "detect_language": true,
+    "cut_other_language": true,
+    "other_language_min_prob": 0.6,
+    "_other_language_aciklama": "detect_language: analizde her bölümün dili ayrıca tanınır (mlx-whisper). cut_other_language: kaydın dili dışında konuşulan bölümler kaba kurguda 'Başka dil' adayı olur ve otomatik kesilir (dil tanıma %80+ emin değilse onay ekranında). language auto ise yapılmaz",
     "whisper_model": "large-v3",
     "engine": "auto",
     "_engine_secenekleri": "auto = Apple Silicon'da mlx-whisper, yoksa faster-whisper",
